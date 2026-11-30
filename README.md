@@ -80,7 +80,8 @@ Notas:
  
 - El plan gratuito tiene límites de peticiones y de tokens por minuto/día. Si se superan, las consultas fallan temporalmente (ver [Resolución de problemas](#15-resolución-de-problemas-frecuentes)).
 - El modelo usado se configura con `LLM_MODEL` (por defecto `openai/gpt-oss-20b`).
-- Una vez arrancado el backend, `GET /api/health` indica si la clave está configurada.
+- `GET /api/versions` comprueba la conexión al backend, no la clave de Groq.
+
 ---
  
 ## 4. Variables de entorno
@@ -200,8 +201,8 @@ uvicorn main:app --reload --port 8000
 El backend queda en `http://localhost:8000`.
  
 Comprobaciones:
- 
-- Salud: <http://localhost:8000/api/health> (indica si existe la BD vectorial y si hay clave de Groq).
+
+- Conexión con el backend: <http://localhost:8000/api/versions>.
 - Documentación interactiva: <http://localhost:8000/docs>.
 > La primera vez que se carga el modelo de embeddings se descarga de internet (puede tardar unos minutos). Las siguientes veces se usa la caché local.
  
@@ -218,8 +219,8 @@ npm run dev
 El frontend queda en <http://localhost:5173>.
  
 ### Paso 4. Comprobación final
- 
-1. <http://localhost:8000/api/health> responde correctamente.
+
+1. <http://localhost:8000/api/versions> responde con la lista de versiones.
 2. <http://localhost:5173> carga la interfaz.
 3. Puedes registrarte, iniciar sesión y recibir una respuesta a una pregunta (sección 7).
 ### Resumen de comandos (después de la primera instalación)
@@ -414,12 +415,11 @@ Las capas van siempre en el mismo sentido, de la vista a la base de datos:
 ---
  
 ## 11. API
- 
-La documentación interactiva completa está en <http://localhost:8000/docs> y el contrato en `docs/API_CONTRACT.md`.
- 
+
+La documentación interactiva está en <http://localhost:8000/docs>. El [contrato de la API](docs/API_CONTRACT.md) detalla las peticiones, las respuestas, los errores y los ejemplos reproducibles.
+
 | Método | Ruta | Sesión | Qué hace |
 |---|---|---|---|
-| `GET` | `/api/health` | no | Comprueba que existe la BD vectorial y si hay clave de Groq |
 | `POST` | `/api/auth/register` | no | Crea un usuario (`username`, `password` ≥ 8 caracteres) |
 | `POST` | `/api/auth/login` | no | Devuelve `token` y `user` |
 | `POST` | `/api/auth/logout` | sí | Invalida el token |
@@ -427,14 +427,15 @@ La documentación interactiva completa está en <http://localhost:8000/docs> y e
 | `POST` | `/api/chat` | sí | Pregunta al asistente y la guarda (`conversation_id`, `message_id`, `message`, `engine_version`, `profile`) |
 | `POST` | `/api/chat/{message_id}/cancel` | sí | Cancela la pregunta; si ya estaba guardada, se borra con su respuesta |
 | `GET` | `/api/conversations` | sí | Chats del usuario con sus mensajes |
+| `GET` | `/api/conversations/{id}` | sí | Consulta un chat del usuario con sus mensajes |
 | `PATCH` | `/api/conversations/{id}` | sí | Renombrar (`title`) o marcar favorita (`favorite`) |
 | `POST` | `/api/conversations/{id}/duplicate` | sí | Duplica el chat |
 | `DELETE` | `/api/conversations/{id}` | sí | Borra el chat y sus mensajes |
 | `GET` | `/api/versions`, `/api/documents` | no | Versiones del motor y documentación indexada |
-| `GET` | `/api/documents/{id}/file` | no | PDF de un documento indexado (el frontend lo usa como enlace) |
- 
-No existe endpoint de subida o ingesta de documentos: los manuales se indexan con `database_generator.py` (sección 6).
- 
+| `GET` | `/api/documents/{filename}/file` | no | Abre el PDF original |
+
+La documentación web es de solo lectura: permite listar y abrir los PDF indexados, no subirlos ni eliminarlos. Los cambios se aplican [regenerando la base RAG](#6-sistema-rag-generar-y-regenerar-la-base-documental). La aplicación no ofrece un modo simulado.
+
 ---
  
 ## 12. Pruebas automatizadas
@@ -514,14 +515,14 @@ docs/                         API_CONTRACT.md
 | `python` no se reconoce | Python no instalado o no está en el PATH | Instala Python 3.10+ y marca «Add to PATH». Prueba `python3` o `py` |
 | `pip install` falla | Versión antigua de Python o falta de entorno virtual | Usa Python 3.10+, crea el entorno virtual (paso 1) y ejecuta `python -m pip install --upgrade pip` |
 | `npm install` falla | Node demasiado antiguo o sin conexión | Actualiza a Node 18+/20 LTS; borra `frontend/node_modules` y reintenta |
-| Las consultas devuelven un error interno, o `/api/health` indica que falta la BD vectorial | `thermodrive_rag.db` no existe (el backend arranca igualmente, pero no puede buscar) | `python backend/db/database_generator.py` y reinicia el backend |
-| Error por falta de `GROQ_API_KEY` | `.env` sin clave, mal ubicado o backend sin reiniciar | Comprueba que `.env` está en la **raíz**, que la clave es correcta, y reinicia el backend. Revisa `/api/health` |
+| Las consultas devuelven un error interno y falta la BD vectorial | `thermodrive_rag.db` no existe (el backend arranca igualmente, pero no puede buscar) | `python backend/db/database_generator.py` y reinicia el backend |
+| Error por falta de `GROQ_API_KEY` | `.env` sin clave, mal ubicado o backend sin reiniciar | Comprueba que `.env` está en la **raíz**, que la clave es correcta, y reinicia el backend |
 | Error 401/403 de Groq | Clave inválida, revocada o mal copiada (espacios o comillas) | Genera otra clave en console.groq.com y reemplázala |
 | Error 429 o respuestas que fallan a ratos | Límite de uso del plan gratuito de Groq. Cada pregunta puede hacer hasta cinco llamadas | Espera unos minutos y reintenta con el botón de reintento (no duplica la pregunta). Evita enviar preguntas seguidas |
 | La respuesta dice que no pudo comprobar la documentación | Falló la comprobación de cobertura (R07) o Groq no estaba disponible | Es el comportamiento seguro previsto: no se inventa la respuesta. Reintenta más tarde |
 | Una pregunta recibe una petición de aclaración en vez de respuesta | La versión del selector no coincide con la de la pregunta, se comparan varias versiones o la pregunta es ambigua | Elige la versión correcta en el selector, pregunta por una sola versión o concreta el componente |
 | `Address already in use` / puerto ocupado | Otro proceso usa el 8000 o el 5173 | Cierra el proceso o cambia `API_PORT` (y `VITE_API_URL` y `CORS_ORIGINS` en consecuencia) |
-| El frontend dice que no puede conectar | `VITE_API_URL` incorrecta o servicios sin reiniciar | Revisa `VITE_API_URL`, comprueba que el backend responde en `/api/health` y reinicia `npm run dev` |
+| El frontend dice que no puede conectar | `VITE_API_URL` incorrecta o servicios sin reiniciar | Revisa `VITE_API_URL`, comprueba que el backend responde en `/api/versions` y reinicia `npm run dev` |
 | Error de CORS en la consola del navegador | `CORS_ORIGINS` no incluye el origen del frontend | Añade el origen (p. ej. `http://localhost:5173`) y reinicia el backend |
 | Te devuelve siempre al login | Sesión cerrada o abierta en otro navegador (401) | Inicia sesión de nuevo; solo hay una sesión activa por usuario |
 | La primera consulta tarda mucho | Descarga del modelo de embeddings | Es normal la primera vez; necesita internet. Las siguientes son más rápidas |
