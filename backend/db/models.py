@@ -80,9 +80,16 @@ class User(AppModel):
     # Sesión actual. Solo se guarda el hash del token: si se filtra la BD, el token no sirve.
     # None = sin sesión iniciada. Las sesiones no caducan.
     token_hash = TextField(null=True, unique=True)
+    # Rol: "admin" gestiona las cuentas; "user" hace consultas. El registro siempre crea "user";
+    # el primer admin se crea con un script, nunca desde la API pública.
+    role = TextField(default="user")
+    # Una cuenta desactivada por un admin no puede iniciar sesión, pero conserva sus conversaciones.
+    active = BooleanField(default=True)
 
     class Meta(_AppMeta):
         table_name = "users"
+
+  
 
 
 class Conversation(AppModel):
@@ -131,6 +138,19 @@ def init_app_db() -> None:
             _move_sessions_to_users()
         app_db.create_tables(APP_TABLES, safe=True)
         _add_message_selection_columns()
+        _add_user_role_columns()
+
+def _add_user_role_columns() -> None:
+    """BD creadas antes de los roles: añade `role` y `active` a `users`.
+    Los usuarios que ya existían quedan como "user" y activos; el admin se asigna con el script."""
+    existing = {column.name for column in app_db.get_columns(User._meta.table_name)}
+    missing = [name for name in ("role", "active") if name not in existing]
+    if not missing:
+        return
+
+    migrator = SqliteMigrator(app_db)
+    with app_db.atomic():
+        migrate(*(migrator.add_column(User._meta.table_name, name, getattr(User, name)) for name in missing))
 
 
 def _add_message_selection_columns() -> None:
