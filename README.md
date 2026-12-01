@@ -49,7 +49,7 @@ Asistente técnico basado en RAG (Retrieval-Augmented Generation) sobre la docum
  
 - **RAM:** 4 GB mínimo (8 GB recomendado; el modelo de embeddings se carga en memoria).
 - **Disco:** unos 3 GB libres (dependencias de Python, `node_modules` y modelo de embeddings).
-- **Internet:** necesario para instalar dependencias, **descargar el modelo de embeddings la primera vez** y llamar a la API de Groq en cada consulta.
+- **Internet:** necesario para instalar dependencias, **descargar el modelo de embeddings la primera vez** y y llamar a la API de Groq en cada consulta.
 - **Puertos libres:** `8000` (backend) y `5173` (frontend).
 ### Sistemas operativos
  
@@ -60,8 +60,8 @@ Windows 10/11, Linux y macOS. Los comandos se indican para ambos tipos de consol
 ## 2. Obtener el código
  
 ```bash
-git clone <URL_DEL_REPOSITORIO>
-cd <carpeta_del_repositorio>
+git clone --branch main https://github.com/mretum00/direccionProyectos.git
+cd <nombre del repositorio>
 ```
  
 Todos los comandos de este documento se ejecutan desde la **raíz del repositorio** salvo que se indique lo contrario.
@@ -70,7 +70,7 @@ Todos los comandos de este documento se ejecutan desde la **raíz del repositori
  
 ## 3. Configuración de servicios externos (Groq)
  
-El backend usa la API de **Groq** para generar las respuestas. Sin clave, la aplicación arranca pero no puede responder.
+El backend usa la API de **Groq** para generar respuestas técnicas. Puedes arrancar la aplicación y comprobar el registro, el historial y las aclaraciones locales sin configurar una clave, como se indica en el paso 4.
  
 1. Crea una cuenta gratuita en <https://console.groq.com>.
 2. Entra en **API Keys** y pulsa **Create API Key**.
@@ -100,7 +100,7 @@ copy .env.example .env
 cp .env.example .env
 ```
  
-Edita `.env` y como mínimo rellena:
+Conserva `VITE_API_URL` con la dirección local del backend. Rellena `GROQ_API_KEY` solo si vas a probar la generación con Groq:
  
 ```env
 GROQ_API_KEY=tu_clave_de_groq
@@ -114,20 +114,18 @@ VITE_API_URL=http://localhost:8000
 | Variable | Obligatoria | Por defecto | Descripción |
 |---|---|---|---|
 | `VITE_API_URL` | Sí | — | URL del backend, p. ej. `http://localhost:8000` |
-| `VITE_ENABLE_DOCUMENT_UPLOAD` | No | `false` | Reservada. La subida de PDF **no está implementada** (no existe endpoint de ingesta); déjala en `false` |
-| `VITE_DEFAULT_ENGINE` | No | — | Motor preseleccionado (debe existir en `ENGINES`) |
-| `VITE_DEFAULT_ENGINE_VERSION` | No | vacía | Versión preseleccionada (`V1.0`, `V1.1`, `V2.0`). Vacía: el usuario la elige |
  
 ### 4.2 Backend
  
 | Variable | Obligatoria | Por defecto | Descripción |
 |---|---|---|---|
-| `GROQ_API_KEY` | Sí | — | Clave de Groq (secreto) |
+| `GROQ_API_KEY` | Solo para generar respuestas con Groq | — | Clave de Groq (secreto) |
 | `API_HOST` | No | `127.0.0.1` | Interfaz en la que escucha `python main.py` |
 | `API_PORT` | No | `8000` | Puerto del backend |
-| `CORS_ORIGINS` | No | `http://localhost:5173,http://localhost:3000` | Orígenes del frontend permitidos (separados por comas) |
+| `CORS_ORIGINS` | No | Ver `.env.example` | Orígenes permitidos, separados por comas. La plantilla admite `http://localhost:5173` y `http://127.0.0.1:5173` |
 | `LOG_LEVEL` | No | `INFO` | `DEBUG`, `INFO`, `WARNING`, `ERROR` |
 | `DB_NAME` | No | `thermodrive_rag.db` | BD vectorial (ruta relativa a la raíz del repo, o absoluta) |
+| `APP_DB_NAME` | No | `thermodrive_app.db` | BD de usuarios e historial (ruta relativa a la raíz del repo, o absoluta) |
 | `MANUALS_DIR` | No | `manual_htm240` | Carpeta de manuales a indexar (relativa a `backend/db/`, o absoluta) |
 | `EMBEDDING_MODEL` | No | `paraphrase-multilingual-MiniLM-L12-v2` | Modelo de embeddings. **Debe ser el mismo al generar la BD y al responder** |
 | `LLM_MODEL` | No | `openai/gpt-oss-20b` | Modelo de Groq |
@@ -135,9 +133,9 @@ VITE_API_URL=http://localhost:8000
 | `RAG_TOP_K` | No | `5` | Fragmentos que se pasan al LLM |
 | `RAG_DICTIONARY_TOP_K` | No | `3` | Términos del glosario usados para reescribir la consulta |
 | `RAG_DICTIONARY_MIN_SCORE` | No | `0.3` | Puntuación mínima de los términos del glosario |
-| `RAG_CHUNK_SIZE` | No | `800` | Tamaño de los fragmentos al indexar |
-| `RAG_CHUNK_OVERLAP` | No | `200` | Solape entre fragmentos al indexar |
-| `SOURCE_EXCERPT_CHARS` | No | `200` | Longitud del extracto mostrado en cada fuente |
+| `RAG_CHUNK_SIZE` | No | `600` | Tamaño de los fragmentos al indexar |
+| `RAG_CHUNK_OVERLAP` | No | `120` | Solape entre fragmentos al indexar |
+| `SOURCE_EXCERPT_CHARS` | No | `700` | Longitud del extracto mostrado en cada fuente |
 | `RAG_EVIDENCE_MIN_SCORE` | No | ver `config.py` | Similitud mínima: por debajo, la consulta termina «sin evidencia» y no se llama al generador |
 | `RAG_EVIDENCE_HIGH_SCORE` | No | ver `config.py` | Similitud a partir de la cual la evidencia se marca como `high` |
 | `RAG_AMBIGUITY_DETECTION_ENABLED` | No | ver `config.py` | R06: pide aclaración ante preguntas técnicas ambiguas («la bomba») |
@@ -172,13 +170,20 @@ source .venv/bin/activate
  
 ### Paso 2. Backend (terminal 1)
  
-Desde la raíz del repositorio:
+Desde la raíz del repositorio, con el entorno virtual activado, instala las dependencias. En Linux x86-64 sin GPU puedes instalar primero la variante CPU de PyTorch para evitar descargar las dependencias de CUDA:
+
+```bash
+python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+```
+
+Después, tanto si usaste ese paso opcional como si no:
  
 ```bash
 python -m pip install -r requirements.txt
+python -m pip check
 ```
  
-Si **no existe** `thermodrive_rag.db` en la raíz, genérala (una sola vez, o cuando cambien los manuales; ver [sección 6](#6-sistema-rag-generar-y-regenerar-la-base-documental)):
+El repositorio incluye `thermodrive_rag.db`. Si **no existe** en la raíz o cambian los manuales, genérala (ver [sección 6](#6-sistema-rag-generar-y-regenerar-la-base-documental)):
  
 ```bash
 python backend/db/database_generator.py
@@ -212,7 +217,7 @@ Abre una nueva consola y, desde la raíz del repositorio:
  
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
  
@@ -221,8 +226,10 @@ El frontend queda en <http://localhost:5173>.
 ### Paso 4. Comprobación final
 
 1. <http://localhost:8000/api/versions> responde con la lista de versiones.
-2. <http://localhost:5173> carga la interfaz.
-3. Puedes registrarte, iniciar sesión y recibir una respuesta a una pregunta (sección 7).
+2. Abre <http://localhost:5173>, crea una cuenta de prueba e inicia sesión.
+3. **Sin clave de Groq:** en el chat, selecciona `V2.0` y el perfil Mecánico. Envía «¿Qué función tiene el electroventilador en V1.1?». Debe aparecer una aclaración de versión. Recarga la página y vuelve a abrir la conversación desde el historial para comprobar que se guardó.
+4. En **Documentación**, comprueba que aparecen los manuales indexados y que puedes abrir un PDF.
+5. **Con clave de Groq:** elige la versión correspondiente a la pregunta y comprueba que el asistente devuelve una respuesta técnica y sus fuentes cuando hay evidencia suficiente.
 ### Resumen de comandos (después de la primera instalación)
  
 | Terminal | Comandos |
@@ -590,6 +597,16 @@ Validación: `backend/tests/test_documents_solo_lectura.py`.
 Las consultas fallidas no se guardan en el historial, para permitir reintentos sin duplicados, y sí se registran en el registro de auditoría con su estado y código de error. Detalle en la [sección 13](#13-registro-de-auditoría-de-consultas).
 
 Validación: `backend/tests/test_chat_registro.py` y `backend/tests/test_registro.py`.
+
+### Instalación limpia (A-251)
+
+**1 de diciembre de 2026.** Validada en una copia nueva del commit `2b593d8` en Linux (WSL2, x86-64), con Python 3.12.3, PyTorch 2.15.0+cpu, Node.js 18.19.1 y npm 9.2.0. Se creó un entorno virtual nuevo y se usó la base documental incluida, sin regenerarla.
+
+- Instalación: `pip install -r requirements.txt`, `pip check` sin conflictos, y `npm ci` desde el archivo de bloqueo. El frontend pasó `npm run typecheck` y `npm run build`.
+- Prueba en Chromium: alta e inicio de sesión, consulta con aclaración de versión, recuperación del chat tras recargar, listado de 31 documentos y acceso a un PDF.
+- La prueba local no usó una clave de Groq. No valida la generación de respuestas técnicas con Groq ni la instalación en Windows o macOS.
+
+La entrega reproducible es el repositorio con este README, `requirements.txt`, `frontend/package-lock.json` y `.env.example`. Un enlace a una demo puede acompañarla, pero no sustituye al código ni a las instrucciones.
 
 ### Pendiente
 
