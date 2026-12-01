@@ -1,0 +1,10 @@
+.git
+.env
+venv
+.venv
+**/__pycache__
+**/node_modules
+frontend/dist
+backend/logs
+thermodrive_app.db*
+volcado*.txt

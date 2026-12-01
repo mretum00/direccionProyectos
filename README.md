@@ -322,48 +322,67 @@ El script asigna el rol `admin` y activa la cuenta. Las operaciones de gestión 
 ---
  
 ## 8. Ejecución con Docker
- 
-> **Estado: pendiente de implementar.** Esta sección describe lo previsto. Actualízala con los comandos reales cuando existan los archivos `Dockerfile` y `docker-compose.yml`.
- 
-### Archivos previstos
- 
+
+La aplicación completa (backend + RAG y frontend) se arranca con un único comando mediante Docker Compose. No hace falta instalar Python ni Node.js en el equipo.
+
+### Archivos
+
 ```
-backend/Dockerfile        Imagen del backend (Python + FastAPI)
-frontend/Dockerfile       Imagen del frontend (build de Vite + servidor estático)
-docker-compose.yml        Orquestación de ambos servicios y volúmenes
+backend/Dockerfile        Imagen del backend (Python 3.12 + FastAPI + RAG, PyTorch solo CPU)
+frontend/Dockerfile       Imagen del frontend en dos etapas: build de Vite con Node y servidor NGINX
+frontend/nginx.conf       Configuración de NGINX (redirige las rutas /login y /register a index.html)
+docker-compose.yml        Orquestación de ambos servicios, puertos y volúmenes
+.dockerignore             Excluye .env, venv, node_modules y las BD locales de las imágenes
 ```
- 
+
 ### Requisitos
- 
+
 - Docker Desktop (Windows/macOS) o Docker Engine + Docker Compose v2 (Linux).
-- El archivo `.env` creado como en la [sección 4](#4-variables-de-entorno).
-### Comandos previstos
- 
+- El archivo `.env` creado como en la [sección 4](#4-variables-de-entorno), con `GROQ_API_KEY`.
+
+La clave de Groq **no se copia en ninguna imagen**: el contenedor del backend la lee del `.env` al arrancar (`env_file`). El `.env` está excluido tanto en `.gitignore` como en `.dockerignore`.
+
+### Comandos
+
 ```bash
-# Primera vez y tras cada actualización
+# Primera vez y tras cada actualización (la primera construcción tarda varios minutos)
 docker compose up --build -d
- 
+
 # Ver registros
 docker compose logs -f
- 
+
+# Estado de los contenedores
+docker compose ps
+
 # Parar (conserva los datos)
 docker compose down
 ```
- 
-URLs esperadas: frontend en <http://localhost:5173> y backend en <http://localhost:8000>.
- 
-> Dentro del contenedor del backend, `API_HOST` debe ser `0.0.0.0` (su valor por defecto, `127.0.0.1`, hace que el servicio no sea accesible desde fuera del contenedor). `CORS_ORIGINS` debe incluir el origen desde el que se sirve el frontend.
- 
-### Datos que deben persistir (volúmenes)
- 
-| Dato | Ruta | Motivo |
+
+URLs: frontend en <http://localhost:5173> y backend en <http://localhost:8000>.
+
+### Variables que Docker Compose sobrescribe
+
+Dentro de Docker, `docker-compose.yml` sustituye algunos valores del `.env` (fuera de Docker no cambia nada):
+
+| Variable | Valor en Docker | Motivo |
 |---|---|---|
-| `thermodrive_app.db` | raíz del proyecto | Usuarios y chats |
-| `thermodrive_rag.db` | raíz del proyecto | Base RAG (evita regenerarla en cada arranque) |
-| `backend/logs/` | `backend/logs/` | Registro de auditoría |
-| Caché del modelo de embeddings | caché de Hugging Face | Evita descargarlo en cada build |
- 
-> `docker compose down -v` **elimina los volúmenes y, con ellos, los datos**. No lo uses salvo que quieras empezar de cero.
+| `API_HOST` | `0.0.0.0` | Con `127.0.0.1` el backend no sería accesible desde fuera del contenedor |
+| `CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Origen desde el que NGINX sirve el frontend |
+| `APP_DB_NAME` | `/app/data/thermodrive_app.db` | Guarda usuarios y chats en un volumen persistente |
+| `HF_HOME` | `/app/cache/huggingface` | Guarda el modelo de embeddings en un volumen |
+| `VITE_API_URL` (build del frontend) | `http://localhost:8000` | Vite la incluye en el código al compilar; la usa el navegador |
+
+### Datos persistentes (volúmenes)
+
+| Volumen | Ruta en el contenedor | Contenido |
+|---|---|---|
+| `app_data` | `/app/data` | `thermodrive_app.db` (usuarios, sesiones y chats) |
+| `app_logs` | `/app/backend/logs` | Registro de auditoría de consultas |
+| `hf_cache` | `/app/cache/huggingface` | Modelo de embeddings (se descarga la primera vez) |
+
+La base RAG (`thermodrive_rag.db`) y los PDF de los manuales van dentro de la imagen del backend, porque están en el repositorio. Si se regenera la base RAG, basta con volver a ejecutar `docker compose up --build -d`.
+
+> `docker compose down -v` **elimina los volúmenes y, con ellos, los usuarios y los chats**. No lo uses salvo que quieras empezar de cero.
  
 ---
  
@@ -403,7 +422,7 @@ python backend/db/database_generator.py
 # 6. Arrancar de nuevo (sección 5)
 ```
  
-### 9.3 Actualización (Docker, cuando esté implementado)
+### 9.3 Actualización (Docker)
  
 ```bash
 git pull
@@ -625,7 +644,14 @@ Validación: `backend/tests/test_chat_registro.py` y `backend/tests/test_registr
 
 La entrega reproducible es el repositorio con este README, `requirements.txt`, `frontend/package-lock.json` y `.env.example`. Un enlace a una demo puede acompañarla, pero no sustituye al código ni a las instrucciones.
 
+### Ejecución con Docker (A-276)
+
+**1 de diciembre de 2026.** Validada en Windows con Docker Desktop, en la rama `feature/docker`, con `docker compose up --build -d`.
+
+- Construcción: imágenes del backend (Python 3.12, PyTorch CPU) y del frontend (Vite + NGINX) generadas sin errores; la clave de Groq se lee del `.env` al arrancar y no se incluye en ninguna imagen.
+- Prueba en navegador: `GET /api/versions` responde desde el contenedor, registro e inicio de sesión, consulta completa con respuesta de Groq, fuente citada (HTM240-PRC-002) y evidencia alta, listado de documentos y apertura de un PDF desde *Documentación*.
+- Persistencia: tras recrear los contenedores (`docker compose up -d --force-recreate`), el usuario y la conversación se conservan en el volumen `app_data`.
+
 ### Pendiente
 
-- Ejecución con Docker ([sección 8](#8-ejecución-con-docker)).
 - Caducidad de las sesiones (limitación conocida, [sección 7](#autenticación-y-sesiones)).
