@@ -1,4 +1,4 @@
-import { Menu, MessageSquare, FileText, Info, LogOut, type LucideIcon } from 'lucide-react';
+import { Menu, MessageSquare, FileText, Info, LogOut, Shield, type LucideIcon } from 'lucide-react';
 import type { Page } from '@/App';
 import { useAuth } from '@/useAuth';
 import { EngineSelector } from '@/components/engine/EngineSelector';
@@ -16,8 +16,16 @@ const NAV_ITEMS: { id: Page; label: string; icon: LucideIcon }[] = [
   { id: 'system', label: 'Sistema', icon: Info },
 ];
 
+/** Solo se muestra al rol admin. El backend también lo comprueba (403 a los demás). */
+const ADMIN_ITEM: { id: Page; label: string; icon: LucideIcon } = {
+  id: 'admin',
+  label: 'Administración',
+  icon: Shield,
+};
+
 export function Header({ page, onPageChange, onMenuClick }: HeaderProps) {
   const { user, logout } = useAuth();
+  const navItems = user?.role === 'admin' ? [...NAV_ITEMS, ADMIN_ITEM] : NAV_ITEMS;
 
   return (
     <header className="flex items-center justify-between gap-3 px-4 h-14 border-b border-contraste/5 bg-panel/80 backdrop-blur-sm flex-shrink-0">
@@ -35,7 +43,7 @@ export function Header({ page, onPageChange, onMenuClick }: HeaderProps) {
       </div>
 
       <nav className="flex items-center gap-1">
-        {NAV_ITEMS.map(({ id, label, icon: Icon }) => (
+        {navItems.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
             onClick={() => onPageChange(id)}

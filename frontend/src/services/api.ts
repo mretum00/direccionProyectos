@@ -3,8 +3,7 @@ import { currentToken } from '@/services/session';
 import type { AssistantResponse, ChatRequest } from '@/types/chat';
 import type { Conversation } from '@/types/conversation';
 import type { TechnicalDocument } from '@/types/document';
-import type { LoginResponse, User } from '@/types/user';
-
+import type { LoginResponse, User, UserRole } from '@/types/user';
 /** El servidor respondió con un error (4xx/5xx). Sin conexión, `fetch` lanza un TypeError. */
 export class ApiError extends Error {
   constructor(
@@ -136,5 +135,17 @@ export const api = {
   /** URL del PDF de un documento (GET /api/documents/{id}/file): se usa como enlace, no hace fetch. */
   documentFileUrl(id: string): string {
     return `${config.apiUrl}/api/documents/${encodeURIComponent(id)}/file`;
+  },
+    // --- Administración (solo rol admin) ---
+
+  /** GET /api/admin/users: todas las cuentas. */
+  async listUsers(): Promise<User[]> {
+    const data = await request<{ users: User[] }>('/api/admin/users');
+    return data.users;
+  },
+
+  /** PATCH /api/admin/users/{id}: cambia el rol o activa/desactiva la cuenta. */
+  updateUser(id: number, changes: { role?: UserRole; active?: boolean }): Promise<User> {
+    return request<User>(`/api/admin/users/${id}`, json('PATCH', changes));
   },
 };
