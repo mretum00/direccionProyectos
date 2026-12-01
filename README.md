@@ -295,7 +295,7 @@ La respuesta incluye el nivel de evidencia (`high`, `medium` o `insufficient`), 
  
 ### Notas sobre el comportamiento de los chats
  
-- El backend es la única fuente de verdad: `POST /api/chat` lee el historial de la BD, ejecuta el RAG y guarda pregunta y respuesta juntas. **Si el RAG falla, no se guarda nada.**
+- El backend es la única fuente de verdad: `POST /api/chat` lee el historial de la BD, ejecuta el RAG y guarda pregunta y respuesta juntas. **Si la consulta falla, no se guarda en el historial de la conversación**, para que el frontend pueda reintentar la misma pregunta sin duplicarla. El fallo sí queda anotado en el registro de auditoría (ver [sección 13](#13-registro-de-auditoría-de-consultas)).
 - Un chat nuevo no existe en el backend hasta que se envía su primera pregunta.
 - Reenviar el mismo `message_id` devuelve la respuesta ya guardada sin duplicarla.
 ---
@@ -457,7 +457,12 @@ Pruebas de integración (consultan la base documental y cargan el modelo de embe
 ```bash
 python -m pytest -o addopts= -m integration -v
 ```
- 
+
+Pruebas que validan decisiones de alcance:
+
+- El registro de consultas fallidas ([sección 13](#13-registro-de-auditoría-de-consultas)) se valida en `backend/tests/test_chat_registro.py` y `backend/tests/test_registro.py`.
+- El alcance de solo lectura de la documentación ([sección 17](#17-estado-del-proyecto-alcance-y-validación)) se valida en `backend/tests/test_documents_solo_lectura.py`.
+
 ---
  
 ## 13. Registro de auditoría de consultas
@@ -465,6 +470,25 @@ python -m pytest -o addopts= -m integration -v
 El backend añade una línea JSONL por cada intento procesado en `backend/logs/consultas.jsonl`. Cada línea incluye un `attempt_id` único, la relación con usuario, conversación y mensaje (cuando está disponible), versión, perfil, estado, evidencia, documentos y duración. Los reintentos de una misma pregunta pueden compartir `message_id`, pero cada ejecución tiene un `attempt_id` distinto.
  
 El historial completo de preguntas y respuestas permanece en `thermodrive_app.db`; el JSONL es un registro de auditoría complementario.
+
+### Consultas fallidas
+
+Las consultas fallidas **no se guardan en el historial** de la conversación, pero **sí se registran** en `consultas.jsonl`. El campo `estado` indica el resultado de cada intento:
+
+| `estado` | Cuándo se registra | Campo `error` |
+|---|---|---|
+| `completada` | La respuesta se generó y se guardó en el historial | Vacío |
+| `error` | Falló el pipeline RAG o el servicio de IA (Groq) | Código del error del servicio de IA o tipo de excepción |
+| `error_persistencia` | La respuesta se generó pero no se pudo guardar en el historial | Tipo de excepción |
+
+El campo `error` solo guarda un código o el nombre de la excepción, no el mensaje completo ni la traza, para no registrar datos internos. El detalle técnico se escribe en el log del servidor.
+
+No se registran como fallo:
+
+- **Las preguntas canceladas** por el usuario: responden `409` y no generan entrada.
+- **Los reintentos** de una pregunta ya respondida: devuelven la respuesta guardada sin volver a ejecutar el RAG ni añadir una entrada nueva.
+
+Si falla la escritura del propio registro, el chat no se interrumpe: el error se anota en el log del servidor.
  
 Los archivos de `backend/logs/` están excluidos de Git porque pueden contener texto introducido por usuarios e identificadores. **No subas registros reales al repositorio.**
  
@@ -542,3 +566,32 @@ Si el problema persiste, ejecuta el backend con `LOG_LEVEL=DEBUG` en el `.env` y
 - No pongas secretos en variables con prefijo `VITE_`: llegan al navegador.
 - No subas registros reales de `backend/logs/`.
 - La clave de Groq va solo en `.env`, nunca en `.env.example`.
+
+---
+
+## 17. Estado del proyecto, alcance y validación
+
+### Gestión documental (alcance decidido)
+
+La gestión de documentos desde la web es **de solo lectura**:
+
+| Acción | Desde la web | Cómo se hace |
+|---|---|---|
+| Listar los documentos indexados | Sí | `GET /api/documents` |
+| Abrir un PDF | Sí | `GET /api/documents/{filename}/file` |
+| Subir, sustituir o eliminar documentos | **No** (fuera de alcance) | Añadir o quitar los PDF en `MANUALS_DIR` y [regenerar la base RAG](#6-sistema-rag-generar-y-regenerar-la-base-documental) |
+
+No existe ningún endpoint de escritura sobre documentos. La variable `VITE_ENABLE_DOCUMENT_UPLOAD` está reservada y debe quedar en `false`. Ampliar este alcance requiere aprobación previa e implementar los endpoints con validación de archivos, permisos y pruebas.
+
+Validación: `backend/tests/test_documents_solo_lectura.py`.
+
+### Registro de consultas fallidas (decidido)
+
+Las consultas fallidas no se guardan en el historial, para permitir reintentos sin duplicados, y sí se registran en el registro de auditoría con su estado y código de error. Detalle en la [sección 13](#13-registro-de-auditoría-de-consultas).
+
+Validación: `backend/tests/test_chat_registro.py` y `backend/tests/test_registro.py`.
+
+### Pendiente
+
+- Ejecución con Docker ([sección 8](#8-ejecución-con-docker)).
+- Caducidad de las sesiones (limitación conocida, [sección 7](#autenticación-y-sesiones)).
