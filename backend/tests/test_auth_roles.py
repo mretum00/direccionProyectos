@@ -1,0 +1,136 @@
+"""Tarea 8: autenticación, roles e independencia de historiales con varias cuentas."""
+
+from uuid import uuid4
+
+import pytest
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+
+from db import models
+from db.fechas import ahora_iso
+from db.repositories import ConversationRepository, NewMessage, UserRepository
+from routers import admin, conversations
+from routers import auth as auth_router
+
+PRAGMAS = {"foreign_keys": 1, "journal_mode": "wal"}
+
+
+@pytest.fixture
+def client(tmp_path):
+    original = models.app_db.database
+    models.app_db.init(str(tmp_path / "test_app.db"), pragmas=PRAGMAS)
+    models.init_app_db()
+
+    app = FastAPI()
+    for r in (auth_router.router, conversations.router, admin.router):
+        app.include_router(r)
+    yield TestClient(app)
+
+    models.app_db.init(original, pragmas=PRAGMAS)
+
+
+def entrar(client, username, password="clave-segura-1"):
+    """Registra la cuenta, inicia sesión y devuelve la cabecera con el token."""
+    assert client.post("/api/auth/register", json={"username": username, "password": password}).status_code == 201
+    r = client.post("/api/auth/login", json={"username": username, "password": password})
+    assert r.status_code == 200
+    return {"Authorization": f"Bearer {r.json()['token']}"}
+
+
+def hacer_admin(username):
+    repo = UserRepository()
+    repo.update_account(repo.get_by_username(username).id, role="admin")
+
+
+def crear_conversacion(username):
+    user = UserRepository().get_by_username(username)
+    conv_id = str(uuid4())
+    pregunta = NewMessage(id=str(uuid4()), role="user", content="¿Pregunta?", created_at=ahora_iso(),
+                          engine_version="V1.0", profile="mechanic")
+    respuesta = NewMessage(id=str(uuid4()), role="assistant", content="Respuesta", created_at=ahora_iso(),
+                           response={}, engine_version="V1.0", profile="mechanic")
+    ConversationRepository().add_exchange(user, conv_id, "V1.0", "mechanic", pregunta, respuesta)
+    return conv_id
+
+
+def test_contrasena_no_se_guarda_en_claro(client):
+    entrar(client, "ana", "clave-segura-1")
+    user = UserRepository().get_by_username("ana")
+    assert "clave-segura-1" not in user.password_hash
+    assert user.password_hash.startswith("pbkdf2_sha256$")
+
+
+def test_registro_ignora_rol_enviado(client):
+    r = client.post("/api/auth/register",
+                    json={"username": "pirata", "password": "clave-segura-1", "role": "admin"})
+    assert r.status_code == 201
+    assert r.json()["role"] == "user"
+    assert UserRepository().get_by_username("pirata").role == "user"
+
+
+def test_logout_invalida_el_token(client):
+    cabecera = entrar(client, "ana")
+    assert client.get("/api/auth/me", headers=cabecera).status_code == 200
+    assert client.post("/api/auth/logout", headers=cabecera).status_code == 204
+    assert client.get("/api/auth/me", headers=cabecera).status_code == 401
+
+
+def test_historiales_independientes(client):
+    ana, beto = entrar(client, "ana"), entrar(client, "beto")
+    conv = crear_conversacion("ana")
+
+    # Ana ve su conversación; Beto no la ve en su lista
+    assert conv in [c["id"] for c in client.get("/api/conversations", headers=ana).json()["conversations"]]
+    assert conv not in [c["id"] for c in client.get("/api/conversations", headers=beto).json()["conversations"]]
+
+    # Beto no puede leerla, cambiarla, duplicarla ni borrarla aunque conozca su id
+    assert client.get(f"/api/conversations/{conv}", headers=beto).status_code in (403, 404)
+    assert client.patch(f"/api/conversations/{conv}", json={"title": "x"}, headers=beto).status_code in (403, 404)
+    assert client.post(f"/api/conversations/{conv}/duplicate", headers=beto).status_code in (403, 404)
+    assert client.delete(f"/api/conversations/{conv}", headers=beto).status_code in (403, 404)
+
+    # Sigue intacta para Ana
+    assert client.get(f"/api/conversations/{conv}", headers=ana).status_code == 200
+
+
+def test_usuario_normal_no_accede_a_admin(client):
+    cabecera = entrar(client, "ana")
+    assert client.get("/api/admin/users", headers=cabecera).status_code == 403
+    assert client.get("/api/admin/users").status_code == 401
+
+
+def test_admin_desactiva_y_reactiva_cuentas(client):
+    jefe = entrar(client, "jefe")
+    hacer_admin("jefe")
+    beto = entrar(client, "beto")
+    beto_id = UserRepository().get_by_username("beto").id
+
+    nombres = [u["username"] for u in client.get("/api/admin/users", headers=jefe).json()["users"]]
+    assert {"jefe", "beto"} <= set(nombres)
+
+    # Al desactivarla, su sesión deja de valer y no puede volver a entrar
+    assert client.patch(f"/api/admin/users/{beto_id}", json={"active": False}, headers=jefe).status_code == 200
+    assert client.get("/api/auth/me", headers=beto).status_code == 401
+    r = client.post("/api/auth/login", json={"username": "beto", "password": "clave-segura-1"})
+    assert r.status_code == 403
+
+    # Reactivada, puede entrar de nuevo
+    assert client.patch(f"/api/admin/users/{beto_id}", json={"active": True}, headers=jefe).status_code == 200
+    r = client.post("/api/auth/login", json={"username": "beto", "password": "clave-segura-1"})
+    assert r.status_code == 200
+
+
+def test_admin_no_puede_quitarse_el_rol(client):
+    jefe = entrar(client, "jefe")
+    hacer_admin("jefe")
+    jefe_id = UserRepository().get_by_username("jefe").id
+    assert client.patch(f"/api/admin/users/{jefe_id}", json={"role": "user"}, headers=jefe).status_code == 400
+    assert client.patch(f"/api/admin/users/{jefe_id}", json={"active": False}, headers=jefe).status_code == 400
+
+
+def test_admin_no_ve_conversaciones_ajenas(client):
+    entrar(client, "ana")
+    jefe = entrar(client, "jefe")
+    hacer_admin("jefe")
+    conv = crear_conversacion("ana")
+    assert client.get(f"/api/conversations/{conv}", headers=jefe).status_code in (403, 404)

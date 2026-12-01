@@ -274,11 +274,23 @@ class UserOut(BaseModel):
     id: int
     username: str
     created_at: str
+    role: Literal["admin", "user"] = "user"
+    active: bool = True
 
 
 class LoginResponse(BaseModel):
     token: str
     user: UserOut
+
+class AccountUpdate(BaseModel):
+    """Cambios que un administrador puede hacer en una cuenta: solo se aplican los que vienen."""
+
+    role: Literal["admin", "user"] | None = None
+    active: bool | None = None
+
+
+class UsersListResponse(BaseModel):
+    users: list[UserOut]
 
 
 # --- Versiones --------------------------------------------------------------

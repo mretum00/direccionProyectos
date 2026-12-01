@@ -14,6 +14,7 @@ Con recarga automática en desarrollo:
 
 import logging
 from contextlib import asynccontextmanager
+from routers import admin
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -46,6 +47,7 @@ app.include_router(conversations.router)
 app.include_router(chat.router)
 app.include_router(versions.router)
 app.include_router(documents.router)
+app.include_router(admin.router)
 
 
 if __name__ == "__main__":

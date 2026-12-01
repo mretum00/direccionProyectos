@@ -37,3 +37,29 @@ class UserRepository:
         """Cierra la sesión de ese token (si existe)."""
         with app_db.connection_context():
             User.update(token_hash=None).where(User.token_hash == token_hash).execute()
+    def get_by_id(self, user_id: int) -> User | None:
+        with app_db.connection_context():
+            return User.get_or_none(User.id == user_id)
+
+    def list_all(self) -> list[User]:
+        """Todas las cuentas, para la administración."""
+        with app_db.connection_context():
+            return list(User.select().order_by(User.id))
+
+    def count_active_admins(self) -> int:
+        with app_db.connection_context():
+            return User.select().where((User.role == "admin") & (User.active == True)).count()  # noqa: E712
+
+    def update_account(self, user_id: int, *, role: str | None = None, active: bool | None = None) -> User | None:
+        """Cambia el rol o el estado de una cuenta. Desactivarla cierra también su sesión."""
+        cambios = {}
+        if role is not None:
+            cambios["role"] = role
+        if active is not None:
+            cambios["active"] = active
+            if not active:
+                cambios["token_hash"] = None
+        with app_db.connection_context():
+            if cambios:
+                User.update(**cambios).where(User.id == user_id).execute()
+            return User.get_or_none(User.id == user_id)

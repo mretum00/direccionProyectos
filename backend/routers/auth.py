@@ -10,8 +10,13 @@ router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 
 def _user_out(user: User) -> UserOut:
-    return UserOut(id=user.id, username=user.username, created_at=user.created_at)
-
+    return UserOut(
+        id=user.id,
+        username=user.username,
+        created_at=user.created_at,
+        role=user.role,
+        active=user.active,
+    )
 
 @router.post("/register", response_model=UserOut, status_code=status.HTTP_201_CREATED)
 def register(body: RegisterRequest):
@@ -30,6 +35,12 @@ def login(body: Credentials):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED, detail="Usuario o contraseña incorrectos"
         ) from exc
+    # La contraseña se comprueba antes: así no se revela si una cuenta existe y está desactivada.
+    if not user.active:
+        auth.cerrar_sesion(token)
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN, detail="Cuenta desactivada. Contacta con un administrador"
+        )
     return LoginResponse(token=token, user=_user_out(user))
 
 
