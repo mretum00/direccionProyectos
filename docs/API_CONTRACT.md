@@ -6,14 +6,16 @@ Los modelos del servidor están en [`backend/models/schemas.py`](../backend/mode
 
 ## Rutas y autenticación
 
-Las rutas protegidas requieren la cabecera `Authorization: Bearer <token>`, obtenida al iniciar sesión. Abrir una nueva sesión para la misma cuenta invalida el token anterior; cerrar sesión invalida el token actual.
+Las rutas protegidas requieren la cabecera `Authorization: Bearer <token>`, obtenida al iniciar sesión. El token no caduca automáticamente: cerrar sesión, iniciar otra con la misma cuenta o desactivar la cuenta invalida el token anterior.
 
 | Método y ruta | Sesión | Éxito | Resultado |
 |---|---|---|---|
-| `POST /api/auth/register` | No | 201 | Crea una cuenta y devuelve `UserOut`; no inicia sesión. |
+| `POST /api/auth/register` | No | 201 | Crea una cuenta activa con rol `user` y devuelve `UserOut`; no inicia sesión. |
 | `POST /api/auth/login` | No | 200 | Devuelve `token` y `user`. |
 | `GET /api/auth/me` | Sí | 200 | Devuelve el usuario de la sesión. |
 | `POST /api/auth/logout` | Sí | 204 | Cierra la sesión; sin cuerpo. |
+| `GET /api/admin/users` | Sí, rol `admin` | 200 | Devuelve `{ "users": [...] }` con las cuentas. |
+| `PATCH /api/admin/users/{user_id}` | Sí, rol `admin` | 200 | Cambia el rol o el estado activo de una cuenta y devuelve su `UserOut`. |
 | `POST /api/chat` | Sí | 200 | Envía una pregunta y devuelve la respuesta y la conversación guardada. |
 | `POST /api/chat/{message_id}/cancel` | Sí | 204 | Cancela la consulta o borra la pregunta y su respuesta si ya se guardaron; sin cuerpo. |
 | `GET /api/conversations` | Sí | 200 | Devuelve `{ "conversations": [...] }` para la cuenta actual. |
@@ -26,6 +28,18 @@ Las rutas protegidas requieren la cabecera `Authorization: Bearer <token>`, obte
 | `GET /api/documents/{filename}/file` | No | 200 | Abre el PDF como `application/pdf`; devuelve 404 si no existe. |
 
 `GET /api/versions` permite comprobar que la API responde, pero no verifica Groq ni la base documental. No existen `GET /api/health` ni `POST /api/conversations`. El chat crea la conversación al guardar el primer intercambio.
+
+## Administración de cuentas
+
+`UserOut` incluye `id`, `username`, `created_at`, `role` (`user` o `admin`) y `active` (booleano). Este objeto se devuelve al registrar una cuenta, al consultar la sesión y en las operaciones de administración. En el login aparece dentro de `user`.
+
+- **Registro y login:** el registro público asigna siempre `role: "user"` y `active: true`. El login devuelve `401` si las credenciales son incorrectas o `403` si son correctas pero la cuenta está desactivada.
+- **Cambios de cuenta:** envía a `PATCH /api/admin/users/{user_id}` uno o ambos campos: `role` (`"user"` o `"admin"`) y `active` (`true` o `false`). Los campos omitidos no cambian. Por ejemplo, `{"active": false}` desactiva la cuenta e invalida su sesión sin borrar el historial.
+- **Errores de administración:** `401` sin sesión válida; `403` si la cuenta autenticada no es administradora; `404` si la cuenta a editar no existe; `400` si el administrador intenta desactivarse o quitarse su propio rol, o si el cambio dejaría al sistema sin administrador activo.
+- **Interfaz:** el panel **Administración** solo se muestra a cuentas con rol `admin` y usa las dos rutas de administración descritas arriba. El backend comprueba el rol independientemente de la interfaz.
+- **Límites:** el rol `admin` no permite leer conversaciones ajenas ni gestionar PDF. No existe un rol de Supervisor.
+
+El primer administrador se asigna a una cuenta registrada mediante el [script de administración](../README.md#roles-y-administración-de-cuentas). El campo `profile` de `POST /api/chat` no asigna roles ni concede acceso.
 
 ## POST /api/chat
 

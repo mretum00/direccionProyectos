@@ -295,10 +295,24 @@ La respuesta incluye el nivel de evidencia (`high`, `medium` o `insufficient`), 
  
 - Al iniciar sesión, el backend devuelve un **token**; el frontend lo guarda y lo envía en cada petición (`Authorization: Bearer <token>`).
 - En la BD solo se guarda su **hash** (`users.token_hash`).
-- Cada usuario tiene **una sola sesión**, que **no caduca**: dura hasta que cierra sesión o entra desde otro navegador (lo que cierra la anterior).
-- Si la sesión se cierra o se abre en otro sitio, el backend responde `401` y el frontend vuelve a la pantalla de login. Al abrir la app, el frontend comprueba con `GET /api/auth/me` que el token guardado sigue siendo válido.
+- Cada usuario tiene **una sola sesión**, que **no caduca automáticamente**. Se invalida al cerrar sesión, iniciar otra sesión con la misma cuenta o desactivar la cuenta.
+- Si el token deja de ser válido, las rutas protegidas responden `401` y el frontend vuelve a la pantalla de login. Al abrir la app, el frontend comprueba el token con `GET /api/auth/me`.
 - Las contraseñas se guardan con PBKDF2-SHA256 (600.000 iteraciones) y sal aleatoria; el token es aleatorio y de la BD solo se conserva su hash SHA-256.
 **Limitación conocida del prototipo: las sesiones no caducan automáticamente.** Se acepta porque es un prototipo educativo de uso local, con datos ficticios y sin información sensible. En un entorno real habría que añadir una fecha de expiración al token (por ejemplo `token_expires_at`), rechazar los tokens caducados con `401`, limitar los intentos de inicio de sesión y servir la aplicación por HTTPS.
+
+### Roles y administración de cuentas
+
+- **Usuario (`user`):** el registro público crea una cuenta activa con este rol. Puede usar el chat y gestionar su propio historial.
+- **Administrador (`admin`):** además, tiene acceso a **Administración** en la cabecera. Desde ese panel puede listar cuentas, cambiar su rol y activarlas o desactivarlas. El backend exige el rol `admin` para estas operaciones. No puede acceder a conversaciones ajenas. Desactivar una cuenta cierra su sesión sin borrar su historial.
+- **Perfil de consulta (`mechanic` o `user`):** adapta la respuesta; no cambia el rol ni concede permisos. No existe un rol de Supervisor.
+
+Para asignar el primer administrador, registra primero la cuenta y ejecuta desde la raíz, con el entorno virtual del backend activado y la misma configuración de base de datos:
+
+```bash
+python backend/scripts/crear_admin.py nombre_del_usuario
+```
+
+El script asigna el rol `admin` y activa la cuenta. Las operaciones de gestión se documentan en el [contrato de la API](docs/API_CONTRACT.md#administración-de-cuentas).
  
 ### Notas sobre el comportamiento de los chats
  
@@ -427,10 +441,12 @@ La documentación interactiva está en <http://localhost:8000/docs>. El [contrat
 
 | Método | Ruta | Sesión | Qué hace |
 |---|---|---|---|
-| `POST` | `/api/auth/register` | no | Crea un usuario (`username`, `password` ≥ 8 caracteres) |
+| `POST` | `/api/auth/register` | no | Crea una cuenta activa con rol `user` (`username`, `password` ≥ 8 caracteres) |
 | `POST` | `/api/auth/login` | no | Devuelve `token` y `user` |
 | `POST` | `/api/auth/logout` | sí | Invalida el token |
 | `GET` | `/api/auth/me` | sí | Usuario de la sesión actual |
+| `GET` | `/api/admin/users` | sí, rol `admin` | Lista las cuentas |
+| `PATCH` | `/api/admin/users/{user_id}` | sí, rol `admin` | Cambia el rol o el estado activo de una cuenta |
 | `POST` | `/api/chat` | sí | Pregunta al asistente y la guarda (`conversation_id`, `message_id`, `message`, `engine_version`, `profile`) |
 | `POST` | `/api/chat/{message_id}/cancel` | sí | Cancela la pregunta; si ya estaba guardada, se borra con su respuesta |
 | `GET` | `/api/conversations` | sí | Chats del usuario con sus mensajes |
@@ -467,6 +483,7 @@ python -m pytest -o addopts= -m integration -v
 
 Pruebas que validan decisiones de alcance:
 
+- Los roles, la desactivación de cuentas y el aislamiento de historiales se comprueban en `backend/tests/test_auth_roles.py`.
 - El registro de consultas fallidas ([sección 13](#13-registro-de-auditoría-de-consultas)) se valida en `backend/tests/test_chat_registro.py` y `backend/tests/test_registro.py`.
 - El alcance de solo lectura de la documentación ([sección 17](#17-estado-del-proyecto-alcance-y-validación)) se valida en `backend/tests/test_documents_solo_lectura.py`.
 
