@@ -41,6 +41,25 @@ def test_detecta_riesgo_mencionado_en_el_seguimiento():
     assert any(alerta["code"] == "high_voltage" for alerta in alertas)
 
 
+
+def test_detecta_modo_tortuga_con_luz_roja_de_alta_tension_y_huele_a_quemado():
+    alertas = evaluar_alertas_seguridad(
+        "El coche va como en modo tortuga, se enciende una luz roja de alta "
+        "tensión y huele a quemado. ¿Qué hago?"
+    )
+
+    assert [alerta["code"] for alerta in alertas] == ["high_voltage"]
+    assert alertas[0]["severity"] == "critical"
+
+
+def test_detecta_modo_tortuga_con_luz_roja_de_alta_tension_sin_mencionar_olor():
+    alertas = evaluar_alertas_seguridad(
+        "El coche va en modo tortuga y se enciende una luz roja de alta tensión."
+    )
+
+    assert [alerta["code"] for alerta in alertas] == ["high_voltage"]
+    assert alertas[0]["severity"] == "critical"
+
 def test_no_muestra_alerta_para_consulta_tecnica_normal():
     alertas = evaluar_alertas_seguridad("¿Qué función tiene el componente CMP-05?")
 

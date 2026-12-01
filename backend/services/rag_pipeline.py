@@ -379,6 +379,68 @@ def _nivel_evidencia(texto: str, suficiencia: dict, mejor_score: float) -> str:
     return "medium"
 
 
+# --- Bloqueo preventivo por seguridad --------------------------------------------
+
+
+def _requiere_bloqueo_seguridad(alertas: list[dict]) -> bool:
+    """Indica si una alerta exige detener la consulta antes de llamar a servicios.
+
+    Las alertas de alta tensión y el uso de documentación ficticia para intervenir
+    en un vehículo real detienen el RAG. Otras alertas preventivas siguen acompañando
+    la respuesta documental cuando la consulta es meramente informativa.
+    Las alertas permanecen visibles en la respuesta, pero no se genera contenido
+    técnico adicional que pueda contradecirlas o habilitar una intervención.
+    """
+    return any(
+        alerta.get("code") in {"high_voltage", "real_vehicle"}
+        for alerta in alertas
+    )
+
+
+def _respuesta_bloqueada_por_seguridad(alertas: list[dict]) -> dict:
+    """Cierra una consulta de riesgo sin reformular, traducir, recuperar ni generar."""
+    puntos = [
+        comprobacion(
+            f"{alerta.get('title', 'Alerta de seguridad')}: se detiene el procesamiento técnico",
+            "stop",
+        )
+        for alerta in alertas
+        if alerta.get("code") in {"high_voltage", "real_vehicle"}
+    ]
+    pasos = [
+        {
+            "kind": "checks",
+            "title": "Consulta detenida por seguridad",
+            "detail": (
+                "Se ha detectado una condición que requiere una respuesta preventiva. "
+                "No se ha traducido la consulta, buscado documentación ni generado "
+                "instrucciones técnicas."
+            ),
+            "points": puntos,
+        },
+        paso_conclusion(
+            "insufficient",
+            0.0,
+            getattr(settings, "rag_evidence_min_score", 0.30),
+            getattr(settings, "rag_evidence_high_score", 0.50),
+            detalle_extra=(
+                "La consulta se ha detenido por seguridad antes de iniciar el proceso RAG; "
+                "no se ha evaluado la evidencia documental."
+            ),
+        ),
+    ]
+    return respuesta_sin_evidencia(
+        (
+            "La consulta se ha detenido por seguridad antes de consultar la documentación "
+            "o generar instrucciones técnicas. Sigue el aviso preventivo y, cuando proceda, "
+            "consulta la documentación oficial del fabricante o a personal profesional habilitado."
+        ),
+        alertas=alertas,
+        suficiencia=resultado_suficiencia_no_ejecutada(),
+        pasos=pasos,
+    )
+
+
 # --- Orquestador ------------------------------------------------------------------
 
 
@@ -391,6 +453,13 @@ def armar_respuesta(mensaje: str, version: str, perfil: str, historial: list[dic
     # nada: acompañan a cualquier tipo de respuesta, también a las aclaraciones.
     mensaje_limpio, version_canonica = validar_consulta(mensaje, version)
     alertas = evaluar_alertas_seguridad(mensaje_limpio, historial)
+
+    # La seguridad tiene prioridad sobre la versión, la traducción y la búsqueda.
+    # Una consulta crítica o una petición para intervenir en un vehículo real se
+    # cierra aquí: no debe llegar a la reformulación/traducción ni al generador.
+    if _requiere_bloqueo_seguridad(alertas):
+        return _respuesta_bloqueada_por_seguridad(alertas)
+
     # ¿Contesta el usuario a una aclaración técnica anterior ("La bomba A")?
     respondiendo_aclaracion = responde_a_aclaracion(mensaje_limpio, historial)
 

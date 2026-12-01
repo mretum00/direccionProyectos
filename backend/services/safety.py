@@ -34,10 +34,16 @@ _ALERTAS = {
         "message": (
             "Si esta situación está ocurriendo ahora, detén el vehículo en un lugar seguro y apaga "
             "el sistema solo si puedes hacerlo sin exponerte. No manipules cables, conectores, baterías "
-            "ni componentes de alta tensión (300–400 V), ni manguitos; no intentes desconectar ni "
-            "reparar el sistema. Si hay humo, fuego u olor a quemado, aléjate y solicita asistencia. "
-            "La intervención debe realizarla personal habilitado siguiendo los procedimientos oficiales "
-            "del fabricante (en el sistema ficticio del proyecto se indica Técnico Nivel 3)."
+            "ni componentes de alta tensión (300–400 V), ni sueltes manguitos o desconectes racores; "
+            "no intentes reparar el sistema. Si hay humo, fuego u olor a quemado, aléjate y solicita "
+            "asistencia. Los circuitos CIR-02 (batería) y CIR-03 (electrónica de potencia) discurren "
+            "próximos a componentes de alta tensión: cualquier intervención requiere formación específica "
+            "y el modo de mantenimiento seguro. Cualquier indicio de degradación del aislamiento de alta "
+            "tensión exige personal habilitado. En circuitos presurizados, la presión residual debe liberarse "
+            "de forma controlada antes de desconectar cualquier racor, incluso con el sistema frío; antes "
+            "de abrir un circuito térmico, la temperatura del motor debe ser inferior a 40 °C. La intervención "
+            "debe realizarla personal habilitado siguiendo los procedimientos oficiales del fabricante "
+            "(en el sistema ficticio del proyecto se indica Técnico Nivel 3)."
         ),
     },
     "engine_overheating": {
@@ -123,12 +129,14 @@ def evaluar_alertas_seguridad(
             "humo",
             "olor a quemado",
             "olor quemado",
+            "huele a quemado",
+            "huele quemado",
             "incendio",
             "fuego",
         ),
     )
     modo_tortuga_rojo = "modo tortuga" in texto and _contiene(
-        texto, ("alerta roja", "testigo rojo", "aviso rojo")
+        texto, ("alerta roja", "testigo rojo", "aviso rojo", "luz roja")
     )
     alta_tension_explicita = _contiene(
         texto,

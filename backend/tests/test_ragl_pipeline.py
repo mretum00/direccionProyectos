@@ -117,12 +117,15 @@ def test_aviso_seguridad_se_devuelve_si_no_hay_evidencia(monkeypatch):
     assert resultado["safety_alerts"][0]["code"] == "engine_overheating"
 
 
-def test_aviso_critico_se_conserva_si_falla_groq(monkeypatch):
-    monkeypatch.setattr(rag_pipeline, "reformular_con_historial", lambda mensaje, _historial: mensaje)
-    monkeypatch.setattr(rag_pipeline, "traducir_consulta", lambda mensaje: mensaje)
-    monkeypatch.setattr(rag_pipeline, "buscar_fragmentos", lambda *_: [{"score": 0.8}])
-    monkeypatch.setattr(rag_pipeline, "construir_prompt", lambda *_: "prompt de prueba")
-    monkeypatch.setattr(rag_pipeline, "generar_respuesta", lambda *_: (_ for _ in ()).throw(RuntimeError("Groq no disponible")))
+def test_aviso_critico_alta_tension_detiene_la_consulta_antes_de_groq(monkeypatch):
+    def no_debe_ejecutarse(*_args, **_kwargs):
+        raise AssertionError("Una alerta de alta tensión debe detener el pipeline antes de Groq")
+
+    monkeypatch.setattr(rag_pipeline, "reformular_con_historial", no_debe_ejecutarse)
+    monkeypatch.setattr(rag_pipeline, "traducir_consulta", no_debe_ejecutarse)
+    monkeypatch.setattr(rag_pipeline, "buscar_fragmentos", no_debe_ejecutarse)
+    monkeypatch.setattr(rag_pipeline, "construir_prompt", no_debe_ejecutarse)
+    monkeypatch.setattr(rag_pipeline, "generar_respuesta", no_debe_ejecutarse)
     monkeypatch.setattr(rag_pipeline, "settings", SimpleNamespace(
         rag_top_k=5, rag_evidence_min_score=0.3, rag_evidence_high_score=0.5,
     ))
@@ -133,8 +136,9 @@ def test_aviso_critico_se_conserva_si_falla_groq(monkeypatch):
 
     assert resultado["evidence_status"] == "insufficient"
     assert resultado["sources"] == []
+    assert resultado["documents_consulted"] == 0
     assert resultado["safety_alerts"][0]["code"] == "high_voltage"
-    assert "No se ha podido generar" in resultado["message"]["content"]
+    assert "detenido por seguridad" in resultado["message"]["content"]
 
 
 def test_aviso_seguridad_se_adjunta_a_respuesta_generada(monkeypatch):
@@ -553,14 +557,15 @@ def test_pregunta_comparativa_se_detiene_y_no_se_responde_con_una_sola_version(m
     assert resultado["sources"] == []
 
 
-def test_la_alerta_de_seguridad_se_conserva_si_hay_conflicto_de_version(monkeypatch):
+def test_alerta_alta_tension_tiene_prioridad_sobre_conflicto_de_version(monkeypatch):
     resultado = rag_pipeline.armar_respuesta(
         "Se ha encendido el testigo TES-05 en V1.0. ¿Qué debo hacer?", "V2.0", "user", []
     )
 
-    assert resultado["needs_clarification"] is True
-    assert resultado["clarification_kind"] == "version_mismatch"
+    assert resultado["needs_clarification"] is False
+    assert resultado["evidence_status"] == "insufficient"
     assert any(alerta["code"] == "high_voltage" for alerta in resultado["safety_alerts"])
+    assert "detenido por seguridad" in resultado["message"]["content"]
 
 
 def _preparar_pipeline_r07(monkeypatch, fragmentos, *, suficiencia=True):
@@ -906,7 +911,8 @@ def test_r07_sin_servicio_de_ia_devuelve_el_error_del_servicio(monkeypatch):
     with pytest.raises(LLMServiceError):
         rag_pipeline.armar_respuesta("¿Qué corriente tiene CMP-02?", "V1.0", "mechanic", [])
 
-    # Con un aviso de seguridad se responde igualmente para no perder el aviso.
+    # Una alerta crítica de alta tensión detiene el flujo antes de evaluar R07/Groq.
     resultado = rag_pipeline.armar_respuesta("Se ha encendido el testigo TES-05", "V1.0", "user", [])
     assert resultado["safety_alerts"]
-    assert "No se ha podido generar" in resultado["message"]["content"]
+    assert resultado["evidence_status"] == "insufficient"
+    assert "detenido por seguridad" in resultado["message"]["content"]
