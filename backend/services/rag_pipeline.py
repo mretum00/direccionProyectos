@@ -67,6 +67,7 @@ from .respuestas import (
     construir_fuentes,
     contar_documentos,
     extraer_referencias_citadas,
+    extraer_referencias_verificadas,
     normalizar_intervalos_caudal,
     nueva_respuesta,
     pedir_aclaracion,
@@ -550,6 +551,17 @@ def armar_respuesta(mensaje: str, version: str, perfil: str, historial: list[dic
             verificacion = resultado_verificacion_no_disponible()
 
     referencias = extraer_referencias_citadas(texto, len(cobertura.fragmentos))
+    if verificacion.get("status") == "reviewed":
+        # La lista FUENTE del primer LLM es solo una declaración. Cuando el
+        # verificador ha respaldado todos los claims, sus fragmentos y citas
+        # literales son la referencia de verdad para marcar las fuentes.
+        referencias = extraer_referencias_verificadas(verificacion, cobertura.fragmentos)
+        if not referencias:
+            # Un resultado "reviewed" sin evidencia localizable es inconsistente.
+            # Se degrada a needs_review para usar la vía conservadora.
+            logger.warning("Verificación reviewed sin fuentes verificables; se restringe la respuesta")
+            verificacion["status"] = "needs_review"
+
     if verificacion.get("status") == "needs_review":
         texto, referencias = respuesta_limitada_por_verificacion(verificacion, cobertura.fragmentos)
         verificacion["answer_restricted"] = True
@@ -557,7 +569,7 @@ def armar_respuesta(mensaje: str, version: str, perfil: str, historial: list[dic
 
     # Fuentes y pasos se construyen después de la revisión para reflejar el texto final.
     fuentes = construir_fuentes(cobertura.fragmentos, version_canonica, referencias)
-    if verificacion.get("answer_restricted"):
+    if verificacion.get("answer_restricted") or verificacion.get("status") == "reviewed":
         for indice, fuente in enumerate(fuentes, start=1):
             if indice in referencias:
                 fuente["citation_status"] = "verified"

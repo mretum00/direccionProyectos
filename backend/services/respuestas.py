@@ -143,6 +143,58 @@ def extraer_referencias_citadas(texto_respuesta: str, total_fragmentos: int) -> 
     return {int(valor) for valor in encontrados if 1 <= int(valor) <= total_fragmentos}
 
 
+def extraer_referencias_verificadas(
+    verificacion: dict[str, Any],
+    fragmentos: list[dict],
+) -> set[int]:
+    """Devuelve las fuentes que respaldan literalmente claims verificados.
+
+    A diferencia de ``extraer_referencias_citadas``, no confía en los marcadores
+    [F#] escritos por el primer LLM. Usa los ``source_ids`` y el ``evidence_excerpt``
+    devueltos por el verificador y vuelve a comprobar la cita en el fragmento exacto.
+    Los índices devueltos son 1-based, como los que consume ``construir_fuentes``.
+    """
+    afirmaciones = verificacion.get("claims", [])
+    if not isinstance(afirmaciones, list):
+        return set()
+
+    indices_por_id = {
+        str(fragmento.get("chunk_id")): indice
+        for indice, fragmento in enumerate(fragmentos, start=1)
+        if fragmento.get("chunk_id")
+    }
+    fragmentos_por_id = {
+        str(fragmento.get("chunk_id")): fragmento
+        for fragmento in fragmentos
+        if fragmento.get("chunk_id")
+    }
+
+    referencias: set[int] = set()
+    for afirmacion in afirmaciones:
+        if not isinstance(afirmacion, dict) or afirmacion.get("status") != "supported":
+            continue
+
+        cita = afirmacion.get("evidence_excerpt")
+        ids_fuente = afirmacion.get("source_ids", [])
+        if not isinstance(cita, str) or not cita.strip():
+            continue
+        if isinstance(ids_fuente, str):
+            ids_fuente = [ids_fuente]
+        if not isinstance(ids_fuente, list):
+            continue
+
+        for source_id in ids_fuente:
+            clave = str(source_id)
+            indice = indices_por_id.get(clave)
+            fragmento = fragmentos_por_id.get(clave)
+            if indice is None or fragmento is None:
+                continue
+            if cita_en_texto(cita.strip(), str(fragmento.get("texto", ""))):
+                referencias.add(indice)
+
+    return referencias
+
+
 def construir_fuentes(
     fragmentos: list[dict],
     version: str,
