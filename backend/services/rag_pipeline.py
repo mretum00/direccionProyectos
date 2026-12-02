@@ -512,7 +512,12 @@ def armar_respuesta(mensaje: str, version: str, perfil: str, historial: list[dic
     ])
 
     # 3. Buscar los fragmentos más relevantes de esa versión.
-    consulta.fragmentos = buscar_fragmentos(consulta_tecnica, version_canonica, settings.rag_top_k)
+    consulta.fragmentos = buscar_fragmentos(
+        consulta_tecnica,
+        version_canonica,
+        settings.rag_top_k,
+        pregunta_autonoma,
+    )
     consulta.mejor_score = _mejor_score(consulta.fragmentos)
     if consulta.mejor_score < settings.rag_evidence_min_score:
         return consulta.sin_respuesta(

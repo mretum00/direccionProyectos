@@ -229,14 +229,27 @@ def _nota_version_heredada(chunk_id: str, version: str) -> str:
     )
 
 
-def buscar_fragmentos(consulta_tecnica: str, version: str, top_k: int) -> list[dict]:
+def buscar_fragmentos(
+    consulta_tecnica: str,
+    version: str,
+    top_k: int,
+    consulta_intencion: str | None = None,
+) -> list[dict]:
     """Devuelve los top_k fragmentos relevantes para la versión seleccionada.
 
     `score` conserva la similitud coseno pura y se utiliza para evaluar evidencia.
     `ranking_score` incorpora señales léxicas de código y solo se utiliza para
     ordenar los resultados. Así una coincidencia de código ayuda a recuperar la
     ficha correcta, pero no aumenta artificialmente el nivel de evidencia.
+
+    `consulta_intencion` conserva la pregunta autónoma del usuario y se utiliza
+    exclusivamente para decidir el anclaje operativo y las secciones preferidas.
+    Si no se proporciona, se mantiene el comportamiento anterior para los
+    llamadores existentes.
     """
+    consulta_intencion = (
+        consulta_tecnica if consulta_intencion is None else consulta_intencion
+    )
     fragmentos = cargar_fragmentos()
     vector_pregunta = embedding_normalizado(consulta_tecnica)
     codigos = _extraer_codigos_htm(consulta_tecnica)
@@ -337,14 +350,20 @@ def buscar_fragmentos(consulta_tecnica: str, version: str, top_k: int) -> list[d
     # componente. Se aplica antes del límite por documento para que los pasos
     # no queden fuera por fragmentos introductorios. No altera puntuaciones.
     if getattr(settings, "rag_component_anchor_enabled", False):
-        resultados, _ = reordenar_con_anclaje(consulta_tecnica, resultados)
+        resultados, _ = reordenar_con_anclaje(consulta_intencion, resultados)
 
     # R03: reranking experimental COMBINADA. Se aplica sobre el ranking
     # completo y antes del límite normal de dos fragmentos por documento.
     # Las coincidencias CMP exactas pueden conservarse aunque varias fichas
-    # pertenezcan al mismo PDF. La opción está desactivada por defecto.
+    # pertenezcan al mismo PDF. Los códigos se leen de la consulta técnica,
+    # pero la selección por intención se basa en la pregunta original.
     if getattr(settings, "rag_combined_reranking_enabled", False):
-        return seleccionar_combinada(consulta_tecnica, resultados, top_k)
+        return seleccionar_combinada(
+            consulta_tecnica,
+            resultados,
+            top_k,
+            consulta_intencion=consulta_intencion,
+        )
 
     return _limitar_fragmentos_por_documento(resultados, top_k)
 

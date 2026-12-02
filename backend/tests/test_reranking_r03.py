@@ -11,6 +11,7 @@ Ejecución desde la raíz del repositorio:
 """
 
 from services.ranking_combinado import (
+    extraer_secciones_preferidas,
     seleccionar_baseline,
     seleccionar_combinada,
     seleccionar_intencion_intercalada,
@@ -217,3 +218,52 @@ def test_especificacion_de_un_cmp_sin_ficha_exacta_usa_intercalado():
     esperado = seleccionar_intencion_intercalada(consulta, ranking, top_k=3)
 
     assert ids(resultado) == ids(esperado)
+
+
+def test_mencionar_una_prueba_no_activa_la_seccion_pasos():
+    consulta = (
+        "En una prueba de la bomba CMP-02, ¿qué consumo de corriente "
+        "se considera correcto?"
+    )
+    ranking = [
+        crear_fragmento("DOC_PRINCIPAL", "intro", "Introducción"),
+        crear_fragmento("DOC_PRINCIPAL", "pasos", "Pasos"),
+        crear_fragmento("DOC_PRINCIPAL", "valores", "Valores esperados"),
+        crear_fragmento("DOC_B", "intro", "Introducción"),
+    ]
+
+    assert extraer_secciones_preferidas(consulta) == ["Valores esperados"]
+    resultado = seleccionar_intencion_intercalada(consulta, ranking, top_k=3)
+
+    assert resultado[0]["seccion"] == "Valores esperados"
+    assert all(fragmento["seccion"] != "Pasos" for fragmento in resultado[:2])
+
+
+def test_enriquecimiento_no_cambia_la_intencion_de_seleccion_de_secciones():
+    consulta_original = (
+        "En una prueba de la bomba CMP-02, ¿qué consumo de corriente "
+        "se considera correcto?"
+    )
+    consulta_tecnica = (
+        f"{consulta_original} (procedimiento de comprobación, pasos para verificar)"
+    )
+    ranking = [
+        crear_fragmento("DOC_PRINCIPAL", "intro", "Introducción"),
+        crear_fragmento("CATALOGO", "cmp02", "CMP-02"),
+        crear_fragmento("DOC_PRINCIPAL", "pasos", "Pasos"),
+        crear_fragmento("DOC_B", "intro", "Introducción"),
+        crear_fragmento("DOC_PRINCIPAL", "valores", "Valores esperados"),
+    ]
+
+    resultado = seleccionar_combinada(
+        consulta_tecnica,
+        ranking,
+        top_k=4,
+        consulta_intencion=consulta_original,
+    )
+
+    # El CMP añadido/recuperado desde la consulta técnica sigue identificando
+    # la ficha exacta, pero el texto enriquecido no fuerza la sección Pasos.
+    assert ids(resultado)[0] == "CATALOGO_cmp02"
+    assert resultado[1]["seccion"] == "Valores esperados"
+    assert resultado[1]["seccion"] != "Pasos"

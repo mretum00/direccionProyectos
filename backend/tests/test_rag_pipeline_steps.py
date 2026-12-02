@@ -25,9 +25,20 @@ def test_pipeline_incluye_pasos_operativos_y_suficiencia_r07(monkeypatch):
         }],
         "missing_information": [],
     }
+    pregunta_original = "¿Qué caudal tiene CMP-02?"
+    consulta_enriquecida = (
+        f"{pregunta_original} (procedimiento de comprobación, pasos para verificar)"
+    )
+    llamada_busqueda = {}
+
     monkeypatch.setattr(rag_pipeline, "reformular_con_historial", lambda message, _history: message)
-    monkeypatch.setattr(rag_pipeline, "traducir_consulta", lambda message: message)
-    monkeypatch.setattr(rag_pipeline, "buscar_fragmentos", lambda *_args: fragmentos)
+    monkeypatch.setattr(rag_pipeline, "traducir_consulta", lambda _message: consulta_enriquecida)
+
+    def capturar_busqueda(*args):
+        llamada_busqueda["args"] = args
+        return fragmentos
+
+    monkeypatch.setattr(rag_pipeline, "buscar_fragmentos", capturar_busqueda)
     monkeypatch.setattr(rag_pipeline, "anadir_notas_de_alcance", lambda _q, chunks, _v: chunks)
     monkeypatch.setattr(rag_pipeline, "evaluar_suficiencia_evidencia", lambda *_args: suficiencia)
     monkeypatch.setattr(rag_pipeline, "fragmentos_con_evidencia_validada", lambda chunks, _suff: chunks)
@@ -51,9 +62,15 @@ def test_pipeline_incluye_pasos_operativos_y_suficiencia_r07(monkeypatch):
         ),
     )
 
-    resultado = rag_pipeline.armar_respuesta("¿Qué caudal tiene CMP-02?", "V2.0", "mechanic", [])
+    resultado = rag_pipeline.armar_respuesta(pregunta_original, "V2.0", "mechanic", [])
 
     assert resultado["evidence_sufficiency"]["status"] == "sufficient"
+    assert llamada_busqueda["args"] == (
+        consulta_enriquecida,
+        "V2.0",
+        5,
+        pregunta_original,
+    )
     assert [step["kind"] for step in resultado["steps"]] == ["checks", "query", "search", "analysis", "conclusion"]
     assert resultado["steps"][0]["title"] == "Comprobaciones previas superadas"
     assert resultado["steps"][2]["fragments"][0]["used"] is True

@@ -26,7 +26,7 @@ _PATRON_ESPECIFICACION_TECNICA = re.compile(
     r"peso|par de apriete|vida util)\b"
 )
 _PATRON_ACCION_PROCEDIMENTAL = re.compile(
-    r"\b(como|de que manera|pasos|procedimiento|prueba|comprobar|comprueba|"
+    r"\b(como|de que manera|pasos|procedimiento|instrucciones|comprobar|comprueba|"
     r"verificacion|verificar|verifica|realizar|realiza|ejecutar|ejecuta|"
     r"inspeccionar|inspeccion|sustituir|registrar|confirmar|medir|mide|"
     r"probar|revisar|ajustar|regular|purgar|instalar)\b"
@@ -54,7 +54,7 @@ def extraer_secciones_preferidas(consulta: str) -> list[str]:
     secciones: list[str] = []
 
     if re.search(
-        r"\b(como|pasos|procedimiento|prueba|comprobar|comprueba|"
+        r"\b(como|pasos|procedimiento|instrucciones|comprobar|comprueba|"
         r"verificacion|verificar|realizar|realiza|ejecutar|ejecuta|"
         r"inspeccionar|inspeccion|sustituir|registrar|confirmar)\b",
         consulta_normalizada,
@@ -108,7 +108,7 @@ def _ficha_exacta_componente(
 
 
 def _seleccionar_con_fichas_prioritarias(
-    consulta: str,
+    consulta_intencion: str,
     ranking: list[dict[str, Any]],
     fichas_prioritarias: list[dict[str, Any]],
     top_k: int,
@@ -135,7 +135,9 @@ def _seleccionar_con_fichas_prioritarias(
     ]
     plazas_restantes = top_k - len(seleccionados)
     complemento = (
-        seleccionar_intencion_intercalada(consulta, ranking_restante, plazas_restantes)
+        seleccionar_intencion_intercalada(
+            consulta_intencion, ranking_restante, plazas_restantes
+        )
         if ranking_restante else []
     )
 
@@ -144,7 +146,9 @@ def _seleccionar_con_fichas_prioritarias(
         cantidades_por_documento[documento_de(resultado.get("chunk_id", ""))] += 1
 
     documento_principal = documento_de(ranking[0].get("chunk_id", ""))
-    limite_principal = 3 if len(extraer_secciones_preferidas(consulta)) >= 3 else 2
+    limite_principal = (
+        3 if len(extraer_secciones_preferidas(consulta_intencion)) >= 3 else 2
+    )
     ids_seleccionados = {
         str(resultado.get("chunk_id") or "") for resultado in seleccionados
     }
@@ -285,6 +289,8 @@ def seleccionar_combinada(
     consulta: str,
     ranking: list[dict[str, Any]],
     top_k: int,
+    *,
+    consulta_intencion: str | None = None,
 ) -> list[dict[str, Any]]:
     """Combina fichas CMP exactas y selección intercalada por intención.
 
@@ -298,6 +304,12 @@ def seleccionar_combinada(
     Las consultas que contienen un código HTM mantienen el baseline para no
     interferir con la prioridad absoluta de la ficha DTC exacta.
     """
+    # La consulta técnica conserva los códigos añadidos por el glosario para
+    # identificar CMP/HTM. La intención, en cambio, debe proceder de la pregunta
+    # autónoma del usuario: el enriquecimiento no puede inventar una petición
+    # de pasos, pruebas o verificaciones.
+    consulta_intencion = consulta if consulta_intencion is None else consulta_intencion
+
     if not ranking or es_dtc_exacto(consulta):
         return seleccionar_baseline(ranking, top_k)
 
@@ -307,15 +319,19 @@ def seleccionar_combinada(
         # catálogo debe preceder a fragmentos procedimentales que repiten el valor
         # pero no identifican el componente. Las consultas operativas mantienen
         # el intercalado anterior.
-        if es_consulta_especificacion_un_cmp(consulta):
+        if es_consulta_especificacion_un_cmp(consulta_intencion):
             ficha = _ficha_exacta_componente(ranking, componentes[0])
             if ficha is not None:
                 return _seleccionar_con_fichas_prioritarias(
-                    consulta, ranking, [ficha], top_k
+                    consulta_intencion, ranking, [ficha], top_k
                 )
-        return seleccionar_intencion_intercalada(consulta, ranking, top_k)
+        return seleccionar_intencion_intercalada(
+            consulta_intencion, ranking, top_k
+        )
     if not componentes:
-        return seleccionar_intencion_intercalada(consulta, ranking, top_k)
+        return seleccionar_intencion_intercalada(
+            consulta_intencion, ranking, top_k
+        )
 
     fichas_componentes: list[dict[str, Any]] = []
     ids_componentes: set[str] = set()
@@ -332,7 +348,9 @@ def seleccionar_combinada(
                 break
 
     if not fichas_componentes:
-        return seleccionar_intencion_intercalada(consulta, ranking, top_k)
+        return seleccionar_intencion_intercalada(
+            consulta_intencion, ranking, top_k
+        )
 
     ranking_restante = [
         resultado
@@ -341,7 +359,9 @@ def seleccionar_combinada(
     ]
     plazas_restantes = max(0, top_k - len(fichas_componentes))
     complemento = (
-        seleccionar_intencion_intercalada(consulta, ranking_restante, plazas_restantes)
+        seleccionar_intencion_intercalada(
+            consulta_intencion, ranking_restante, plazas_restantes
+        )
         if plazas_restantes and ranking_restante
         else []
     )
@@ -353,7 +373,9 @@ def seleccionar_combinada(
         cantidades_por_documento[documento_de(resultado.get("chunk_id", ""))] += 1
 
     documento_principal = documento_de(ranking[0].get("chunk_id", ""))
-    limite_principal = 3 if len(extraer_secciones_preferidas(consulta)) >= 3 else 2
+    limite_principal = (
+        3 if len(extraer_secciones_preferidas(consulta_intencion)) >= 3 else 2
+    )
 
     for resultado in complemento:
         chunk_id = str(resultado.get("chunk_id") or "")
