@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { api } from '@/services/api';
+import { AdminPage } from '@/pages/AdminPage';
+import { useAuth } from '@/useAuth';
 import type { Conversation } from '@/types/conversation';
 import type { EngineSelection } from '@/types/engine';
 import { sortByUpdated } from '@/utils/conversation';
@@ -11,10 +13,11 @@ import { Header } from '@/components/ui/Header';
 import { useToast } from '@/useToast';
 import { Sidebar } from '@/components/conversations/ConversationSidebar';
 
-export type Page = 'chat' | 'documents' | 'system';
+export type Page = 'chat' | 'documents' | 'system' | 'admin';
 
 export default function App() {
   const toast = useToast();
+  const { user } = useAuth();
   const [versions, setVersions] = useState<string[]>([]);
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [activeConversationId, setActiveConversationId] = useState<string | null>(null);
@@ -23,6 +26,11 @@ export default function App() {
   const [engineSelectorPrompted, setSelectorPrompted] = useState(false);
   const [page, setPage] = useState<Page>('chat');
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+    // Si el usuario no es admin (o deja de serlo), no puede quedarse en la página de administración.
+  useEffect(() => {
+    if (page === 'admin' && user?.role !== 'admin') setPage('chat');
+  }, [page, user]);
 
   // Versiones que admite el backend. Ninguna queda preseleccionada: el usuario elige versión y tipo de usuario
   // en cada chat nuevo (al abrir un chat guardado, el selector recupera los últimos que se usaron en él).
@@ -121,6 +129,7 @@ export default function App() {
             {page === 'chat' && <ChatWindow />}
             {page === 'documents' && <DocumentsPage />}
             {page === 'system' && <SystemInfoPage />}
+            {page === 'admin' && user?.role === 'admin' && <AdminPage currentUserId={user.id} />}
           </div>
         </div>
       </div>
