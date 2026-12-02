@@ -134,8 +134,8 @@ def test_casos_de_seguridad_bloquean_el_rag_y_la_generacion(
     assert resultado["documents_consulted"] == 0
 
 
-def test_fa02_no_muestra_fuentes_ajenas_si_r07_no_localiza_el_intervalo(monkeypatch):
-    """Una abstención R07 no debe presentar como fuentes documentos irrelevantes."""
+def test_fa02_conserva_fragmentos_consultados_sin_presentarlos_como_respaldo(monkeypatch):
+    """R07 puede mostrar lo consultado, pero nunca como respaldo si falta evidencia."""
     pregunta = "¿Cada cuántos kilómetros le toca cambiar el aceite de la caja de cambios a este coche?"
     fragmentos_ajenos = [
         {
@@ -221,7 +221,19 @@ def test_fa02_no_muestra_fuentes_ajenas_si_r07_no_localiza_el_intervalo(monkeypa
 
     assert resultado["evidence_status"] == "insufficient"
     assert resultado["evidence_sufficiency"]["status"] == "insufficient"
-    assert resultado["sources"] == []
+
+    # Los fragmentos recuperados se conservan para explicar qué se consultó,
+    # pero ninguno debe presentarse como una cita o evidencia de la respuesta.
+    fuentes = resultado["sources"]
+    assert len(fuentes) == len(fragmentos_ajenos)
+    assert {fuente["id"] for fuente in fuentes} == {
+        fragmento["chunk_id"] for fragmento in fragmentos_ajenos
+    }
+    assert all(fuente["citation_status"] == "retrieved" for fuente in fuentes)
+    assert not any(
+        fuente["citation_status"] in {"cited", "verified"}
+        for fuente in fuentes
+    )
 
     contenido = resultado["message"]["content"].casefold()
     assert "caja de cambios" in contenido

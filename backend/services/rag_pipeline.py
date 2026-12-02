@@ -175,11 +175,23 @@ class _Consulta:
             settings.rag_evidence_high_score,
             detalle_extra=motivo,
         ))
+        # En una abstención, los fragmentos se muestran como consultados,
+        # nunca como referencias citadas o evidencia de la respuesta.
+        fuentes_recuperadas = construir_fuentes(
+            [
+                fragmento
+                for fragmento in self.fragmentos
+                if fragmento.get("chunk_id") and "texto" in fragmento
+            ],
+            self.version,
+            set(),
+        )
         return respuesta_sin_evidencia(
             texto,
             pasos=pasos,
             alertas=self.alertas,
             suficiencia=suficiencia,
+            fuentes=fuentes_recuperadas,
             documentos=contar_documentos(self.fragmentos),
         )
 

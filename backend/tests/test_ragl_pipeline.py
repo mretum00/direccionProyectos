@@ -579,6 +579,7 @@ def _preparar_pipeline_r07(monkeypatch, fragmentos, *, suficiencia=True):
             rag_top_k=5,
             rag_evidence_min_score=0.3,
             rag_evidence_high_score=0.5,
+            source_excerpt_chars=700,
             rag_ambiguity_detection_enabled=False,
             rag_claim_verification_enabled=False,
             rag_evidence_sufficiency_enabled=suficiencia,
@@ -620,7 +621,9 @@ def test_r07_bloquea_generacion_si_los_fragmentos_son_relacionados_pero_no_conti
     )
 
     assert resultado["evidence_status"] == "insufficient"
-    assert resultado["sources"] == []
+    assert len(resultado["sources"]) == 1
+    assert resultado["sources"][0]["id"] == fragmentos[0]["chunk_id"]
+    assert resultado["sources"][0]["citation_status"] == "retrieved"
     assert resultado["evidence_sufficiency"]["status"] == "insufficient"
     assert "Amperaje nominal del fusible" in resultado["message"]["content"]
 
