@@ -29,10 +29,9 @@ jobs:
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements-dev.txt
 
-      - name: Ejecutar pruebas de la API (Equipo 3)
-        run: python -m pytest backend/tests/test_api_e3.py -v --junitxml=resultados-api.xml
-
-      - name: Ejecutar el resto de pruebas unitarias del backend
+      # Incluye las pruebas de la API del Equipo 3 (backend/tests/test_api_e3.py)
+      # y las pruebas unitarias que ya existían en el repositorio.
+      - name: Ejecutar pruebas del backend y de la API
         run: python -m pytest -v --junitxml=resultados-backend.xml
 
       - name: Guardar resultados
