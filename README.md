@@ -49,7 +49,7 @@ Asistente técnico basado en RAG (Retrieval-Augmented Generation) sobre la docum
  
 - **RAM:** 4 GB mínimo (8 GB recomendado; el modelo de embeddings se carga en memoria).
 - **Disco:** unos 3 GB libres (dependencias de Python, `node_modules` y modelo de embeddings).
-- **Internet:** necesario para instalar dependencias, **descargar el modelo de embeddings la primera vez** y y llamar a la API de Groq en cada consulta.
+- **Internet:** necesario para instalar dependencias, **descargar el modelo de embeddings la primera vez** y llamar a la API de Groq en cada consulta.
 - **Puertos libres:** `8000` (backend) y `5173` (frontend).
 ### Sistemas operativos
  
@@ -125,7 +125,7 @@ VITE_API_URL=http://localhost:8000
 | `CORS_ORIGINS` | No | Ver `.env.example` | Orígenes permitidos, separados por comas. La plantilla admite `http://localhost:5173` y `http://127.0.0.1:5173` |
 | `LOG_LEVEL` | No | `INFO` | `DEBUG`, `INFO`, `WARNING`, `ERROR` |
 | `DB_NAME` | No | `thermodrive_rag.db` | BD vectorial (ruta relativa a la raíz del repo, o absoluta) |
-| `APP_DB_NAME` | No | `thermodrive_app.db` | BD de usuarios e historial (ruta relativa a la raíz del repo, o absoluta) |
+| `APP_DB_NAME` | No | `thermodrive_app.db` | BD de usuarios, roles e historial (ruta relativa a la raíz del repo, o absoluta). En Docker debe apuntar a un volumen (por ejemplo `/data/thermodrive_app.db`) para conservar los datos al reiniciar o actualizar |
 | `MANUALS_DIR` | No | `manual_htm240` | Carpeta de manuales a indexar (relativa a `backend/db/`, o absoluta) |
 | `EMBEDDING_MODEL` | No | `paraphrase-multilingual-MiniLM-L12-v2` | Modelo de embeddings. **Debe ser el mismo al generar la BD y al responder** |
 | `LLM_MODEL` | No | `openai/gpt-oss-20b` | Modelo de Groq |
@@ -295,7 +295,7 @@ La respuesta incluye el nivel de evidencia (`high`, `medium` o `insufficient`), 
  
 - Al iniciar sesión, el backend devuelve un **token**; el frontend lo guarda y lo envía en cada petición (`Authorization: Bearer <token>`).
 - En la BD solo se guarda su **hash** (`users.token_hash`).
-- Cada usuario tiene **una sola sesión**, que **no caduca automáticamente**. Se invalida al cerrar sesión, iniciar otra sesión con la misma cuenta o desactivar la cuenta.
+- Cada usuario tiene **una sola sesión activa**, que **no caduca automáticamente**. Se invalida al cerrar sesión, iniciar otra sesión con la misma cuenta o desactivar la cuenta. La cuenta se puede usar desde cualquier dispositivo con las mismas credenciales y el historial es el mismo en todos; si se entra desde un segundo dispositivo, la sesión del primero se cierra y el frontend lo avisa.
 - Si el token deja de ser válido, las rutas protegidas responden `401` y el frontend vuelve a la pantalla de login. Al abrir la app, el frontend comprueba el token con `GET /api/auth/me`.
 - Las contraseñas se guardan con PBKDF2-SHA256 (600.000 iteraciones) y sal aleatoria; el token es aleatorio y de la BD solo se conserva su hash SHA-256.
 **Limitación conocida del prototipo: las sesiones no caducan automáticamente.** Se acepta porque es un prototipo educativo de uso local, con datos ficticios y sin información sensible. En un entorno real habría que añadir una fecha de expiración al token (por ejemplo `token_expires_at`), rechazar los tokens caducados con `401`, limitar los intentos de inicio de sesión y servir la aplicación por HTTPS.
@@ -313,6 +313,14 @@ python backend/scripts/crear_admin.py nombre_del_usuario
 ```
 
 El script asigna el rol `admin` y activa la cuenta. Las operaciones de gestión se documentan en el [contrato de la API](docs/API_CONTRACT.md#administración-de-cuentas).
+
+Reglas de la administración:
+
+- El rol nunca se acepta desde la petición de registro: aunque se envíe `"role": "admin"`, la cuenta se crea como `user`. El único camino para crear un administrador es el script anterior o el panel de otro administrador.
+- Un administrador **no puede quitarse su propio rol ni desactivar su propia cuenta**, y siempre debe quedar al menos un administrador activo (en ambos casos el backend responde `400`).
+- Las cuentas **se desactivan, no se borran**: borrar un usuario eliminaría en cascada sus conversaciones. Una cuenta desactivada pierde su sesión y no puede iniciar sesión (`403`) hasta que un administrador la reactive; su historial se conserva.
+- El administrador gestiona cuentas, no contenido: no puede leer, modificar ni borrar las conversaciones de otros usuarios (recibe `404`, igual que cualquier otra cuenta).
+- Las bases de datos creadas antes de los roles se actualizan solas al arrancar el backend: se añaden las columnas `role` (por defecto `user`) y `active` (por defecto activa) sin perder usuarios ni conversaciones. Tras la migración, asigna el primer administrador con el script.
  
 ### Notas sobre el comportamiento de los chats
  
@@ -358,7 +366,7 @@ URLs esperadas: frontend en <http://localhost:5173> y backend en <http://localho
  
 | Dato | Ruta | Motivo |
 |---|---|---|
-| `thermodrive_app.db` | raíz del proyecto | Usuarios y chats |
+| `thermodrive_app.db` | raíz del proyecto (o la ruta de `APP_DB_NAME`) | Usuarios, roles y chats. Debe montarse como volumen para que las cuentas y el historial sobrevivan a `docker compose down` y a las actualizaciones |
 | `thermodrive_rag.db` | raíz del proyecto | Base RAG (evita regenerarla en cada arranque) |
 | `backend/logs/` | `backend/logs/` | Registro de auditoría |
 | Caché del modelo de embeddings | caché de Hugging Face | Evita descargarlo en cada build |
@@ -424,6 +432,8 @@ Con el backend parado, sustituye `thermodrive_app.db` por la copia (`thermodrive
 | `thermodrive_rag.db` | Se regenera solo si ejecutas el generador |
 | `.env` | Se conserva (no está en Git) |
 | `backend/logs/` | Se conserva (no está en Git) |
+
+**Migración automática de `thermodrive_app.db`:** al arrancar, el backend añade las columnas que falten (por ejemplo `role` y `active` de los usuarios) y conserva los datos existentes. Aun así, haz la copia de seguridad de la sección 9.1 antes de actualizar.
  
 ---
  
@@ -483,7 +493,7 @@ python -m pytest -o addopts= -m integration -v
 
 Pruebas que validan decisiones de alcance:
 
-- Los roles, la desactivación de cuentas y el aislamiento de historiales se comprueban en `backend/tests/test_auth_roles.py`.
+- La autenticación, los roles y el aislamiento de historiales se comprueban con varias cuentas en `backend/tests/test_auth_roles.py` (8 pruebas): la contraseña no se guarda en claro, el registro ignora un rol enviado, el cierre de sesión invalida el token, un usuario no puede leer, renombrar, duplicar ni borrar conversaciones de otro, un usuario normal recibe `403` en las rutas de administración, un administrador puede desactivar y reactivar cuentas, no puede quitarse su rol y no ve conversaciones ajenas.
 - El registro de consultas fallidas ([sección 13](#13-registro-de-auditoría-de-consultas)) se valida en `backend/tests/test_chat_registro.py` y `backend/tests/test_registro.py`.
 - El alcance de solo lectura de la documentación ([sección 17](#17-estado-del-proyecto-alcance-y-validación)) se valida en `backend/tests/test_documents_solo_lectura.py`.
 
@@ -529,14 +539,15 @@ thermodrive_rag.db            BD vectorial (la genera backend/db/database_genera
 thermodrive_app.db            Usuarios y chats (se crea sola; no se versiona)
 frontend/                     Interfaz React + Vite
   src/config.ts               Única lectura de variables VITE_*
-  src/pages/, components/     Vistas
+  src/pages/, components/     Vistas (AdminPage.tsx: administración de cuentas)
   src/hooks/                  useChat, useConversations
   src/auth.tsx                Sesión
   src/services/api.ts         Único punto de llamada al backend
 backend/                      API FastAPI
   config.py                   Única lectura de variables de entorno
   main.py                     Arranque, CORS y registro de rutas
-  routers/                    Endpoints HTTP
+  routers/                    Endpoints HTTP (auth.py, admin.py, chat.py...)
+  scripts/                    crear_admin.py: asigna el rol de administrador
   services/                   Lógica
     auth.py                   Registro, login, sesiones (PBKDF2 + token con hash)
     rag_pipeline.py           Orquestador del RAG (armar_respuesta)
@@ -573,6 +584,11 @@ docs/                         API_CONTRACT.md
 | El frontend dice que no puede conectar | `VITE_API_URL` incorrecta o servicios sin reiniciar | Revisa `VITE_API_URL`, comprueba que el backend responde en `/api/versions` y reinicia `npm run dev` |
 | Error de CORS en la consola del navegador | `CORS_ORIGINS` no incluye el origen del frontend | Añade el origen (p. ej. `http://localhost:5173`) y reinicia el backend |
 | Te devuelve siempre al login | Sesión cerrada o abierta en otro navegador (401) | Inicia sesión de nuevo; solo hay una sesión activa por usuario |
+| «Cuenta desactivada. Contacta con un administrador» al iniciar sesión (403) | Un administrador desactivó la cuenta | Pide a un administrador que la active desde **Administración** |
+| No aparece el botón **Administración** | La cuenta no tiene rol `admin`, o la sesión se abrió antes de asignarlo | Asigna el rol con `python backend/scripts/crear_admin.py usuario`, cierra sesión y vuelve a entrar |
+| `403` en `/api/admin/...` | La cuenta no es administradora | Usa una cuenta con rol `admin` |
+| Pantalla en blanco tras iniciar sesión | Error de ejecución del frontend; Vite no recogió un cambio (frecuente en WSL con OneDrive) | Abre la consola del navegador (F12), reinicia `npm run dev` y recarga con Ctrl + Shift + R |
+| «El servicio de IA no está disponible por un problema de configuración» | Falta `GROQ_API_KEY` o no es válida. No afecta al login, a los roles ni al historial | Revisa la clave en `.env` (sección 3) y reinicia el backend |
 | La primera consulta tarda mucho | Descarga del modelo de embeddings | Es normal la primera vez; necesita internet. Las siguientes son más rápidas |
 | La descarga del modelo falla | Sin internet, proxy o firewall | Comprueba la conexión y reintenta; en redes restringidas, permite el acceso a huggingface.co |
 | Los cambios del `.env` no se aplican | Servicios no reiniciados | Reinicia backend y frontend |
@@ -615,6 +631,27 @@ Las consultas fallidas no se guardan en el historial, para permitir reintentos s
 
 Validación: `backend/tests/test_chat_registro.py` y `backend/tests/test_registro.py`.
 
+### Autenticación, roles e historial personalizado (tarea 8)
+
+**2 de diciembre de 2026.** Implementado y validado el sistema multiusuario.
+
+| Requisito | Estado | Dónde |
+|---|---|---|
+| Registro, inicio y cierre de sesión con credenciales propias | Hecho | [Sección 7](#autenticación-y-sesiones) |
+| Contraseñas seguras | Hecho: PBKDF2-SHA256 con sal; del token solo se guarda su hash | Sección 7 |
+| Historial asociado a cada usuario; nadie accede al de otro | Hecho: el acceso a una conversación ajena responde `404` en todas las operaciones | Sección 7 y `test_auth_roles.py` |
+| Roles administrador y usuario | Hecho: `role` y `active` en la tabla `users`, panel **Administración** y rutas `/api/admin/users` | [Sección 7](#roles-y-administración-de-cuentas) |
+| Persistencia tras reiniciar o actualizar | Hecho en ejecución local: `thermodrive_app.db` no se borra y se migra sola | [Sección 9](#9-actualizar-la-aplicación-conservando-los-datos) |
+| Compatibilidad con Docker | Preparada: la ruta de la BD se configura con `APP_DB_NAME` para montarla como volumen. Pendiente de probar cuando exista el despliegue con Docker | [Sección 8](#8-ejecución-con-docker) |
+| Pruebas con diferentes cuentas | Hecho: 8 pruebas automáticas y comprobación manual en el navegador con varias cuentas (administrador y usuarios), verificando que cada una ve solo su historial | `backend/tests/test_auth_roles.py` |
+
+Decisiones de alcance:
+
+- El administrador **solo gestiona cuentas** (listar, cambiar rol, activar y desactivar); no accede a conversaciones ajenas, para proteger la privacidad de los técnicos.
+- Las cuentas se desactivan en lugar de borrarse, para no perder historiales por accidente.
+- Se mantiene **una sesión activa por cuenta**. La cuenta es utilizable desde cualquier dispositivo, pero entrar en otro cierra la sesión anterior. Admitir sesiones simultáneas requeriría una tabla de sesiones con caducidad y queda como mejora.
+- No existe un rol de Supervisor: el perfil de consulta (`mechanic` o `user`) solo adapta la respuesta y no concede permisos.
+
 ### Instalación limpia (A-251)
 
 **1 de diciembre de 2026.** Validada en una copia nueva del commit `2b593d8` en Linux (WSL2, x86-64), con Python 3.12.3, PyTorch 2.15.0+cpu, Node.js 18.19.1 y npm 9.2.0. Se creó un entorno virtual nuevo y se usó la base documental incluida, sin regenerarla.
@@ -627,5 +664,6 @@ La entrega reproducible es el repositorio con este README, `requirements.txt`, `
 
 ### Pendiente
 
-- Ejecución con Docker ([sección 8](#8-ejecución-con-docker)).
+- Ejecución con Docker ([sección 8](#8-ejecución-con-docker)), incluida la comprobación de que cuentas, roles e historial persisten tras `docker compose down` y `up`.
+- Sesiones simultáneas en varios dispositivos (mejora de la tarea 8).
 - Caducidad de las sesiones (limitación conocida, [sección 7](#autenticación-y-sesiones)).
