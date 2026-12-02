@@ -1,0 +1,76 @@
+# Tarea 11 (Equipo 3): ejecuta las pruebas automáticas en cada push y Pull Request.
+# No usa la clave de Groq: las pruebas de la API no llaman al modelo y las de la web
+# simulan el backend. La validación de si la IA acierta sigue siendo manual (Equipos 2 y 4).
+
+name: Pruebas automáticas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  backend:
+    name: API y backend (pytest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias (PyTorch solo CPU)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-dev.txt
+
+      - name: Ejecutar pruebas de la API (Equipo 3)
+        run: python -m pytest backend/tests/test_api_e3.py -v --junitxml=resultados-api.xml
+
+      - name: Ejecutar el resto de pruebas unitarias del backend
+        run: python -m pytest -v --junitxml=resultados-backend.xml
+
+      - name: Guardar resultados
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-backend
+          path: resultados-*.xml
+
+  web:
+    name: Interfaz web (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Instalar dependencias del frontend
+        run: npm ci --prefix frontend
+
+      - name: Instalar Playwright y Chromium
+        working-directory: e2e
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+
+      - name: Ejecutar pruebas de la web
+        working-directory: e2e
+        run: npx playwright test
+
+      - name: Guardar informe de Playwright
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe-playwright
+          path: |
+            e2e/playwright-report/
+            e2e/test-results/
