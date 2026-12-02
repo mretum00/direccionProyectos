@@ -222,6 +222,15 @@ def _resolver_seleccion_aclaracion(mensaje: str, historial: list[dict]) -> str |
 
     # Mantenimiento: aceptar un objetivo documental concreto.
     if "mantenimiento" in ultima_aclaracion or "intervalo" in ultima_aclaracion:
+        # La aclaración también permite indicar una operación no enumerada.
+        # La transmisión es un objetivo concreto aunque no tenga código CMP.
+        if _contiene_alguno(respuesta, (
+            "aceite de la caja de cambios", "aceite caja de cambios",
+            "aceite de transmision", "aceite transmision", "transmision",
+            "caja de cambios", "caja cambios", "caja de velocidades", "caja velocidades",
+        )):
+            return "aceite de transmisión de la caja de cambios"
+
         objetivos = {
             "filtro": "filtro del circuito de batería CMP-24",
             "refrigerante": "refrigerante del sistema",
@@ -496,8 +505,11 @@ def detectar_aclaracion_tecnica(mensaje: str) -> dict[str, str] | None:
         tiene_cmp
         or tiene_tes
         or tiene_circuito
-        or _contiene_alguno(texto, ("refrigerante", "filtro", "bomba", "bateria",
-                                    "motor", "circuito", "electroventilador", "valvula"))
+        or _contiene_alguno(texto, (
+            "refrigerante", "filtro", "bomba", "bateria", "motor", "circuito",
+            "electroventilador", "valvula", "transmision", "caja de cambios",
+            "caja cambios", "caja de velocidades", "caja velocidades",
+        ))
     )
     if pregunta_mantenimiento and not identifica_objeto_mantenimiento:
         return {
