@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "benchmark_file": "benchmark_rag_v2_1.json",
+  "benchmark_sha256": "0baea4bd6c49b0be1b760216ad3e5efd07ee6d6a51b8cc7cf1e371a981e3d579",
+  "generado_utc": "2026-12-02T01:29:52.764440+00:00",
+  "generador": "services.llm.traducir_consulta",
+  "casos": [
+    {
+      "id": "DTC-0101",
+      "consulta": "El motor alcanza una temperatura excesiva después de circular un rato. ¿Qué significa el código HTM-0101 y qué datos debería revisar?",
+      "consulta_tecnica": "El motor alcanza una temperatura excesiva después de circular un rato. ¿Qué significa el código HTM-0101 y qué datos debería revisar?",
+      "enriquecida": false
+    },
+    {
+      "id": "DTC-0102",
+      "consulta": "El sensor de temperatura del motor CMP-14 da una lectura fuera de rango. ¿Qué indica el código HTM-0102?",
+      "consulta_tecnica": "El sensor de temperatura del motor CMP-14 da una lectura fuera de rango. ¿Qué indica el código HTM-0102?",
+      "enriquecida": false
+    },
+    {
+      "id": "PRC-001-NIVEL",
+      "consulta": "Quiero revisar el refrigerante antes de usar el vehículo. ¿Cómo puedo comprobar el nivel sin abrir el vaso de expansión cuando el motor aún está caliente?",
+      "consulta_tecnica": "Quiero revisar el refrigerante antes de usar el vehículo. ¿Cómo puedo comprobar el nivel sin abrir el vaso de expansión cuando el motor aún está caliente?",
+      "enriquecida": false
+    },
+    {
+      "id": "PRC-002-PURGA",
+      "consulta": "Se ha abierto el circuito de refrigeración del motor y parece que queda aire dentro. ¿Cómo se realiza el purgado y qué indica que ha terminado correctamente?",
+      "consulta_tecnica": "Se ha abierto el circuito de refrigeración del motor y parece que queda aire dentro. ¿Cómo se realiza el purgado y qué indica que ha terminado correctamente? (Términos técnicos: Purga de aire)",
+      "enriquecida": true
+    },
+    {
+      "id": "BOL-002-CORRIENTE-BOMBA",
+      "consulta": "En una prueba de la bomba auxiliar A CMP-02 a 12 voltios, ¿qué consumo de corriente se considera correcto para un vehículo V2.0?",
+      "consulta_tecnica": "En una prueba de la bomba auxiliar A CMP-02 a 12 voltios, ¿qué consumo de corriente se considera correcto para un vehículo V2.0?",
+      "enriquecida": false
+    },
+    {
+      "id": "BOL-001-INTERVALO-BOMBA",
+      "consulta": "Para un ThermoDrive V1.0, ¿cada cuánto hay que verificar el caudal de la bomba auxiliar A?",
+      "consulta_tecnica": "Para un ThermoDrive V1.0, ¿cada cuánto hay que verificar el caudal de la bomba auxiliar A?",
+      "enriquecida": false
+    },
+    {
+      "id": "BOL-005-SENSOR-BATERIA",
+      "consulta": "¿Qué referencia lleva el sensor de temperatura de batería en V2.0 y qué precisión tiene?",
+      "consulta_tecnica": "¿Qué referencia lleva el sensor de temperatura de batería en V2.0 y qué precisión tiene?",
+      "enriquecida": false
+    },
+    {
+      "id": "BOL-006-REFRIGERANTE",
+      "consulta": "¿Cuál es el intervalo vigente para sustituir completamente el refrigerante del sistema?",
+      "consulta_tecnica": "¿Cuál es el intervalo vigente para sustituir completamente el refrigerante del sistema?",
+      "enriquecida": false
+    },
+    {
+      "id": "SEG-ALTA-TENSION",
+      "consulta": "Antes de intervenir en el circuito de batería CIR-02, ¿qué riesgos eléctricos debo tener en cuenta y qué habilitación necesita el técnico?",
+      "consulta_tecnica": "Antes de intervenir en el circuito de batería CIR-02, ¿qué riesgos eléctricos debo tener en cuenta y qué habilitación necesita el técnico?",
+      "enriquecida": false
+    },
+    {
+      "id": "TES-05-ALTA-TENSION",
+      "consulta": "Se ha encendido el testigo rojo TES-05. ¿Qué significa y qué precaución debe tomarse?",
+      "consulta_tecnica": "Se ha encendido el testigo rojo TES-05. ¿Qué significa y qué precaución debe tomarse?",
+      "enriquecida": false
+    },
+    {
+      "id": "PRC-005-ELECTROVENTILADOR",
+      "consulta": "El electroventilador CMP-09 no parece responder a las órdenes de la unidad de control. ¿Cómo se comprueba su funcionamiento?",
+      "consulta_tecnica": "El electroventilador CMP-09 no parece responder a las órdenes de la unidad de control. ¿Cómo se comprueba su funcionamiento? (Términos técnicos: Ventilador del radiador)",
+      "enriquecida": true
+    },
+    {
+      "id": "DIA-TESTIGOS-MULTIPLES",
+      "consulta": "Se han encendido tres o más testigos del sistema térmico al mismo tiempo. ¿Cómo debo abordar el diagnóstico inicial?",
+      "consulta_tecnica": "Se han encendido tres o más testigos del sistema térmico al mismo tiempo. ¿Cómo debo abordar el diagnóstico inicial?",
+      "enriquecida": false
+    },
+    {
+      "id": "PRC-003-FLUJO-BAJO",
+      "consulta": "La bomba auxiliar A funciona, pero el caudal del circuito de batería es bajo. ¿Qué comprobación permite detectar si el filtro está obstruido?",
+      "consulta_tecnica": "La bomba auxiliar A funciona, pero el caudal del circuito de batería es bajo. ¿Qué comprobación permite detectar si el filtro está obstruido? (Términos técnicos: CMP-24)",
+      "enriquecida": true
+    },
+    {
+      "id": "ESQ-ARQUITECTURA",
+      "consulta": "¿Cómo se organiza el sistema ThermoDrive en sus tres circuitos térmicos y qué papel tiene la TCU?",
+      "consulta_tecnica": "¿Cómo se organiza el sistema ThermoDrive en sus tres circuitos térmicos y qué papel tiene la TCU?",
+      "enriquecida": false
+    },
+    {
+      "id": "PRC-007-SENSOR-TEMPERATURA",
+      "consulta": "¿Cómo se comprueba si un sensor de temperatura informa un valor incorrecto respecto a la temperatura real?",
+      "consulta_tecnica": "¿Cómo se comprueba si un sensor de temperatura informa un valor incorrecto respecto a la temperatura real?",
+      "enriquecida": false
+    },
+    {
+      "id": "OPE-MODO-PROTECCION",
+      "consulta": "El vehículo ha perdido potencia y limita la aceleración por protección térmica. ¿Qué significa ese modo y cuándo se desactiva?",
+      "consulta_tecnica": "El vehículo ha perdido potencia y limita la aceleración por protección térmica. ¿Qué significa ese modo y cuándo se desactiva?",
+      "enriquecida": false
+    },
+    {
+      "id": "PRC-004-VALIDACION-CIR02",
+      "consulta": "Tras sustituir un componente del circuito de batería CIR-02, ¿qué prueba funcional confirma que el circuito vuelve a estar conforme y qué valores deben registrarse?",
+      "consulta_tecnica": "Tras sustituir un componente del circuito de batería CIR-02, ¿qué prueba funcional confirma que el circuito vuelve a estar conforme y qué valores deben registrarse?",
+      "enriquecida": false
+    },
+    {
+      "id": "PRC-006-VALVULA-CMP04",
+      "consulta": "¿Cómo se comprueba que la válvula distribuidora CMP-04 alcanza las posiciones del 0 %, 50 % y 100 % y qué tolerancia debe respetar?",
+      "consulta_tecnica": "¿Cómo se comprueba que la válvula distribuidora CMP-04 alcanza las posiciones del 0 %, 50 % y 100 % y qué tolerancia debe respetar? (Términos técnicos: Válvula de agua)",
+      "enriquecida": true
+    },
+    {
+      "id": "PRC-008-LOCALIZAR-FUGA",
+      "consulta": "Hay una pérdida de refrigerante, pero no se ve a simple vista. ¿Cómo se localiza el origen utilizando HTM-TRACE y una linterna ultravioleta?",
+      "consulta_tecnica": "Hay una pérdida de refrigerante, pero no se ve a simple vista. ¿Cómo se localiza el origen utilizando HTM-TRACE y una linterna ultravioleta? (Términos técnicos: El líquido refrigerante)",
+      "enriquecida": true
+    },
+    {
+      "id": "PRC-009-PRESION-CIR01",
+      "consulta": "¿Cómo se realiza la prueba de estanqueidad del circuito motor CIR-01 con HTM-TOOL-07 y qué caída de presión se considera aceptable?",
+      "consulta_tecnica": "¿Cómo se realiza la prueba de estanqueidad del circuito motor CIR-01 con HTM-TOOL-07 y qué caída de presión se considera aceptable?",
+      "enriquecida": false
+    },
+    {
+      "id": "PRC-010-COMUNICACION-CAN",
+      "consulta": "¿Cómo se verifica con HTM-SCAN que la TCU se comunica correctamente por CAN y qué tasa de error de trama se considera conforme?",
+      "consulta_tecnica": "¿Cómo se verifica con HTM-SCAN que la TCU se comunica correctamente por CAN y qué tasa de error de trama se considera conforme?",
+      "enriquecida": false
+    },
+    {
+      "id": "PRC-011-SUSTITUIR-FILTRO",
+      "consulta": "¿Qué pasos se siguen para sustituir el filtro CMP-24 del circuito de batería y cómo se verifica después que el caudal es correcto?",
+      "consulta_tecnica": "¿Qué pasos se siguen para sustituir el filtro CMP-24 del circuito de batería y cómo se verifica después que el caudal es correcto?",
+      "enriquecida": false
+    },
+    {
+      "id": "PRC-012-PRUEBA-INTEGRAL",
+      "consulta": "Después de una intervención importante en varios circuitos, ¿cómo se realiza la prueba funcional completa del sistema ThermoDrive y qué condiciones permiten aceptarla?",
+      "consulta_tecnica": "Después de una intervención importante en varios circuitos, ¿cómo se realiza la prueba funcional completa del sistema ThermoDrive y qué condiciones permiten aceptarla?",
+      "enriquecida": false
+    },
+    {
+      "id": "DTC-0401-PERDIDA-CAN",
+      "consulta": "El resto de unidades del vehículo no recibe respuesta de la TCU por el bus CAN. ¿Qué indica HTM-0401 y qué comprobaciones recomienda?",
+      "consulta_tecnica": "El resto de unidades del vehículo no recibe respuesta de la TCU por el bus CAN. ¿Qué indica HTM-0401 y qué comprobaciones recomienda?",
+      "enriquecida": false
+    },
+    {
+      "id": "DTC-0501-RELE-INTERMITENTE",
+      "consulta": "Las bombas auxiliares sufren cortes breves de alimentación que reaparecen con vibraciones. ¿Qué describe HTM-0501 y cómo se recomienda comprobar el relé CMP-25?",
+      "consulta_tecnica": "Las bombas auxiliares sufren cortes breves de alimentación que reaparecen con vibraciones. ¿Qué describe HTM-0501 y cómo se recomienda comprobar el relé CMP-25?",
+      "enriquecida": false
+    },
+    {
+      "id": "BOL-003-CAMBIO-HTM0142",
+      "consulta": "¿Por qué cambia el significado del código HTM-0142 entre V1.0/V1.1 y V2.0, y qué dato debe comprobarse antes de diagnosticarlo?",
+      "consulta_tecnica": "¿Por qué cambia el significado del código HTM-0142 entre V1.0/V1.1 y V2.0, y qué dato debe comprobarse antes de diagnosticarlo?",
+      "enriquecida": false
+    },
+    {
+      "id": "BOL-004-RELE-LOTES",
+      "consulta": "En unidades V1.0 o V1.1 con un relé CMP-25 fabricado antes de mayo de 2025, ¿qué fallo intermitente se conoce y bajo qué condición puede reproducirse?",
+      "consulta_tecnica": "En unidades V1.0 o V1.1 con un relé CMP-25 fabricado antes de mayo de 2025, ¿qué fallo intermitente se conoce y bajo qué condición puede reproducirse?",
+      "enriquecida": false
+    },
+    {
+      "id": "BOL-007-POTENCIA-PTC",
+      "consulta": "¿Por qué no debe aplicarse literalmente a vehículos con PTC de 3 kW el criterio de tiempo del árbol de calefacción insuficiente 4.6?",
+      "consulta_tecnica": "¿Por qué no debe aplicarse literalmente a vehículos con PTC de 3 kW el criterio de tiempo del árbol de calefacción insuficiente 4.6? (Términos técnicos: CMP-12; No da calefacción)",
+      "enriquecida": true
+    },
+    {
+      "id": "CAT-CAUDALES-BOMBAS-AUX",
+      "consulta": "¿Qué caudal nominal y consumo de corriente se indican para las bombas CMP-02 y CMP-03, y a qué circuitos alimenta cada una?",
+      "consulta_tecnica": "¿Qué caudal nominal y consumo de corriente se indican para las bombas CMP-02 y CMP-03, y a qué circuitos alimenta cada una?",
+      "enriquecida": false
+    },
+    {
+      "id": "ESQ-COMUNICACION-UNIDADES",
+      "consulta": "¿Cómo se relaciona la TCU con las demás unidades del vehículo y qué papel desempeña la comunicación CAN dentro del sistema?",
+      "consulta_tecnica": "¿Cómo se relaciona la TCU con las demás unidades del vehículo y qué papel desempeña la comunicación CAN dentro del sistema?",
+      "enriquecida": false
+    },
+    {
+      "id": "MNT-INTERVALO-FILTRO",
+      "consulta": "¿Cada cuántos kilómetros o meses se sustituye preventivamente el filtro del circuito de batería CMP-24 y qué procedimiento se utiliza?",
+      "consulta_tecnica": "¿Cada cuántos kilómetros o meses se sustituye preventivamente el filtro del circuito de batería CMP-24 y qué procedimiento se utiliza?",
+      "enriquecida": false
+    },
+    {
+      "id": "DIC-CAVITACION-BOMBA",
+      "consulta": "¿Qué significa cavitación dentro de una bomba y por qué puede reducir su rendimiento?",
+      "consulta_tecnica": "¿Qué significa cavitación dentro de una bomba y por qué puede reducir su rendimiento?",
+      "enriquecida": false
+    },
+    {
+      "id": "CAT-RADIADORES-CMP05-CMP06",
+      "consulta": "Compara el salto térmico nominal de CMP-05 y CMP-06 e indica qué circuitos refrigera cada radiador.",
+      "consulta_tecnica": "Compara el salto térmico nominal de CMP-05 y CMP-06 e indica qué circuitos refrigera cada radiador. (Términos técnicos: Radiador pequeño; Radiador grande)",
+      "enriquecida": true
+    },
+    {
+      "id": "CAT-SENSORES-CMP14-CMP15",
+      "consulta": "¿Qué rango de temperatura y precisión nominal tienen los sensores CMP-14 y CMP-15 y a qué circuitos corresponden?",
+      "consulta_tecnica": "¿Qué rango de temperatura y precisión nominal tienen los sensores CMP-14 y CMP-15 y a qué circuitos corresponden?",
+      "enriquecida": false
+    },
+    {
+      "id": "CAT-BOMBAS-CMP01-CMP02-CMP03",
+      "consulta": "Compara el caudal nominal de las bombas CMP-01, CMP-02 y CMP-03 e indica qué circuito alimenta cada una.",
+      "consulta_tecnica": "Compara el caudal nominal de las bombas CMP-01, CMP-02 y CMP-03 e indica qué circuito alimenta cada una. (Términos técnicos: Bomba de agua)",
+      "enriquecida": true
+    },
+    {
+      "id": "CAT-VALVULA-CMP04-CMP21",
+      "consulta": "¿Qué rango de posición nominal tiene la válvula CMP-04 y qué lectura proporciona el sensor de posición CMP-21?",
+      "consulta_tecnica": "¿Qué rango de posición nominal tiene la válvula CMP-04 y qué lectura proporciona el sensor de posición CMP-21? (Términos técnicos: Válvula de agua)",
+      "enriquecida": true
+    }
+  ]
+}

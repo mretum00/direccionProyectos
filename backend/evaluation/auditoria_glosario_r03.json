@@ -1,0 +1,353 @@
+{
+  "cache": "consultas_enriquecidas_r03_v2_1.json",
+  "umbral": 0.3,
+  "top_k": 3,
+  "fragmentos_dictionary": 103,
+  "casos": [
+    {
+      "id": "BOL-002-CORRIENTE-BOMBA",
+      "enriquecida": false,
+      "consulta": "En una prueba de la bomba auxiliar A CMP-02 a 12 voltios, ¿qué consumo de corriente se considera correcto para un vehículo V2.0?",
+      "consulta_tecnica": "En una prueba de la bomba auxiliar A CMP-02 a 12 voltios, ¿qué consumo de corriente se considera correcto para un vehículo V2.0?",
+      "umbral": 0.3,
+      "top_k_glosario": 3,
+      "candidatos_superan_umbral": 63,
+      "entradas_enviadas_a_groq": [
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC0",
+          "seccion": "Se calienta",
+          "score": 0.5650561451911926,
+          "texto": "Expresión coloquial/Término: Se calienta: El motor o la batería superan su temperatura normal de funcionamiento. Ver HTM-0101, HTM-0201.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC18",
+          "seccion": "Tarda mucho en calentar",
+          "score": 0.5431123375892639,
+          "texto": "Expresión coloquial/Término: Tarda mucho en calentar: Tiempo de calentamiento del habitáculo o del motor superior al esperado; ver HTM240-DIA-001>4.3 y HTM240-BOL-007.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC24",
+          "seccion": "Bomba de agua",
+          "score": 0.5374102592468262,
+          "texto": "Expresión coloquial/Término: Bomba de agua: Expresión coloquial para la bomba mecánica de refrigerante CMP-01.",
+          "seleccionado_por_umbral": true
+        }
+      ],
+      "vecinos_mas_cercanos": [
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC0",
+          "seccion": "Se calienta",
+          "score": 0.5650561451911926,
+          "texto": "Expresión coloquial/Término: Se calienta: El motor o la batería superan su temperatura normal de funcionamiento. Ver HTM-0101, HTM-0201.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC18",
+          "seccion": "Tarda mucho en calentar",
+          "score": 0.5431123375892639,
+          "texto": "Expresión coloquial/Término: Tarda mucho en calentar: Tiempo de calentamiento del habitáculo o del motor superior al esperado; ver HTM240-DIA-001>4.3 y HTM240-BOL-007.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC24",
+          "seccion": "Bomba de agua",
+          "score": 0.5374102592468262,
+          "texto": "Expresión coloquial/Término: Bomba de agua: Expresión coloquial para la bomba mecánica de refrigerante CMP-01.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC54",
+          "seccion": "Rendimiento reducido",
+          "score": 0.5311893820762634,
+          "texto": "Expresión coloquial/Término: Rendimiento reducido: Limitación deliberada de potencia del vehículo por parte de la TCU ante una condición térmica no resuelta.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC10",
+          "seccion": "La luz del motor",
+          "score": 0.527730405330658,
+          "texto": "Expresión coloquial/Término: La luz del motor: Referencia coloquial al testigo TES-01 de temperatura de motor.",
+          "seleccionado_por_umbral": true
+        }
+      ]
+    },
+    {
+      "id": "PRC-001-NIVEL",
+      "enriquecida": true,
+      "consulta": "Quiero revisar el refrigerante antes de usar el vehículo. ¿Cómo puedo comprobar el nivel sin abrir el vaso de expansión cuando el motor aún está caliente?",
+      "consulta_tecnica": "Quiero revisar el refrigerante antes de usar el vehículo. ¿Cómo puedo comprobar el nivel sin abrir el vaso de expansión cuando el motor aún está caliente? (Quiero revisar el refrigerante antes de usar el vehículo. ¿Cómo puedo comprobar el nivel sin abrir el vaso de expansión cuando el motor aún está caliente? (Se calienta, HTM-0101, HTM-0201, Tarda mucho en calentar, HTM240-DIA-001>4.3, HTM240-BOL-007))",
+      "umbral": 0.3,
+      "top_k_glosario": 3,
+      "candidatos_superan_umbral": 54,
+      "entradas_enviadas_a_groq": [
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC0",
+          "seccion": "Se calienta",
+          "score": 0.5948952436447144,
+          "texto": "Expresión coloquial/Término: Se calienta: El motor o la batería superan su temperatura normal de funcionamiento. Ver HTM-0101, HTM-0201.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC18",
+          "seccion": "Tarda mucho en calentar",
+          "score": 0.5675965547561646,
+          "texto": "Expresión coloquial/Término: Tarda mucho en calentar: Tiempo de calentamiento del habitáculo o del motor superior al esperado; ver HTM240-DIA-001>4.3 y HTM240-BOL-007.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC49",
+          "seccion": "Calor residual",
+          "score": 0.5528436899185181,
+          "texto": "Expresión coloquial/Término: Calor residual: Calor generado por el motor de combustión que puede reaprovecharse para calentar otros circuitos.",
+          "seleccionado_por_umbral": true
+        }
+      ],
+      "vecinos_mas_cercanos": [
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC0",
+          "seccion": "Se calienta",
+          "score": 0.5948952436447144,
+          "texto": "Expresión coloquial/Término: Se calienta: El motor o la batería superan su temperatura normal de funcionamiento. Ver HTM-0101, HTM-0201.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC18",
+          "seccion": "Tarda mucho en calentar",
+          "score": 0.5675965547561646,
+          "texto": "Expresión coloquial/Término: Tarda mucho en calentar: Tiempo de calentamiento del habitáculo o del motor superior al esperado; ver HTM240-DIA-001>4.3 y HTM240-BOL-007.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC49",
+          "seccion": "Calor residual",
+          "score": 0.5528436899185181,
+          "texto": "Expresión coloquial/Término: Calor residual: Calor generado por el motor de combustión que puede reaprovecharse para calentar otros circuitos.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC9",
+          "seccion": "Echa vapor",
+          "score": 0.5366054177284241,
+          "texto": "Expresión coloquial/Término: Echa vapor: Puede indicar fuga de refrigerante en contacto con superficie caliente; requiere inspección de fugas (HTM240-PRC-008).",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC1",
+          "seccion": "Sube la aguja",
+          "score": 0.5338836908340454,
+          "texto": "Expresión coloquial/Término: Sube la aguja: Expresión coloquial para el aumento de la temperatura de motor mostrada en el cuadro.",
+          "seleccionado_por_umbral": true
+        }
+      ]
+    },
+    {
+      "id": "PRC-003-FLUJO-BAJO",
+      "enriquecida": true,
+      "consulta": "La bomba auxiliar A funciona, pero el caudal del circuito de batería es bajo. ¿Qué comprobación permite detectar si el filtro está obstruido?",
+      "consulta_tecnica": "La bomba auxiliar A funciona, pero el caudal del circuito de batería es bajo. ¿Qué comprobación permite detectar si el filtro está obstruido? (La bomba auxiliar A funciona, pero el caudal del circuito de batería es bajo. ¿Qué comprobación permite detectar si el filtro del circuito (CMP-24) está obstruido?)",
+      "umbral": 0.3,
+      "top_k_glosario": 3,
+      "candidatos_superan_umbral": 54,
+      "entradas_enviadas_a_groq": [
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC63",
+          "seccion": "Filtro del circuito",
+          "score": 0.6714959740638733,
+          "texto": "Expresión coloquial/Término: Filtro del circuito: Elemento (CMP-24) que retiene partículas en el circuito de batería.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC77",
+          "seccion": "Módulo de batería",
+          "score": 0.6432589292526245,
+          "texto": "Expresión coloquial/Término: Módulo de batería: Subconjunto de celdas dentro del pack de batería, monitorizado individualmente por el sensor CMP-15.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC6",
+          "seccion": "Se ha quedado sin batería",
+          "score": 0.6367834806442261,
+          "texto": "Expresión coloquial/Término: Se ha quedado sin batería: Confusión habitual entre agotamiento de carga y avería del sistema térmico de la batería; deben distinguirse.",
+          "seleccionado_por_umbral": true
+        }
+      ],
+      "vecinos_mas_cercanos": [
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC63",
+          "seccion": "Filtro del circuito",
+          "score": 0.6714959740638733,
+          "texto": "Expresión coloquial/Término: Filtro del circuito: Elemento (CMP-24) que retiene partículas en el circuito de batería.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC77",
+          "seccion": "Módulo de batería",
+          "score": 0.6432589292526245,
+          "texto": "Expresión coloquial/Término: Módulo de batería: Subconjunto de celdas dentro del pack de batería, monitorizado individualmente por el sensor CMP-15.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC6",
+          "seccion": "Se ha quedado sin batería",
+          "score": 0.6367834806442261,
+          "texto": "Expresión coloquial/Término: Se ha quedado sin batería: Confusión habitual entre agotamiento de carga y avería del sistema térmico de la batería; deben distinguirse.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC11",
+          "seccion": "La luz de la batería",
+          "score": 0.6003924608230591,
+          "texto": "Expresión coloquial/Término: La luz de la batería: Referencia coloquial al testigo TES-02 de temperatura de batería de alta tensión.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC45",
+          "seccion": "Purgar el circuito",
+          "score": 0.5842228531837463,
+          "texto": "Expresión coloquial/Término: Purgar el circuito: Eliminar el aire acumulado en un circuito de refrigerante tras una intervención (HTM240-PRC-002).",
+          "seleccionado_por_umbral": true
+        }
+      ]
+    },
+    {
+      "id": "PRC-004-VALIDACION-CIR02",
+      "enriquecida": true,
+      "consulta": "Tras sustituir un componente del circuito de batería CIR-02, ¿qué prueba funcional confirma que el circuito vuelve a estar conforme y qué valores deben registrarse?",
+      "consulta_tecnica": "Tras sustituir un componente del circuito de batería CIR-02, ¿qué prueba funcional confirma que el circuito vuelve a estar conforme y qué valores deben registrarse? (Tras sustituir un componente del circuito de batería CIR-02, ¿qué prueba funcional confirma que el circuito vuelve a estar conforme y qué valores deben registrarse? (CMP-24))",
+      "umbral": 0.3,
+      "top_k_glosario": 3,
+      "candidatos_superan_umbral": 49,
+      "entradas_enviadas_a_groq": [
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC6",
+          "seccion": "Se ha quedado sin batería",
+          "score": 0.6351958513259888,
+          "texto": "Expresión coloquial/Término: Se ha quedado sin batería: Confusión habitual entre agotamiento de carga y avería del sistema térmico de la batería; deben distinguirse.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC63",
+          "seccion": "Filtro del circuito",
+          "score": 0.627194881439209,
+          "texto": "Expresión coloquial/Término: Filtro del circuito: Elemento (CMP-24) que retiene partículas en el circuito de batería.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC77",
+          "seccion": "Módulo de batería",
+          "score": 0.5875264406204224,
+          "texto": "Expresión coloquial/Término: Módulo de batería: Subconjunto de celdas dentro del pack de batería, monitorizado individualmente por el sensor CMP-15.",
+          "seleccionado_por_umbral": true
+        }
+      ],
+      "vecinos_mas_cercanos": [
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC6",
+          "seccion": "Se ha quedado sin batería",
+          "score": 0.6351958513259888,
+          "texto": "Expresión coloquial/Término: Se ha quedado sin batería: Confusión habitual entre agotamiento de carga y avería del sistema térmico de la batería; deben distinguirse.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC63",
+          "seccion": "Filtro del circuito",
+          "score": 0.627194881439209,
+          "texto": "Expresión coloquial/Término: Filtro del circuito: Elemento (CMP-24) que retiene partículas en el circuito de batería.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC77",
+          "seccion": "Módulo de batería",
+          "score": 0.5875264406204224,
+          "texto": "Expresión coloquial/Término: Módulo de batería: Subconjunto de celdas dentro del pack de batería, monitorizado individualmente por el sensor CMP-15.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC45",
+          "seccion": "Purgar el circuito",
+          "score": 0.5671899914741516,
+          "texto": "Expresión coloquial/Término: Purgar el circuito: Eliminar el aire acumulado en un circuito de refrigerante tras una intervención (HTM240-PRC-002).",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC76",
+          "seccion": "Pack de batería",
+          "score": 0.5603017210960388,
+          "texto": "Expresión coloquial/Término: Pack de batería: Conjunto de módulos de celdas que forman la batería de alta tensión.",
+          "seleccionado_por_umbral": true
+        }
+      ]
+    },
+    {
+      "id": "PRC-005-ELECTROVENTILADOR",
+      "enriquecida": true,
+      "consulta": "El electroventilador CMP-09 no parece responder a las órdenes de la unidad de control. ¿Cómo se comprueba su funcionamiento?",
+      "consulta_tecnica": "El electroventilador CMP-09 no parece responder a las órdenes de la unidad de control. ¿Cómo se comprueba su funcionamiento? (El electroventilador CMP-09 no parece responder a las órdenes de la unidad de control, se queda pegado el ventilador (HTM-0404). ¿Cómo se comprueba su funcionamiento?)",
+      "umbral": 0.3,
+      "top_k_glosario": 3,
+      "candidatos_superan_umbral": 51,
+      "entradas_enviadas_a_groq": [
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC17",
+          "seccion": "Se queda pegado el ventilador",
+          "score": 0.7413008213043213,
+          "texto": "Expresión coloquial/Término: Se queda pegado el ventilador: El electroventilador no responde a las órdenes de parada; ver HTM-0404.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC25",
+          "seccion": "Ventilador del radiador",
+          "score": 0.7214418649673462,
+          "texto": "Expresión coloquial/Término: Ventilador del radiador: Expresión coloquial para el electroventilador CMP-09.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC3",
+          "seccion": "Ventilador a tope",
+          "score": 0.6776087880134583,
+          "texto": "Expresión coloquial/Término: Ventilador a tope: El electroventilador (CMP-09) funciona al 100% de su velocidad.",
+          "seleccionado_por_umbral": true
+        }
+      ],
+      "vecinos_mas_cercanos": [
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC17",
+          "seccion": "Se queda pegado el ventilador",
+          "score": 0.7413008213043213,
+          "texto": "Expresión coloquial/Término: Se queda pegado el ventilador: El electroventilador no responde a las órdenes de parada; ver HTM-0404.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC25",
+          "seccion": "Ventilador del radiador",
+          "score": 0.7214418649673462,
+          "texto": "Expresión coloquial/Término: Ventilador del radiador: Expresión coloquial para el electroventilador CMP-09.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC3",
+          "seccion": "Ventilador a tope",
+          "score": 0.6776087880134583,
+          "texto": "Expresión coloquial/Término: Ventilador a tope: El electroventilador (CMP-09) funciona al 100% de su velocidad.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC53",
+          "seccion": "Presión de circuito",
+          "score": 0.5970848798751831,
+          "texto": "Expresión coloquial/Término: Presión de circuito: Presión interna del circuito motor, medida por el sensor CMP-17.",
+          "seleccionado_por_umbral": true
+        },
+        {
+          "chunk_id": "HTM240-DIC-001_Diccionario_tecnico.pdf_DIC31",
+          "seccion": "Ordenador del motor",
+          "score": 0.58138108253479,
+          "texto": "Expresión coloquial/Término: Ordenador del motor: Expresión coloquial imprecisa; en este sistema corresponde a la TCU (CMP-13), no al motor en sí.",
+          "seleccionado_por_umbral": true
+        }
+      ]
+    }
+  ]
+}
