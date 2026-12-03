@@ -1,0 +1,29 @@
+# Secretos: la clave de Groq se lee del .env al arrancar, nunca va en la imagen
+.env
+.env.*
+!.env.example
+
+# Datos de usuarios y registros: van en volúmenes
+thermodrive_app.db*
+backend/logs
+thermodrive_rag_experimento_*.db
+
+# Entornos y dependencias locales
+.git
+venv
+.venv
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+**/node_modules
+frontend/dist
+**/*.tsbuildinfo
+
+# Material que no usa la aplicación
+backend/tests
+backend/evaluation
+docs
+Claude outputs
+.claude
+*.pdf
+volcado*.txt
