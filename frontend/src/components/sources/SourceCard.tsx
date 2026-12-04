@@ -24,8 +24,11 @@ export function SourceCard({ source, onView }: SourceCardProps) {
           <Icon className="w-4 h-4" />
         </div>
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-medium text-texto-200 truncate">{source.document}</span>
+          {/* En móvil el nombre ocupa su propia línea: si comparte fila con las etiquetas, se queda sin ancho. */}
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-1">
+            <span className="basis-full sm:basis-auto sm:flex-1 min-w-0 text-xs font-medium text-texto-200 truncate" title={source.document}>
+              {source.document}
+            </span>
             <span className={`text-[11px] px-1.5 py-0.5 rounded ${color} flex-shrink-0`}>{label}</span>
             <span
               className={`text-[10px] px-1.5 py-0.5 rounded flex-shrink-0 ${
