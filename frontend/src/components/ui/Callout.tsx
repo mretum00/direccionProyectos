@@ -64,7 +64,7 @@ export function Callout({ tone, icon: Icon, title, chip, children, role = 'note'
     >
       <div className="flex items-center gap-2">
         <Icon className={`h-4 w-4 shrink-0 ${styles.icon}`} />
-        <h3 className={`text-[11px] font-bold uppercase tracking-wider ${styles.title}`}>{title}</h3>
+        <h3 className={`text-[11px] font-semibold uppercase tracking-wider ${styles.title}`}>{title}</h3>
         {chip && <span className="ml-auto">{chip}</span>}
       </div>
       {children}

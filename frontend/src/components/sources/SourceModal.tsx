@@ -15,14 +15,9 @@ export function SourceModal({ source, onClose }: SourceModalProps) {
   return (
     <Modal open={!!source} onClose={onClose} title="Detalle de fuente" maxWidth="max-w-xl">
       <div className="space-y-4">
-        <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-lg bg-marca-500/10 flex items-center justify-center flex-shrink-0">
-            <FileText className="w-5 h-5 text-marca-400" />
-          </div>
-          <div className="min-w-0">
-            <h4 className="text-sm font-semibold text-texto">{source.document}</h4>
-            <span className="text-xs text-texto-500">{SOURCE_TYPES[source.source_type]?.label ?? 'Documento'}</span>
-          </div>
+        <div className="min-w-0">
+          <h4 className="text-sm font-semibold text-texto">{source.document}</h4>
+          <span className="text-xs text-texto-500">{SOURCE_TYPES[source.source_type]?.label ?? 'Documento'}</span>
         </div>
 
         <div className="rounded-lg bg-fondo border border-contraste/5 p-3">
@@ -31,7 +26,7 @@ export function SourceModal({ source, onClose }: SourceModalProps) {
             {source.citation_status === 'verified'
               ? 'El backend ha asociado esta fuente a una afirmación marcada como respaldada y ha comprobado que la cita literal aparece en el fragmento. La revisión es automática y orientativa; no sustituye la comprobación del documento original.'
               : source.citation_status === 'cited'
-                ? 'El modelo la ha señalado expresamente en su apartado FUENTE. Esa declaración no verifica automáticamente que cada afirmación esté respaldada.'
+                ? 'El modelo la ha señalado como respaldo de la respuesta. Esa declaración no verifica automáticamente que cada afirmación esté respaldada.'
                 : 'Este fragmento se recuperó y se entregó al modelo como contexto, pero no fue citado expresamente como respaldo de la respuesta.'}
           </p>
         </div>

@@ -40,7 +40,7 @@ export function DocumentList({ documents, loading, available }: DocumentListProp
     return (
       <div className="text-center py-12">
         <p className="text-sm text-texto-500">No hay documentos indexados</p>
-        <p className="text-xs text-texto-600 mt-1">Genera la base de datos con backend/db/database_generator.py</p>
+        <p className="text-xs text-texto-600 mt-1">Genera la base de datos con python -m rag.ingestion.build_index</p>
       </div>
     );
   }

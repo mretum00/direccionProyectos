@@ -1,19 +1,18 @@
-import { Activity, FileCheck, Gauge, Info, User } from 'lucide-react';
 import { useAppStore } from '@/store/appStore';
 import { ENGINE_NAME, PROFILES, formatSelection } from '@/types/engine';
 import type { Conversation } from '@/types/conversation';
 import type { AnswerMeta, ChatMessage } from '@/types/chat';
 
 const EVIDENCE_BADGES: Record<NonNullable<AnswerMeta['evidence_status']>, { label: string; color: string }> = {
-  high: { label: 'Evidencia: ALTA', color: 'insignia-exito' },
-  medium: { label: 'Evidencia: MEDIA', color: 'insignia-aviso' },
+  high: { label: 'Evidencia alta', color: 'insignia-exito' },
+  medium: { label: 'Evidencia media', color: 'insignia-aviso' },
   insufficient: { label: 'Evidencia insuficiente', color: 'insignia-peligro' },
 };
 
 const RISK_BADGES: Record<NonNullable<AnswerMeta['risk_assessment']>['level'], { label: string; color: string }> = {
-  low: { label: 'Riesgo: BAJO', color: 'insignia-exito' },
-  medium: { label: 'Riesgo: MEDIO', color: 'insignia-aviso' },
-  high: { label: 'Riesgo: ALTO', color: 'insignia-peligro' },
+  low: { label: 'Riesgo bajo', color: 'insignia-exito' },
+  medium: { label: 'Riesgo medio', color: 'insignia-aviso' },
+  high: { label: 'Riesgo alto', color: 'insignia-peligro' },
 };
 
 /** Respuesta más reciente del asistente con metadatos (recorre desde el final, sin copiar el array). */
@@ -51,31 +50,26 @@ export function ContextPanel({ conversation }: ContextPanelProps) {
     (answer.engine_version !== sel.engine_version || answer.profile !== sel.profile);
 
   const items = [
-    { icon: Gauge, label: 'Motor', value: ENGINE_NAME },
-    { icon: Activity, label: 'Versión', value: sel.engine_version || 'Sin seleccionar' },
-    { icon: User, label: 'Tipo de usuario', value: PROFILES.find((p) => p.value === sel.profile)?.label ?? 'Sin seleccionar' },
+    { label: 'Motor', value: ENGINE_NAME },
+    { label: 'Versión', value: sel.engine_version || 'Sin seleccionar' },
+    { label: 'Tipo de usuario', value: PROFILES.find((p) => p.value === sel.profile)?.label ?? 'Sin seleccionar' },
   ];
 
   return (
     <div className="w-64 flex-shrink-0 border-l border-contraste/5 bg-panel/50 p-4 hidden xl:flex flex-col gap-4 overflow-y-auto">
-      <h3 className="text-xs font-semibold text-texto-400 uppercase tracking-wider">Próxima pregunta</h3>
+      <h3 className="titulo-seccion">Próxima pregunta</h3>
 
-      <div className="space-y-3">
-        {items.map(({ icon: Icon, label, value }) => (
-          <div key={label} className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-md bg-contraste/5 flex items-center justify-center flex-shrink-0">
-              <Icon className="w-4 h-4 text-texto-400" />
-            </div>
-            <div className="min-w-0">
-              <div className="text-[11px] text-texto-500 uppercase tracking-wide">{label}</div>
-              <div className="text-xs text-texto-200 truncate">{value}</div>
-            </div>
+      <dl className="space-y-3">
+        {items.map(({ label, value }) => (
+          <div key={label} className="min-w-0">
+            <dt className="text-[11px] text-texto-500">{label}</dt>
+            <dd className="truncate text-xs text-texto-200">{value}</dd>
           </div>
         ))}
-      </div>
+      </dl>
 
-      <div className="pt-3 border-t border-contraste/5 space-y-2">
-        <div className="text-[11px] text-texto-500 uppercase tracking-wide">Última respuesta</div>
+      <div className="space-y-2 border-t border-contraste/5 pt-4">
+        <h3 className="titulo-seccion">Última respuesta</h3>
         {response ? (
           <>
             {answeredFor && (
@@ -88,15 +82,9 @@ export function ContextPanel({ conversation }: ContextPanelProps) {
             {response.documents_consulted !== undefined && (
               <div className="text-xs text-texto-400">Documentos consultados: {response.documents_consulted}</div>
             )}
-            {hasSources && (
-              <div className="flex items-center gap-1.5 text-xs text-exito-400">
-                <FileCheck className="w-3.5 h-3.5" />
-                <span>Consulta documentada ✓</span>
-              </div>
-            )}
+            {hasSources && <div className="text-xs text-texto-400">Respuesta con fuentes documentales</div>}
             {selectionChanged && (
-              <p className="flex items-start gap-1.5 text-[11px] leading-snug text-aviso-400">
-                <Info className="mt-px h-3 w-3 flex-shrink-0" />
+              <p className="text-[11px] leading-snug text-aviso-400">
                 Has cambiado la selección: la próxima pregunta se responderá para{' '}
                 {formatSelection(sel.engine_version, sel.profile) || 'la nueva selección'}.
               </p>

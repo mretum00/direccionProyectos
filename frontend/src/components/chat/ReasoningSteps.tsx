@@ -1,38 +1,11 @@
 import { Fragment, useState, type ReactNode } from 'react';
-import {
-  ArrowDown,
-  Brain,
-  ChevronDown,
-  CircleAlert,
-  CircleCheck,
-  CircleMinus,
-  ClipboardCheck,
-  Info,
-  FileText,
-  Languages,
-  ListChecks,
-  MessageSquareText,
-  Plus,
-  Search,
-  ShieldAlert,
-  ShieldCheck,
-  type LucideIcon,
-} from 'lucide-react';
+import { ArrowDown, ChevronDown, CircleAlert, CircleCheck, CircleMinus, type LucideIcon } from 'lucide-react';
 import type { QueryStage, ReasoningStep, StepFragment, StepPoint } from '@/types/chat';
 import { SOURCE_TYPES } from '@/utils/sourceTypes';
 
 interface ReasoningStepsProps {
   steps: (ReasoningStep | string)[];
 }
-
-const KIND_ICONS: Record<ReasoningStep['kind'], LucideIcon> = {
-  checks: ClipboardCheck,
-  query: MessageSquareText,
-  interpretation: Languages,
-  search: Search,
-  analysis: Brain,
-  conclusion: ShieldCheck,
-};
 
 const EVIDENCE_STYLES = {
   high: { icon: 'bg-exito-500/15 text-exito-400 ring-exito-500/30', title: 'text-exito-400' },
@@ -72,8 +45,7 @@ function RichText({ text }: { text: string }) {
 /** Ficha del fragmento del que sale un paso: "HTM240-DIA-001 · pág. 1". */
 function RefChip({ label }: { label: string }) {
   return (
-    <span className="inline-flex items-center gap-1 px-1.5 py-px rounded bg-marca-500/10 text-marca-300 font-mono text-[10px] whitespace-nowrap">
-      <FileText className="w-3 h-3" />
+    <span className="inline-flex items-center px-1.5 py-px rounded bg-contraste/5 text-texto-300 font-mono text-[10px] whitespace-nowrap">
       {label}
     </span>
   );
@@ -114,11 +86,7 @@ function QueryTransformation({ stages }: { stages: QueryStage[] }) {
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="text-[10px] text-texto-500">Términos añadidos:</span>
                   {stage.terms.map((term) => (
-                    <span
-                      key={term}
-                      className="inline-flex items-center gap-0.5 px-1.5 py-px rounded bg-exito-500/10 font-mono text-[10px] text-exito-400"
-                    >
-                      <Plus className="w-2.5 h-2.5" />
+                    <span key={term} className="px-1.5 py-px rounded bg-contraste/5 font-mono text-[10px] text-texto-300">
                       {term}
                     </span>
                   ))}
@@ -159,10 +127,7 @@ function FragmentRow({ fragment }: { fragment: StepFragment }) {
       <span className="font-mono text-texto-400 w-8 text-right flex-shrink-0">{fragment.score.toFixed(2)}</span>
       </div>
       {fragment.note && (
-        <p className="mt-1 ml-5 flex items-start gap-1 text-texto-400">
-          <Info className="w-3 h-3 mt-px flex-shrink-0 text-marca-400" />
-          {fragment.note}
-        </p>
+        <p className="mt-1 ml-5 text-texto-400">{fragment.note}</p>
       )}
     </li>
   );
@@ -243,9 +208,7 @@ function StepBody({ step }: { step: ReasoningStep }) {
       <ol key="points" className="space-y-2">
         {step.points.map((point, i) => (
           <li key={i} className="flex gap-2 text-texto-300">
-            <span className="mt-px flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full bg-marca-500/15 font-mono text-[10px] text-marca-300">
-              {i + 1}
-            </span>
+            <span className="w-4 flex-shrink-0 text-right font-mono text-[11px] text-texto-500">{i + 1}.</span>
             <div className="min-w-0 space-y-1">
               <p>
                 <RichText text={point.text} />
@@ -267,7 +230,7 @@ function StepBody({ step }: { step: ReasoningStep }) {
   return parts.length > 0 ? <div className="space-y-2 text-xs leading-relaxed">{parts}</div> : null;
 }
 
-function StepItem({ step, last }: { step: ReasoningStep; last: boolean }) {
+function StepItem({ step, number, last }: { step: ReasoningStep; number: number; last: boolean }) {
   // Las comprobaciones previas que detienen la consulta se marcan en ámbar, como un aviso.
   const stopped = step.kind === 'checks' && step.points?.some((point) => point.status === 'stop');
   const evidence =
@@ -276,20 +239,19 @@ function StepItem({ step, last }: { step: ReasoningStep; last: boolean }) {
       : stopped
         ? EVIDENCE_STYLES.medium
         : null;
-  const Icon = step.kind === 'conclusion' && step.evidence === 'insufficient' ? ShieldAlert : KIND_ICONS[step.kind];
-
   return (
-    <li className="relative pl-10">
-      {!last && <span className="absolute left-[13px] top-8 -bottom-4 w-px bg-contraste/10" aria-hidden />}
+    <li className="relative pl-9">
+      {!last && <span className="absolute left-[11px] top-7 -bottom-4 w-px bg-contraste/10" aria-hidden />}
       <span
-        className={`absolute left-0 top-0 flex h-7 w-7 items-center justify-center rounded-full ring-1 ${
-          evidence?.icon ?? 'bg-marca-500/10 text-marca-400 ring-marca-500/20'
+        className={`absolute left-0 top-0.5 flex h-6 w-6 items-center justify-center rounded-full font-mono text-[11px] ring-1 ${
+          evidence?.icon ?? 'bg-contraste/5 text-texto-400 ring-contraste/10'
         }`}
+        aria-hidden
       >
-        <Icon className="h-3.5 w-3.5" />
+        {number}
       </span>
       <div className="space-y-1.5 pt-1">
-        <h4 className={`text-xs font-semibold ${evidence?.title ?? 'text-texto-200'}`}>{step.title}</h4>
+        <h4 className={`text-xs font-medium ${evidence?.title ?? 'text-texto-200'}`}>{step.title}</h4>
         <StepBody step={step} />
       </div>
     </li>
@@ -322,8 +284,7 @@ export function ReasoningSteps({ steps }: ReasoningStepsProps) {
         aria-expanded={open}
         className="group flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-left"
       >
-        <ListChecks className="w-3.5 h-3.5 text-marca-400" />
-        <span className="text-marca-400 group-hover:text-marca-300 font-bold text-[11px] tracking-wider uppercase transition-colors">
+        <span className="titulo-seccion text-marca-400 transition-colors group-hover:text-marca-300">
           Pasos seguidos
         </span>
         {summary.length > 0 && <span className="text-[11px] text-texto-500">· {summary.join(' · ')}</span>}
@@ -333,7 +294,7 @@ export function ReasoningSteps({ steps }: ReasoningStepsProps) {
       {open && (
         <ol className="space-y-4 rounded-lg border border-contraste/5 bg-elevado/40 p-4">
           {phases.map((step, i) => (
-            <StepItem key={i} step={step} last={i === phases.length - 1} />
+            <StepItem key={i} step={step} number={i + 1} last={i === phases.length - 1} />
           ))}
         </ol>
       )}
