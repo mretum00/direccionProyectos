@@ -1,16 +1,7 @@
 import { useState } from 'react';
-import {
-  AlertCircle,
-  AlertTriangle,
-  CheckCircle2,
-  ChevronDown,
-  CircleHelp,
-  ShieldAlert,
-  ShieldCheck,
-  ShieldX,
-  type LucideIcon,
-} from 'lucide-react';
+import { AlertTriangle, ChevronDown, ShieldAlert, ShieldCheck, ShieldX, type LucideIcon } from 'lucide-react';
 import type {
+  AnswerMeta,
   ClaimCheckStatus,
   ClaimVerification,
   EvidenceSufficiency,
@@ -48,24 +39,23 @@ export function RiskLevel({ risk }: { risk?: RiskAssessment }) {
         aria-expanded={open}
         aria-label={`${label}: ${open ? 'ocultar motivos' : 'ver por qué'}`}
         title={open ? 'Ocultar motivos' : 'Ver por qué'}
-        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider transition-opacity hover:opacity-80 ${TONES[tone].chip}`}
+        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-opacity hover:opacity-80 ${TONES[tone].chip}`}
       >
         <Icon className="h-3.5 w-3.5" />
         {label}
         <ChevronDown className={`h-3 w-3 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
-        <ul className="space-y-1 pl-1 text-xs leading-relaxed text-texto-400">
-          {risk.reasons.map((reason) => (
-            <li key={reason} className="flex gap-2">
-              <span className="text-texto-600" aria-hidden="true">•</span>
-              <span>{reason}</span>
-            </li>
-          ))}
-          <li className="pt-1 text-[11px] text-texto-500">
+        <div className="space-y-1.5 pl-1 text-xs leading-relaxed text-texto-400">
+          <ul className="list-disc space-y-1 pl-4 marker:text-texto-600">
+            {risk.reasons.map((reason) => (
+              <li key={reason}>{reason}</li>
+            ))}
+          </ul>
+          <p className="text-[11px] text-texto-500">
             Calculado con reglas fijas a partir de la pregunta y de la documentación, sin la IA.
-          </li>
-        </ul>
+          </p>
+        </div>
       )}
     </div>
   );
@@ -96,7 +86,7 @@ export function SafetyAlerts({ alerts }: { alerts: SafetyAlert[] }) {
   );
 }
 
-// --- Panel común de comprobaciones automáticas ----------------------------------------------
+// --- Comprobaciones automáticas -------------------------------------------------------------
 
 interface CheckItem {
   text: string;
@@ -106,9 +96,8 @@ interface CheckItem {
   meta?: string;
 }
 
-interface CheckPanelProps {
+interface CheckRowProps {
   tone: Tone;
-  icon: LucideIcon;
   title: string;
   chip: string;
   summary: string;
@@ -117,47 +106,50 @@ interface CheckPanelProps {
 }
 
 /**
- * Comprobación automática (cobertura documental o revisión de afirmaciones). Muestra de
- * entrada el resultado y un resumen de una línea; el detalle de cada dato se despliega
- * bajo demanda, igual que los pasos seguidos, para no alargar la respuesta.
+ * Una comprobación (cobertura documental o revisión de afirmaciones): resultado y resumen de
+ * una línea; el detalle de cada dato se despliega bajo demanda para no alargar la respuesta.
  */
-function CheckPanel({ tone, icon, title, chip, summary, items, note }: CheckPanelProps) {
+function CheckRow({ tone, title, chip, summary, items, note }: CheckRowProps) {
   const [open, setOpen] = useState(false);
 
   return (
-    <Callout tone={tone} icon={icon} title={title} chip={<StatusChip tone={tone}>{chip}</StatusChip>}>
-      <p className="text-xs text-texto-300 leading-relaxed">{summary}</p>
+    <div className="space-y-1.5 px-4 py-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <h4 className="text-xs font-medium text-texto-200">{title}</h4>
+        <StatusChip tone={tone}>{chip}</StatusChip>
+      </div>
+      <p className="text-xs leading-relaxed text-texto-400">{summary}</p>
       {items.length > 0 && (
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="flex items-center gap-1 text-xs font-medium text-marca-400 hover:text-marca-300 transition-colors"
+          className="flex items-center gap-1 text-xs font-medium text-marca-400 transition-colors hover:text-marca-300"
         >
-          <ChevronDown className={`w-3.5 h-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />
+          <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />
           {open ? 'Ocultar detalle' : `Ver detalle (${items.length})`}
         </button>
       )}
       {open && (
-        <div className="space-y-2">
+        <div className="space-y-2 pt-1">
           {items.map((item, index) => (
-            <div key={`${index}-${item.text}`} className="rounded-lg border border-contraste/5 bg-fondo/50 p-3 space-y-2">
+            <div key={`${index}-${item.text}`} className="space-y-1.5 rounded-md bg-fondo/50 px-3 py-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-sm text-texto-100">{item.text}</span>
+                <span className="text-xs text-texto-200">{item.text}</span>
                 <StatusChip tone={item.tone}>{item.label}</StatusChip>
               </div>
               {item.excerpt && (
-                <blockquote className="border-l-2 border-contraste/20 pl-3 text-xs text-texto-400 italic">
+                <blockquote className="border-l-2 border-contraste/20 pl-3 text-xs italic text-texto-400">
                   “{item.excerpt}”
                 </blockquote>
               )}
               {item.meta && <p className="text-[11px] text-texto-500">{item.meta}</p>}
             </div>
           ))}
-          <p className="text-[11px] text-texto-500 leading-relaxed">{note}</p>
+          <p className="text-[11px] leading-relaxed text-texto-500">{note}</p>
         </div>
       )}
-    </Callout>
+    </div>
   );
 }
 
@@ -170,41 +162,33 @@ const ITEM_STATUS: Record<RequestedEvidenceStatus | ClaimCheckStatus, { label: s
   conflicting: { label: 'Contradictorio', tone: 'danger' },
 };
 
-// --- Cobertura documental (R07) -------------------------------------------------------------
-
-export function SufficiencyCheck({ sufficiency }: { sufficiency?: EvidenceSufficiency }) {
+/** Cobertura documental (R07): ¿tienen cita los datos que pide la pregunta? */
+function sufficiencyCheck(sufficiency?: EvidenceSufficiency): CheckRowProps | null {
   if (!sufficiency || sufficiency.status === 'not_run') return null;
 
   const items = sufficiency.requested_items;
   const supported = items.filter((item) => item.status === 'supported').length;
-  const config: Record<Exclude<EvidenceSufficiency['status'], 'not_run'>, { tone: Tone; icon: LucideIcon; chip: string }> = {
-    sufficient: { tone: 'success', icon: CheckCircle2, chip: 'Completa' },
-    partial: { tone: 'warning', icon: AlertCircle, chip: 'Parcial' },
-    insufficient: { tone: 'warning', icon: AlertCircle, chip: 'Sin datos' },
-    unavailable: { tone: 'warning', icon: CircleHelp, chip: 'No disponible' },
+  const results: Record<Exclude<EvidenceSufficiency['status'], 'not_run'>, { tone: Tone; chip: string }> = {
+    sufficient: { tone: 'success', chip: 'Completa' },
+    partial: { tone: 'warning', chip: 'Parcial' },
+    insufficient: { tone: 'warning', chip: 'Sin datos' },
+    unavailable: { tone: 'warning', chip: 'No disponible' },
   };
-  const { tone, icon, chip } = config[sufficiency.status];
 
-  return (
-    <CheckPanel
-      tone={tone}
-      icon={icon}
-      title="Cobertura documental"
-      chip={chip}
-      summary={
-        sufficiency.status === 'unavailable'
-          ? 'No se pudo comprobar si los fragmentos contienen los datos solicitados. Por precaución, no se ha generado una respuesta técnica.'
-          : `${supported} de ${items.length} datos solicitados tienen una cita localizada en los fragmentos recuperados.`
-      }
-      items={items.map((item) => ({ text: item.item, ...ITEM_STATUS[item.status], excerpt: item.evidence_excerpt }))}
-      note="La comprobación es automática y orientativa. Una cita literal no demuestra por sí sola que la interpretación sea correcta; contrasta siempre los datos técnicos con la documentación original."
-    />
-  );
+  return {
+    ...results[sufficiency.status],
+    title: 'Cobertura documental',
+    summary:
+      sufficiency.status === 'unavailable'
+        ? 'No se pudo comprobar si los fragmentos contienen los datos solicitados. Por precaución, no se ha generado una respuesta técnica.'
+        : `${supported} de ${items.length} datos solicitados tienen una cita localizada en los fragmentos recuperados.`,
+    items: items.map((item) => ({ text: item.item, ...ITEM_STATUS[item.status], excerpt: item.evidence_excerpt })),
+    note: 'Comprobación automática y orientativa: una cita literal no demuestra por sí sola que la interpretación sea correcta.',
+  };
 }
 
-// --- Revisión de afirmaciones ---------------------------------------------------------------
-
-export function ClaimsCheck({ verification, sources }: { verification?: ClaimVerification; sources?: Source[] }) {
+/** Revisión de afirmaciones: ¿cada afirmación tiene un extracto que la respalde? */
+function claimsCheck(verification?: ClaimVerification, sources?: Source[]): CheckRowProps | null {
   if (!verification || verification.status === 'not_run' || verification.status === 'no_claims') return null;
 
   const unavailable = verification.status === 'unavailable';
@@ -212,8 +196,6 @@ export function ClaimsCheck({ verification, sources }: { verification?: ClaimVer
   const blocked = restricted && verification.claims_supported === 0;
   const reviewed = verification.status === 'reviewed';
 
-  const tone: Tone = reviewed ? 'success' : 'warning';
-  const icon = reviewed ? CheckCircle2 : unavailable ? CircleHelp : AlertCircle;
   const chip = reviewed
     ? 'Respaldada'
     : unavailable
@@ -228,7 +210,7 @@ export function ClaimsCheck({ verification, sources }: { verification?: ClaimVer
     : blocked
       ? 'No se muestra la respuesta generada porque ninguna afirmación obtuvo una cita literal validada.'
       : restricted
-        ? 'La respuesta se ha limitado a las afirmaciones con una cita literal validada; las demás se han omitido.'
+        ? 'La respuesta se ha limitado a las afirmaciones con una cita literal validada.'
         : `${verification.claims_supported} de ${verification.claims_total} afirmaciones tienen un extracto localizado compatible.`;
 
   const documentsOf = (ids: string[] = []): string | undefined => {
@@ -238,20 +220,35 @@ export function ClaimsCheck({ verification, sources }: { verification?: ClaimVer
     return names.length > 0 ? `Fuentes: ${Array.from(new Set(names)).join(', ')}` : undefined;
   };
 
+  return {
+    tone: reviewed ? 'success' : 'warning',
+    title: 'Revisión de afirmaciones',
+    chip,
+    summary,
+    items: verification.claims.map((claim) => ({
+      text: claim.claim,
+      ...ITEM_STATUS[claim.status],
+      excerpt: claim.evidence_excerpt,
+      meta: documentsOf(claim.source_ids),
+    })),
+    note: 'Revisión automática y orientativa; puede no detectar todas las afirmaciones. En procedimientos críticos, contrasta la documentación original.',
+  };
+}
+
+/** Las comprobaciones automáticas de una respuesta, juntas en un único bloque neutro. */
+export function AutomaticChecks({ response, sources }: { response?: AnswerMeta; sources?: Source[] }) {
+  const checks = [sufficiencyCheck(response?.evidence_sufficiency), claimsCheck(response?.claim_verification, sources)]
+    .filter((check): check is CheckRowProps => check !== null);
+  if (checks.length === 0) return null;
+
   return (
-    <CheckPanel
-      tone={tone}
-      icon={icon}
-      title="Revisión de afirmaciones"
-      chip={chip}
-      summary={summary}
-      items={verification.claims.map((claim) => ({
-        text: claim.claim,
-        ...ITEM_STATUS[claim.status],
-        excerpt: claim.evidence_excerpt,
-        meta: documentsOf(claim.source_ids),
-      }))}
-      note="Revisión automática y orientativa de hasta 12 afirmaciones; puede no detectarlas todas. En procedimientos críticos, contrasta siempre la documentación y solicita revisión cualificada."
-    />
+    <section aria-label="Comprobaciones automáticas" className="rounded-lg border border-contraste/10">
+      <h3 className="titulo-seccion px-4 pt-3">Comprobaciones automáticas</h3>
+      <div className="divide-y divide-contraste/5">
+        {checks.map((check) => (
+          <CheckRow key={check.title} {...check} />
+        ))}
+      </div>
+    </section>
   );
 }

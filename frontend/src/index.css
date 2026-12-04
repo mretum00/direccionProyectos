@@ -112,6 +112,11 @@
     @apply mb-1 block text-[11px] text-texto-500;
   }
 
+  /* --- Títulos de bloque (apartados de la respuesta, referencias, paneles): un único estilo --- */
+  .titulo-seccion {
+    @apply text-[11px] font-semibold uppercase tracking-wider text-texto-400;
+  }
+
   /* --- Superficies --- */
   .tarjeta {
     @apply rounded-xl border border-contraste/5 bg-tarjeta;

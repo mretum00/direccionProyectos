@@ -1,13 +1,13 @@
 import { memo, type ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
-import { User, Settings2, CircleHelp, SearchX } from 'lucide-react';
+import { Settings2, CircleHelp, SearchX } from 'lucide-react';
 import { BugiaIcon } from '@/components/ui/Logo';
 import { useAppStore } from '@/store/appStore';
 import type { AnswerMeta, ChatMessage, ClarificationKind } from '@/types/chat';
 import { EvidencePanel } from '@/components/sources/EvidencePanel';
 import { Callout, CalloutButton } from '@/components/ui/Callout';
 import { ReasoningSteps } from './ReasoningSteps';
-import { ClaimsCheck, RiskLevel, SafetyAlerts, SufficiencyCheck } from './Checks';
+import { AutomaticChecks, RiskLevel, SafetyAlerts } from './Checks';
 import { parseAnswer, stripSourceReferences, type ParsedAnswer } from '@/utils/answer';
 
 // Estilos del markdown definidos como variantes de Tailwind sobre el contenedor:
@@ -15,9 +15,13 @@ import { parseAnswer, stripSourceReferences, type ParsedAnswer } from '@/utils/a
 const MARKDOWN_CLASSES = [
   '[&_:is(p,ul,ol)]:text-texto-300 [&_:is(p,ul,ol)]:leading-relaxed [&_:is(p,ul,ol)]:text-sm',
   '[&_p]:mb-3 [&_ul]:mb-3 [&_ol]:mb-3 [&>:last-child]:mb-0',
-  '[&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1',
-  '[&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1',
-  '[&_strong]:font-semibold [&_strong]:text-texto',
+  '[&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_li]:pl-0.5 [&_li::marker]:text-texto-600',
+  '[&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1.5',
+  // Negrita discreta: destaca sin convertir cada línea en un titular.
+  '[&_strong]:font-medium [&_strong]:text-texto-100',
+  // Encabezados que el modelo escriba dentro de un apartado: mismo estilo que los títulos.
+  '[&_:is(h1,h2,h3,h4)]:mb-2 [&_:is(h1,h2,h3,h4)]:text-sm [&_:is(h1,h2,h3,h4)]:font-medium [&_:is(h1,h2,h3,h4)]:text-texto-200',
+  '[&_hr]:hidden',
   // Citas literales de la documentación: mismo estilo que en las comprobaciones automáticas.
   '[&_blockquote]:border-l-2 [&_blockquote]:border-contraste/20 [&_blockquote]:pl-3 [&_blockquote]:my-2 [&_blockquote_p]:text-xs [&_blockquote_p]:italic [&_blockquote_p]:text-texto-400',
   // Códigos y referencias (HTM-0142, CMP-02...) en monoespaciada para distinguirlos del texto.
@@ -42,14 +46,14 @@ const isSummary = (title: string) => title.toUpperCase() === 'RESUMEN';
 function StructuredAnswer({ intro, sections }: ParsedAnswer) {
   if (sections.length === 0) return <Markdown>{intro}</Markdown>;
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {intro && <Markdown>{intro}</Markdown>}
       {sections.map(({ title, body }) =>
         isSummary(title) ? (
           <Markdown key={title}>{body}</Markdown>
         ) : (
           <section key={title} className="space-y-2">
-            <h3 className="text-[11px] font-bold uppercase tracking-wider text-marca-400">{title}</h3>
+            <h3 className="titulo-seccion">{title}</h3>
             <Markdown>{body}</Markdown>
           </section>
         ),
@@ -116,7 +120,7 @@ function kindOf(response?: AnswerMeta): AssistantKind {
  *   1. avisos de seguridad
  *   2. pasos seguidos (si ha llegado a buscar)
  *   3. contenido: aclaración, aviso de falta de evidencia o respuesta
- *   4. comprobaciones automáticas (cobertura y revisión de afirmaciones)
+ *   4. comprobaciones automáticas (cobertura y revisión de afirmaciones, en un solo bloque)
  *   5. fuentes
  */
 function AssistantMessage({ message }: { message: ChatMessage }) {
@@ -145,12 +149,7 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
       )}
 
       {/* Sin evidencia, el propio aviso ya explica qué datos faltan: no se repite la cobertura. */}
-      {kind === 'answer' && (
-        <>
-          <SufficiencyCheck sufficiency={response?.evidence_sufficiency} />
-          <ClaimsCheck verification={response?.claim_verification} sources={sources} />
-        </>
-      )}
+      {kind === 'answer' && <AutomaticChecks response={response} sources={sources} />}
 
       {sources.length > 0 && <EvidencePanel sources={sources} />}
     </AssistantRow>
@@ -160,13 +159,8 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
 function UserMessage({ content }: { content: string }) {
   return (
     <div className="flex justify-end animate-in">
-      <div className="flex items-start gap-2.5 max-w-[80%]">
-        <div className="rounded-2xl rounded-tr-sm bg-marca-500/15 border border-marca-500/20 px-4 py-2.5">
-          <p className="text-sm leading-relaxed text-texto-100 whitespace-pre-wrap">{content}</p>
-        </div>
-        <div className="w-8 h-8 rounded-full bg-marca-500/20 flex items-center justify-center flex-shrink-0">
-          <User className="w-4 h-4 text-marca-400" />
-        </div>
+      <div className="max-w-[80%] rounded-2xl rounded-tr-sm border border-marca-500/20 bg-marca-500/10 px-4 py-2.5">
+        <p className="whitespace-pre-wrap text-sm leading-relaxed text-texto-100">{content}</p>
       </div>
     </div>
   );
