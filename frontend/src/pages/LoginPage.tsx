@@ -18,7 +18,7 @@ const ROLE_OPTIONS = [
   { label: 'Administrador', value: 'admin' },
 ] as const satisfies readonly { label: string; value: UserRole }[];
 const ROLE_HINTS: Record<UserRole, string> = {
-  user: 'Consulta a BUG-IA y gestiona tu propio historial.',
+  user: 'Consulta el asistente y gestiona tu propio historial.',
   admin: 'Además, gestiona las cuentas: roles y activación de usuarios.',
 };
 
@@ -256,13 +256,13 @@ export function LoginPage({ mode, onLogin, onRegister }: LoginPageProps) {
               <TitleIcon aria-hidden="true" className="h-5 w-5 text-marca-400" />
             </div>
             <h1 id="login-title" className="text-2xl font-bold leading-tight">
-              {isRegister ? 'Crear cuenta' : 'Acceso a BUG-IA'}
+              {isRegister ? 'Crear cuenta' : 'Acceso al asistente'}
             </h1>
           </div>
 
           <p className="mt-3 text-sm text-texto-400">
             {isRegister
-              ? 'Regístrate para acceder a BUG-IA y guardar tu historial de conversaciones.'
+              ? 'Regístrate para acceder al asistente y guardar tu historial de conversaciones.'
               : 'Introduce tus credenciales para acceder al diagnóstico técnico documentado.'}
           </p>
         </div>
@@ -431,7 +431,7 @@ export function LoginPage({ mode, onLogin, onRegister }: LoginPageProps) {
         </p>
 
         <p className="mt-4 text-center text-xs text-texto-500">
-          BUG-IA · Asistente de documentación técnica ARSOFT
+          Asistente de documentación técnica ARSOFT
         </p>
       </section>
     </main>

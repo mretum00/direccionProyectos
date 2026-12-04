@@ -1,8 +1,6 @@
-# BUG-IA · Asistente técnico ThermoDrive (ARSOFT AI)
-
-<p align="center"><img src="frontend/public/favicon-bugia.svg" alt="Logo de BUG-IA" width="96"></p>
+# ThermoDrive · Asistente técnico ARSOFT AI
  
-**BUG-IA** (juego de palabras con «bujía» e «IA») es un asistente técnico basado en RAG (Retrieval-Augmented Generation) sobre la documentación del sistema ficticio **HTM-240 / ThermoDrive**. El usuario hace preguntas en lenguaje natural; el backend busca los fragmentos relevantes de los manuales, los pasa a un LLM (Groq) y devuelve la respuesta junto con las fuentes consultadas.
+Asistente técnico basado en RAG (Retrieval-Augmented Generation) sobre la documentación del sistema ficticio **HTM-240 / ThermoDrive**. El usuario hace preguntas en lenguaje natural; el backend busca los fragmentos relevantes de los manuales, los pasa a un LLM (Groq) y devuelve la respuesta junto con las fuentes consultadas.
  
 > **Aviso de uso educativo:** HTM-240 es un sistema ficticio utilizado con fines educativos. Esta aplicación no sustituye a los manuales oficiales ni a la evaluación de un profesional. La interfaz muestra este aviso de forma permanente.
  

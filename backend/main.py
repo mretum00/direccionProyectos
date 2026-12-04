@@ -60,7 +60,7 @@ async def lifespan(_app: FastAPI):
     yield
 
 
-app = FastAPI(title="BUG-IA — Asistente técnico ThermoDrive HTM-240", lifespan=lifespan)
+app = FastAPI(title="ARSOFT AI Backend", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
