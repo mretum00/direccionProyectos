@@ -2,8 +2,7 @@
 
 from peewee import IntegrityError
 
-from db.fechas import ahora_iso
-from db.models import User, app_db
+from db.models import User, ahora_iso, app_db
 
 
 class UsernameTakenError(Exception):
@@ -11,11 +10,13 @@ class UsernameTakenError(Exception):
 
 
 class UserRepository:
-    def create(self, username: str, password_hash: str) -> User:
+    def create(self, username: str, password_hash: str, role: str = "user") -> User:
         """Crea el usuario. Lanza UsernameTakenError si el nombre ya está cogido."""
         try:
             with app_db.connection_context():
-                return User.create(username=username, password_hash=password_hash, created_at=ahora_iso())
+                return User.create(
+                    username=username, password_hash=password_hash, created_at=ahora_iso(), role=role
+                )
         except IntegrityError as exc:
             raise UsernameTakenError(username) from exc
 

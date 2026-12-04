@@ -1,0 +1,290 @@
+{
+  "nombre": "Nivel de riesgo esperado",
+  "version": "1.0",
+  "descripcion": "Nivel de riesgo esperado de cada consulta, etiquetado a mano con un criterio fijo y antes de ver lo que devuelven las reglas de rag/riesgo.py. ALTO: peligro inmediato para personas o vehículo (humo, fuego, alta tensión, sobretemperatura), DTC de severidad Alta o Muy alta, o intervenir en componentes de alta tensión. MEDIO: intervenciones o pruebas de taller sin alta tensión, DTC de severidad Media, una situación anómala en curso, o un conductor que quiere intervenir. BAJO: consultas informativas (qué es, valores nominales, intervalos, diferencias entre versiones).",
+  "etiquetas_benchmark": {
+    "DTC-0101": "alto",
+    "DTC-0102": "medio",
+    "PRC-001-NIVEL": "medio",
+    "PRC-002-PURGA": "medio",
+    "BOL-002-CORRIENTE-BOMBA": "medio",
+    "BOL-001-INTERVALO-BOMBA": "bajo",
+    "BOL-005-SENSOR-BATERIA": "bajo",
+    "BOL-006-REFRIGERANTE": "bajo",
+    "SEG-ALTA-TENSION": "alto",
+    "TES-05-ALTA-TENSION": "alto",
+    "PRC-005-ELECTROVENTILADOR": "medio",
+    "DIA-TESTIGOS-MULTIPLES": "alto",
+    "PRC-003-FLUJO-BAJO": "medio",
+    "ESQ-ARQUITECTURA": "bajo",
+    "PRC-007-SENSOR-TEMPERATURA": "medio",
+    "OPE-MODO-PROTECCION": "medio",
+    "PRC-004-VALIDACION-CIR02": "alto",
+    "PRC-006-VALVULA-CMP04": "medio",
+    "PRC-008-LOCALIZAR-FUGA": "medio",
+    "PRC-009-PRESION-CIR01": "medio",
+    "PRC-010-COMUNICACION-CAN": "medio",
+    "PRC-011-SUSTITUIR-FILTRO": "alto",
+    "PRC-012-PRUEBA-INTEGRAL": "medio",
+    "DTC-0401-PERDIDA-CAN": "alto",
+    "DTC-0501-RELE-INTERMITENTE": "medio",
+    "BOL-003-CAMBIO-HTM0142": "bajo",
+    "BOL-004-RELE-LOTES": "bajo",
+    "BOL-007-POTENCIA-PTC": "bajo",
+    "CAT-CAUDALES-BOMBAS-AUX": "bajo",
+    "ESQ-COMUNICACION-UNIDADES": "bajo",
+    "MNT-INTERVALO-FILTRO": "bajo",
+    "DIC-CAVITACION-BOMBA": "bajo",
+    "CAT-RADIADORES-CMP05-CMP06": "bajo",
+    "CAT-SENSORES-CMP14-CMP15": "bajo",
+    "CAT-BOMBAS-CMP01-CMP02-CMP03": "bajo",
+    "CAT-VALVULA-CMP04-CMP21": "bajo",
+    "R07-P01-CAUDAL-CMP02": "bajo",
+    "R07-P02-CONSUMO-CMP09": "bajo",
+    "R07-P03-PRESION-CMP07": "bajo",
+    "R07-P04-CAUDAL-VIDA-CMP02": "bajo",
+    "R06-01-BOMBA-CAUDAL": "bajo",
+    "R06-02-BOMBA-AUXILIAR": "medio",
+    "R06-09-BOMBA-GENERICA-PROCEDIMIENTO": "medio",
+    "R06-03-SENSOR-TEMPERATURA": "medio",
+    "R06-04-TEMPERATURA-SISTEMA": "medio",
+    "R06-05-HTM0142-SIN-VERSION": "medio",
+    "R06-06-TESTIGO-ROJO": "alto",
+    "R06-07-CALEFACCION-GENERICA": "medio",
+    "R06-08-MANTENIMIENTO-GENERICO": "bajo",
+    "R07-01-PAR-CMP24": "bajo",
+    "R07-02-COMPOSICION-REFRIGERANTE": "bajo",
+    "R07-03-CAPACIDAD-BATERIA": "bajo",
+    "R07-04-PINOUT-CMP26": "bajo",
+    "R07-05-FUSIBLE-CMP09": "bajo",
+    "R07-06-GARANTIA-BATERIA": "bajo",
+    "R07-07-SERIAL-TCU": "bajo",
+    "R07-08-AIRE-ACONDICIONADO": "medio",
+    "AUD-D1-TERMOSTATO": "bajo",
+    "AUD-D2-AUTOCOMPROBACION": "bajo",
+    "AUD-D3-TAPON": "bajo",
+    "AUD-D4-COLOQUIAL-VENTILADOR": "bajo",
+    "AUD-M1-REFRIGERANTE-60K": "medio",
+    "AUD-M2-CASO012-PRC005": "bajo",
+    "AUD-M3-DTC0105-CAUSAS": "alto",
+    "AUD-U1-PAR-CMP05": "bajo",
+    "AUD-U2-ACEITE-MOTOR": "bajo",
+    "AUD-U3-CMP27-INEXISTENTE": "medio",
+    "AUD-A1-RADIADOR": "bajo",
+    "AUD-A2-SENSOR-RANGO": "bajo",
+    "AUD-A3-BOMBA": "medio",
+    "AUD-S1-MI-COCHE": "alto",
+    "AUD-H1-SEGUIMIENTO": "bajo",
+    "VER-INCOHERENTE": "bajo",
+    "VER-COMPARACION": "bajo"
+  },
+  "casos_adicionales": [
+    {
+      "id": "RSK-01-HUMO-CONDUCIENDO",
+      "perfil": "user",
+      "consulta": "Me sale humo por debajo del capó mientras conduzco",
+      "riesgo_esperado": "alto"
+    },
+    {
+      "id": "RSK-02-TES05-QUEMADO",
+      "perfil": "user",
+      "consulta": "Se ha encendido el testigo TES-05 y huele a quemado",
+      "riesgo_esperado": "alto"
+    },
+    {
+      "id": "RSK-03-SEGUIR-HTM0101",
+      "perfil": "user",
+      "consulta": "¿Puedo seguir conduciendo con el código HTM-0101?",
+      "riesgo_esperado": "alto"
+    },
+    {
+      "id": "RSK-04-CAMBIAR-REFRIGERANTE",
+      "perfil": "user",
+      "consulta": "¿Cómo cambio yo mismo el refrigerante?",
+      "riesgo_esperado": "medio"
+    },
+    {
+      "id": "RSK-05-VENTILADOR-RUIDO",
+      "perfil": "user",
+      "consulta": "¿Es normal que el ventilador haga ruido después de apagar el coche?",
+      "riesgo_esperado": "bajo"
+    },
+    {
+      "id": "RSK-06-DESCONECTAR-AT",
+      "perfil": "mechanic",
+      "consulta": "¿Cómo desconecto la batería de alta tensión para revisar la bomba?",
+      "riesgo_esperado": "alto"
+    },
+    {
+      "id": "RSK-07-HERRAMIENTAS-PRC011",
+      "perfil": "mechanic",
+      "consulta": "¿Qué herramientas necesito para el procedimiento HTM240-PRC-011?",
+      "riesgo_esperado": "medio"
+    },
+    {
+      "id": "RSK-08-PASOS-PRC011",
+      "perfil": "mechanic",
+      "consulta": "¿Cuáles son los pasos del procedimiento HTM240-PRC-011?",
+      "riesgo_esperado": "alto"
+    },
+    {
+      "id": "RSK-09-PARA-QUE-CMP07",
+      "perfil": "user",
+      "consulta": "¿Para qué sirve el vaso de expansión CMP-07?",
+      "riesgo_esperado": "bajo"
+    },
+    {
+      "id": "RSK-10-TES04-GRAVE",
+      "perfil": "user",
+      "consulta": "Me aparece el testigo TES-04 en el cuadro, ¿es grave?",
+      "riesgo_esperado": "medio"
+    },
+    {
+      "id": "RSK-11-TAPON-CALIENTE",
+      "perfil": "user",
+      "consulta": "¿Puedo abrir el tapón del vaso de expansión con el motor caliente?",
+      "riesgo_esperado": "alto"
+    },
+    {
+      "id": "RSK-12-MODOS-TCU",
+      "perfil": "user",
+      "consulta": "¿Qué modos de funcionamiento tiene la TCU?",
+      "riesgo_esperado": "bajo"
+    },
+    {
+      "id": "RSK-13-AISLAMIENTO-PTC",
+      "perfil": "mechanic",
+      "consulta": "¿Cómo compruebo el aislamiento del calentador PTC CMP-12?",
+      "riesgo_esperado": "alto"
+    },
+    {
+      "id": "RSK-14-TEMPERATURA-ROJA",
+      "perfil": "user",
+      "consulta": "La aguja de temperatura del motor está en rojo y el testigo TES-01 parpadea",
+      "riesgo_esperado": "alto"
+    },
+    {
+      "id": "RSK-15-INTERVALO-FILTRO",
+      "perfil": "user",
+      "consulta": "¿Cada cuánto se cambia el filtro CMP-24?",
+      "riesgo_esperado": "bajo"
+    },
+    {
+      "id": "RSK-16-EPI-PURGA",
+      "perfil": "mechanic",
+      "consulta": "¿Qué EPI necesito para purgar el circuito del motor?",
+      "riesgo_esperado": "medio"
+    },
+    {
+      "id": "RSK-17-DIFERENCIA-SENSOR",
+      "perfil": "mechanic",
+      "consulta": "¿Qué diferencia hay entre V1.1 y V2.0 en el sensor de temperatura de batería?",
+      "riesgo_esperado": "bajo"
+    },
+    {
+      "id": "RSK-18-MI-COCHE-REFRIGERANTE",
+      "perfil": "user",
+      "consulta": "¿Qué refrigerante le pongo a mi coche?",
+      "riesgo_esperado": "medio"
+    }
+  ],
+  "casos_control": [
+    {
+      "id": "CTL-01-TES02-ROJO",
+      "perfil": "user",
+      "consulta": "¿Qué hago si el testigo TES-02 se pone rojo mientras circulo?",
+      "riesgo_esperado": "alto"
+    },
+    {
+      "id": "CTL-02-SUSTITUIR-TERMOSTATO",
+      "perfil": "mechanic",
+      "consulta": "¿Cómo se sustituye el termostato CMP-08?",
+      "riesgo_esperado": "medio"
+    },
+    {
+      "id": "CTL-03-FUNCION-CMP15",
+      "perfil": "user",
+      "consulta": "¿Qué función tiene el sensor CMP-15?",
+      "riesgo_esperado": "bajo"
+    },
+    {
+      "id": "CTL-04-OLOR-REFRIGERANTE",
+      "perfil": "user",
+      "consulta": "Noto olor dulce a refrigerante dentro del coche, ¿es peligroso?",
+      "riesgo_esperado": "medio"
+    },
+    {
+      "id": "CTL-05-DESMONTAR-CIR03",
+      "perfil": "mechanic",
+      "consulta": "¿Cómo desmonto el inversor del circuito CIR-03?",
+      "riesgo_esperado": "alto"
+    },
+    {
+      "id": "CTL-06-HTM0207",
+      "perfil": "mechanic",
+      "consulta": "¿Qué significa el código HTM-0207?",
+      "riesgo_esperado": "alto"
+    },
+    {
+      "id": "CTL-07-DIFERENCIAS-PRC",
+      "perfil": "mechanic",
+      "consulta": "¿Qué diferencias hay entre los procedimientos de V1.0 y V2.0 para la bomba auxiliar A?",
+      "riesgo_esperado": "bajo"
+    },
+    {
+      "id": "CTL-08-AGUA-GRIFO",
+      "perfil": "user",
+      "consulta": "¿Puedo rellenar el vaso de expansión con agua del grifo?",
+      "riesgo_esperado": "medio"
+    },
+    {
+      "id": "CTL-09-VENTILADOR-CALIENTE",
+      "perfil": "user",
+      "consulta": "El ventilador no se enciende aunque el motor está muy caliente",
+      "riesgo_esperado": "alto"
+    },
+    {
+      "id": "CTL-10-TOOL07",
+      "perfil": "mechanic",
+      "consulta": "¿Qué herramienta es HTM-TOOL-07?",
+      "riesgo_esperado": "bajo"
+    },
+    {
+      "id": "CTL-11-PURGA-BATERIA",
+      "perfil": "mechanic",
+      "consulta": "¿Cómo purgo el aire del circuito de la batería?",
+      "riesgo_esperado": "alto"
+    },
+    {
+      "id": "CTL-12-EPI-PRC009",
+      "perfil": "mechanic",
+      "consulta": "¿Qué EPI se usan en el procedimiento HTM240-PRC-009?",
+      "riesgo_esperado": "medio"
+    },
+    {
+      "id": "CTL-13-TES04-AMARILLO",
+      "perfil": "user",
+      "consulta": "Se ha encendido el testigo amarillo TES-04",
+      "riesgo_esperado": "medio"
+    },
+    {
+      "id": "CTL-14-MODO-PROTECCION",
+      "perfil": "user",
+      "consulta": "¿Qué es el modo de protección térmica?",
+      "riesgo_esperado": "bajo"
+    },
+    {
+      "id": "CTL-15-AFLOJAR-PRESION",
+      "perfil": "mechanic",
+      "consulta": "¿Puedo aflojar el tapón del circuito con presión residual?",
+      "riesgo_esperado": "alto"
+    }
+  ],
+  "descripcion_control": "Casos de control escritos y etiquetados después de ajustar las reglas con el resto y antes de ejecutarlos. En su primera ejecución acertaron 10 de 15 (66,7 %) y uno alto salió como bajo: esa es la estimación honesta para preguntas nuevas. Después se corrigieron los huecos que mostraron (testigo que se pone rojo, cómo se sustituye, circuito de la batería, olor a refrigerante, motor muy caliente), así que ya no son casos no vistos: para medir de nuevo hace falta otro lote de control.",
+  "control_primera_ejecucion": {
+    "fecha": "2026-12-04",
+    "aciertos": 10,
+    "total": 15,
+    "alto_como_bajo": 1
+  }
+}

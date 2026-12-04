@@ -1,3 +1,0 @@
-# Dependencias de ejecución + pruebas de desarrollo
--r requirements.txt
-pytest>=8.0,<10.0

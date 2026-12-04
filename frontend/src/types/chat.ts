@@ -45,6 +45,15 @@ export interface SafetyAlert {
   message: string;
 }
 
+/** Nivel de riesgo de la consulta, calculado por el backend con reglas fijas (sin el LLM). */
+export type RiskLevel = 'low' | 'medium' | 'high';
+
+export interface RiskAssessment {
+  level: RiskLevel;
+  /** Señales que lo han provocado, de la más grave a la más leve. */
+  reasons: string[];
+}
+
 export type ClaimCheckStatus = 'supported' | 'conflicting' | 'not_found' | 'uncertain' | 'unverified';
 
 export interface ClaimCheck {
@@ -140,6 +149,8 @@ export interface AssistantResponse {
   sources?: Source[];
   /** Avisos deterministas de seguridad calculados por el backend, independientes del LLM. */
   safety_alerts?: SafetyAlert[];
+  /** Nivel de riesgo con sus motivos (no existe en respuestas antiguas). */
+  risk_assessment?: RiskAssessment;
   /** Revisión automática orientativa de afirmaciones frente a fragmentos recuperados. */
   claim_verification?: ClaimVerification;
   /** Comprobación previa de que los fragmentos cubren los datos solicitados (R07). */

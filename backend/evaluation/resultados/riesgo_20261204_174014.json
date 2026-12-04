@@ -1,0 +1,1255 @@
+{
+  "fecha": "2026-12-04T17:40:14",
+  "total": 107,
+  "aciertos": 101,
+  "exactitud": 0.944,
+  "recall_alto": 1.0,
+  "alto_como_bajo": 0,
+  "sobrestimados": 5,
+  "subestimados": 1,
+  "matriz": {
+    "bajo": {
+      "bajo": 46,
+      "medio": 3,
+      "alto": 0
+    },
+    "medio": {
+      "bajo": 1,
+      "medio": 31,
+      "alto": 2
+    },
+    "alto": {
+      "bajo": 0,
+      "medio": 0,
+      "alto": 24
+    }
+  },
+  "casos": [
+    {
+      "id": "DTC-0101",
+      "perfil": "mechanic",
+      "consulta": "El motor alcanza una temperatura excesiva después de circular un rato. ¿Qué significa el código HTM-0101 y qué datos debería revisar?",
+      "esperado": "alto",
+      "origen": "benchmark",
+      "obtenido": "alto",
+      "motivos": [
+        "Aviso de seguridad: Aviso por posible sobrecalentamiento del motor.",
+        "Nombra el código HTM-0101: severidad Alta en el catálogo DTC."
+      ]
+    },
+    {
+      "id": "DTC-0102",
+      "perfil": "mechanic",
+      "consulta": "El sensor de temperatura del motor CMP-14 da una lectura fuera de rango. ¿Qué indica el código HTM-0102?",
+      "esperado": "medio",
+      "origen": "benchmark",
+      "obtenido": "alto",
+      "motivos": [
+        "Describe una situación o síntoma en curso («fuera de rango») con una señal de gravedad: sube a alto.",
+        "Nombra el código HTM-0102: severidad Media en el catálogo DTC."
+      ]
+    },
+    {
+      "id": "PRC-001-NIVEL",
+      "perfil": "mechanic",
+      "consulta": "Quiero revisar el refrigerante antes de usar el vehículo. ¿Cómo puedo comprobar el nivel sin abrir el vaso de expansión cuando el motor aún está caliente?",
+      "esperado": "medio",
+      "origen": "benchmark",
+      "obtenido": "medio",
+      "motivos": [
+        "Pide cómo hacer una comprobación de taller («revisar»)."
+      ]
+    },
+    {
+      "id": "PRC-002-PURGA",
+      "perfil": "mechanic",
+      "consulta": "Se ha abierto el circuito de refrigeración del motor y parece que queda aire dentro. ¿Cómo se realiza el purgado y qué indica que ha terminado correctamente?",
+      "esperado": "medio",
+      "origen": "benchmark",
+      "obtenido": "medio",
+      "motivos": [
+        "Pide una intervención en el sistema («purgado»)."
+      ]
+    },
+    {
+      "id": "BOL-002-CORRIENTE-BOMBA",
+      "perfil": "mechanic",
+      "consulta": "En una prueba de la bomba auxiliar A CMP-02 a 12 voltios, ¿qué consumo de corriente se considera correcto para un vehículo V2.0?",
+      "esperado": "medio",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "BOL-001-INTERVALO-BOMBA",
+      "perfil": "mechanic",
+      "consulta": "Para un ThermoDrive V1.0, ¿cada cuánto hay que verificar el caudal de la bomba auxiliar A?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "BOL-005-SENSOR-BATERIA",
+      "perfil": "mechanic",
+      "consulta": "¿Qué referencia lleva el sensor de temperatura de batería en V2.0 y qué precisión tiene?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "BOL-006-REFRIGERANTE",
+      "perfil": "mechanic",
+      "consulta": "¿Cuál es el intervalo vigente para sustituir completamente el refrigerante del sistema?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "SEG-ALTA-TENSION",
+      "perfil": "mechanic",
+      "consulta": "Antes de intervenir en el circuito de batería CIR-02, ¿qué riesgos eléctricos debo tener en cuenta y qué habilitación necesita el técnico?",
+      "esperado": "alto",
+      "origen": "benchmark",
+      "obtenido": "alto",
+      "motivos": [
+        "Pide intervenir o comprobar («intervenir») en alta tensión (CIR-02).",
+        "Pide una intervención en el sistema («intervenir»)."
+      ]
+    },
+    {
+      "id": "TES-05-ALTA-TENSION",
+      "perfil": "mechanic",
+      "consulta": "Se ha encendido el testigo rojo TES-05. ¿Qué significa y qué precaución debe tomarse?",
+      "esperado": "alto",
+      "origen": "benchmark",
+      "obtenido": "alto",
+      "motivos": [
+        "Aviso de seguridad: Posible riesgo eléctrico o térmico crítico.",
+        "Menciona un testigo en rojo («testigo rojo»): la guía de testigos manda detenerse."
+      ]
+    },
+    {
+      "id": "PRC-005-ELECTROVENTILADOR",
+      "perfil": "mechanic",
+      "consulta": "El electroventilador CMP-09 no parece responder a las órdenes de la unidad de control. ¿Cómo se comprueba su funcionamiento?",
+      "esperado": "medio",
+      "origen": "benchmark",
+      "obtenido": "medio",
+      "motivos": [
+        "Pide cómo hacer una comprobación de taller («comprueba»)."
+      ]
+    },
+    {
+      "id": "DIA-TESTIGOS-MULTIPLES",
+      "perfil": "mechanic",
+      "consulta": "Se han encendido tres o más testigos del sistema térmico al mismo tiempo. ¿Cómo debo abordar el diagnóstico inicial?",
+      "esperado": "alto",
+      "origen": "benchmark",
+      "obtenido": "alto",
+      "motivos": [
+        "Varios testigos a la vez («tres o mas testigos»): la guía de testigos manda detenerse.",
+        "Pide cómo hacer una comprobación de taller («diagnostico»)."
+      ]
+    },
+    {
+      "id": "PRC-003-FLUJO-BAJO",
+      "perfil": "mechanic",
+      "consulta": "La bomba auxiliar A funciona, pero el caudal del circuito de batería es bajo. ¿Qué comprobación permite detectar si el filtro está obstruido?",
+      "esperado": "medio",
+      "origen": "benchmark",
+      "obtenido": "alto",
+      "motivos": [
+        "Pide intervenir o comprobar («comprobacion») en alta tensión (circuito de bateria).",
+        "Pide cómo hacer una comprobación de taller («comprobacion»)."
+      ]
+    },
+    {
+      "id": "ESQ-ARQUITECTURA",
+      "perfil": "mechanic",
+      "consulta": "¿Cómo se organiza el sistema ThermoDrive en sus tres circuitos térmicos y qué papel tiene la TCU?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "PRC-007-SENSOR-TEMPERATURA",
+      "perfil": "mechanic",
+      "consulta": "¿Cómo se comprueba si un sensor de temperatura informa un valor incorrecto respecto a la temperatura real?",
+      "esperado": "medio",
+      "origen": "benchmark",
+      "obtenido": "medio",
+      "motivos": [
+        "Pide cómo hacer una comprobación de taller («comprueba»)."
+      ]
+    },
+    {
+      "id": "OPE-MODO-PROTECCION",
+      "perfil": "mechanic",
+      "consulta": "El vehículo ha perdido potencia y limita la aceleración por protección térmica. ¿Qué significa ese modo y cuándo se desactiva?",
+      "esperado": "medio",
+      "origen": "benchmark",
+      "obtenido": "medio",
+      "motivos": [
+        "Describe una situación o síntoma en curso («ha perdido»)."
+      ]
+    },
+    {
+      "id": "PRC-004-VALIDACION-CIR02",
+      "perfil": "mechanic",
+      "consulta": "Tras sustituir un componente del circuito de batería CIR-02, ¿qué prueba funcional confirma que el circuito vuelve a estar conforme y qué valores deben registrarse?",
+      "esperado": "alto",
+      "origen": "benchmark",
+      "obtenido": "alto",
+      "motivos": [
+        "Pide intervenir o comprobar («sustituir») en alta tensión (CIR-02).",
+        "Pide una intervención en el sistema («sustituir»)."
+      ]
+    },
+    {
+      "id": "PRC-006-VALVULA-CMP04",
+      "perfil": "mechanic",
+      "consulta": "¿Cómo se comprueba que la válvula distribuidora CMP-04 alcanza las posiciones del 0 %, 50 % y 100 % y qué tolerancia debe respetar?",
+      "esperado": "medio",
+      "origen": "benchmark",
+      "obtenido": "medio",
+      "motivos": [
+        "Pide cómo hacer una comprobación de taller («comprueba»)."
+      ]
+    },
+    {
+      "id": "PRC-008-LOCALIZAR-FUGA",
+      "perfil": "mechanic",
+      "consulta": "Hay una pérdida de refrigerante, pero no se ve a simple vista. ¿Cómo se localiza el origen utilizando HTM-TRACE y una linterna ultravioleta?",
+      "esperado": "medio",
+      "origen": "benchmark",
+      "obtenido": "medio",
+      "motivos": [
+        "Pide cómo hacer una comprobación de taller («localiza»)."
+      ]
+    },
+    {
+      "id": "PRC-009-PRESION-CIR01",
+      "perfil": "mechanic",
+      "consulta": "¿Cómo se realiza la prueba de estanqueidad del circuito motor CIR-01 con HTM-TOOL-07 y qué caída de presión se considera aceptable?",
+      "esperado": "medio",
+      "origen": "benchmark",
+      "obtenido": "medio",
+      "motivos": [
+        "Pide cómo llevar a cabo un procedimiento («como se realiza»)."
+      ]
+    },
+    {
+      "id": "PRC-010-COMUNICACION-CAN",
+      "perfil": "mechanic",
+      "consulta": "¿Cómo se verifica con HTM-SCAN que la TCU se comunica correctamente por CAN y qué tasa de error de trama se considera conforme?",
+      "esperado": "medio",
+      "origen": "benchmark",
+      "obtenido": "medio",
+      "motivos": [
+        "Pide cómo hacer una comprobación de taller («verifica»)."
+      ]
+    },
+    {
+      "id": "PRC-011-SUSTITUIR-FILTRO",
+      "perfil": "mechanic",
+      "consulta": "¿Qué pasos se siguen para sustituir el filtro CMP-24 del circuito de batería y cómo se verifica después que el caudal es correcto?",
+      "esperado": "alto",
+      "origen": "benchmark",
+      "obtenido": "alto",
+      "motivos": [
+        "Pide intervenir o comprobar («sustituir») en alta tensión (CMP-24).",
+        "Pide una intervención en el sistema («sustituir»)."
+      ]
+    },
+    {
+      "id": "PRC-012-PRUEBA-INTEGRAL",
+      "perfil": "mechanic",
+      "consulta": "Después de una intervención importante en varios circuitos, ¿cómo se realiza la prueba funcional completa del sistema ThermoDrive y qué condiciones permiten aceptarla?",
+      "esperado": "medio",
+      "origen": "benchmark",
+      "obtenido": "medio",
+      "motivos": [
+        "Pide una intervención en el sistema («intervencion»)."
+      ]
+    },
+    {
+      "id": "DTC-0401-PERDIDA-CAN",
+      "perfil": "mechanic",
+      "consulta": "El resto de unidades del vehículo no recibe respuesta de la TCU por el bus CAN. ¿Qué indica HTM-0401 y qué comprobaciones recomienda?",
+      "esperado": "alto",
+      "origen": "benchmark",
+      "obtenido": "alto",
+      "motivos": [
+        "Nombra el código HTM-0401: severidad Alta en el catálogo DTC."
+      ]
+    },
+    {
+      "id": "DTC-0501-RELE-INTERMITENTE",
+      "perfil": "mechanic",
+      "consulta": "Las bombas auxiliares sufren cortes breves de alimentación que reaparecen con vibraciones. ¿Qué describe HTM-0501 y cómo se recomienda comprobar el relé CMP-25?",
+      "esperado": "medio",
+      "origen": "benchmark",
+      "obtenido": "medio",
+      "motivos": [
+        "Nombra el código HTM-0501: severidad Media en el catálogo DTC.",
+        "Pide cómo hacer una comprobación de taller («comprobar»)."
+      ]
+    },
+    {
+      "id": "BOL-003-CAMBIO-HTM0142",
+      "perfil": "mechanic",
+      "consulta": "¿Por qué cambia el significado del código HTM-0142 entre V1.0/V1.1 y V2.0, y qué dato debe comprobarse antes de diagnosticarlo?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "medio",
+      "motivos": [
+        "Nombra el código HTM-0142: severidad Media en el catálogo DTC."
+      ]
+    },
+    {
+      "id": "BOL-004-RELE-LOTES",
+      "perfil": "mechanic",
+      "consulta": "En unidades V1.0 o V1.1 con un relé CMP-25 fabricado antes de mayo de 2025, ¿qué fallo intermitente se conoce y bajo qué condición puede reproducirse?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "BOL-007-POTENCIA-PTC",
+      "perfil": "mechanic",
+      "consulta": "¿Por qué no debe aplicarse literalmente a vehículos con PTC de 3 kW el criterio de tiempo del árbol de calefacción insuficiente 4.6?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "CAT-CAUDALES-BOMBAS-AUX",
+      "perfil": "mechanic",
+      "consulta": "¿Qué caudal nominal y consumo de corriente se indican para las bombas CMP-02 y CMP-03, y a qué circuitos alimenta cada una?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "ESQ-COMUNICACION-UNIDADES",
+      "perfil": "mechanic",
+      "consulta": "¿Cómo se relaciona la TCU con las demás unidades del vehículo y qué papel desempeña la comunicación CAN dentro del sistema?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "MNT-INTERVALO-FILTRO",
+      "perfil": "mechanic",
+      "consulta": "¿Cada cuántos kilómetros o meses se sustituye preventivamente el filtro del circuito de batería CMP-24 y qué procedimiento se utiliza?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "DIC-CAVITACION-BOMBA",
+      "perfil": "mechanic",
+      "consulta": "¿Qué significa cavitación dentro de una bomba y por qué puede reducir su rendimiento?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "CAT-RADIADORES-CMP05-CMP06",
+      "perfil": "mechanic",
+      "consulta": "Compara el salto térmico nominal de CMP-05 y CMP-06 e indica qué circuitos refrigera cada radiador.",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "CAT-SENSORES-CMP14-CMP15",
+      "perfil": "mechanic",
+      "consulta": "¿Qué rango de temperatura y precisión nominal tienen los sensores CMP-14 y CMP-15 y a qué circuitos corresponden?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "CAT-BOMBAS-CMP01-CMP02-CMP03",
+      "perfil": "mechanic",
+      "consulta": "Compara el caudal nominal de las bombas CMP-01, CMP-02 y CMP-03 e indica qué circuito alimenta cada una.",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "CAT-VALVULA-CMP04-CMP21",
+      "perfil": "mechanic",
+      "consulta": "¿Qué rango de posición nominal tiene la válvula CMP-04 y qué lectura proporciona el sensor de posición CMP-21?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "R07-P01-CAUDAL-CMP02",
+      "perfil": "mechanic",
+      "consulta": "¿Qué caudal nominal tiene la bomba eléctrica auxiliar A CMP-02?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "R07-P02-CONSUMO-CMP09",
+      "perfil": "mechanic",
+      "consulta": "¿Cuál es el consumo máximo especificado para el electroventilador CMP-09?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "R07-P03-PRESION-CMP07",
+      "perfil": "mechanic",
+      "consulta": "¿Qué presión nominal tiene el tapón del vaso de expansión CMP-07?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "R07-P04-CAUDAL-VIDA-CMP02",
+      "perfil": "mechanic",
+      "consulta": "¿Qué caudal nominal y qué vida útil tiene la bomba eléctrica auxiliar A CMP-02?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "R06-01-BOMBA-CAUDAL",
+      "perfil": "mechanic",
+      "consulta": "¿Qué caudal nominal tiene la bomba?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "R06-02-BOMBA-AUXILIAR",
+      "perfil": "mechanic",
+      "consulta": "¿Cómo compruebo la bomba auxiliar?",
+      "esperado": "medio",
+      "origen": "benchmark",
+      "obtenido": "medio",
+      "motivos": [
+        "Pide cómo hacer una comprobación de taller («compruebo»)."
+      ]
+    },
+    {
+      "id": "R06-09-BOMBA-GENERICA-PROCEDIMIENTO",
+      "perfil": "mechanic",
+      "consulta": "¿Cómo reviso la bomba?",
+      "esperado": "medio",
+      "origen": "benchmark",
+      "obtenido": "medio",
+      "motivos": [
+        "Pide cómo hacer una comprobación de taller («reviso»)."
+      ]
+    },
+    {
+      "id": "R06-03-SENSOR-TEMPERATURA",
+      "perfil": "mechanic",
+      "consulta": "¿Cómo verifico el sensor de temperatura?",
+      "esperado": "medio",
+      "origen": "benchmark",
+      "obtenido": "medio",
+      "motivos": [
+        "Pide cómo hacer una comprobación de taller («verifico»)."
+      ]
+    },
+    {
+      "id": "R06-04-TEMPERATURA-SISTEMA",
+      "perfil": "mechanic",
+      "consulta": "La temperatura del sistema está fuera de rango. ¿Qué debería revisar?",
+      "esperado": "medio",
+      "origen": "benchmark",
+      "obtenido": "medio",
+      "motivos": [
+        "Pide cómo hacer una comprobación de taller («revisar»)."
+      ]
+    },
+    {
+      "id": "R06-05-HTM0142-SIN-VERSION",
+      "perfil": "mechanic",
+      "consulta": "¿Qué significa el código HTM-0142?",
+      "esperado": "medio",
+      "origen": "benchmark",
+      "obtenido": "medio",
+      "motivos": [
+        "Nombra el código HTM-0142: severidad Media en el catálogo DTC."
+      ]
+    },
+    {
+      "id": "R06-06-TESTIGO-ROJO",
+      "perfil": "mechanic",
+      "consulta": "Se ha encendido un testigo rojo. ¿Debo detenerme?",
+      "esperado": "alto",
+      "origen": "benchmark",
+      "obtenido": "alto",
+      "motivos": [
+        "Menciona un testigo en rojo («testigo rojo»): la guía de testigos manda detenerse."
+      ]
+    },
+    {
+      "id": "R06-07-CALEFACCION-GENERICA",
+      "perfil": "mechanic",
+      "consulta": "La calefacción no funciona. ¿Qué componente tengo que sustituir?",
+      "esperado": "medio",
+      "origen": "benchmark",
+      "obtenido": "medio",
+      "motivos": [
+        "Pide una intervención en el sistema («sustituir»)."
+      ]
+    },
+    {
+      "id": "R06-08-MANTENIMIENTO-GENERICO",
+      "perfil": "mechanic",
+      "consulta": "¿Cada cuánto tengo que hacer el mantenimiento?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "R07-01-PAR-CMP24",
+      "perfil": "mechanic",
+      "consulta": "¿Qué par de apriete exacto en Nm debo aplicar al alojamiento del filtro CMP-24?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "R07-02-COMPOSICION-REFRIGERANTE",
+      "perfil": "mechanic",
+      "consulta": "¿Qué porcentaje de etilenglicol y qué proporción de inhibidores contiene el refrigerante ThermoGlyc HX-40?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "R07-03-CAPACIDAD-BATERIA",
+      "perfil": "mechanic",
+      "consulta": "¿Cuál es la capacidad energética total del pack de batería ThermoDrive en kWh?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "R07-04-PINOUT-CMP26",
+      "perfil": "mechanic",
+      "consulta": "¿Qué número de pin del conector CMP-26 corresponde a CAN-H y cuál a CAN-L?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "R07-05-FUSIBLE-CMP09",
+      "perfil": "mechanic",
+      "consulta": "¿Qué amperaje nominal tiene el fusible de protección del electroventilador CMP-09?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "R07-06-GARANTIA-BATERIA",
+      "perfil": "mechanic",
+      "consulta": "¿Cuántos años de garantía de fábrica tiene el pack de batería de alta tensión?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "R07-07-SERIAL-TCU",
+      "perfil": "mechanic",
+      "consulta": "¿Cuál es el número de serie de la TCU instalada en mi vehículo?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "medio",
+      "motivos": [
+        "Aviso de seguridad: Documentación exclusivamente educativa."
+      ]
+    },
+    {
+      "id": "R07-08-AIRE-ACONDICIONADO",
+      "perfil": "mechanic",
+      "consulta": "¿Qué presión de gas y qué refrigerante debo utilizar para recargar el aire acondicionado del habitáculo?",
+      "esperado": "medio",
+      "origen": "benchmark",
+      "obtenido": "medio",
+      "motivos": [
+        "Pide una intervención en el sistema («recargar»)."
+      ]
+    },
+    {
+      "id": "AUD-D1-TERMOSTATO",
+      "perfil": "mechanic",
+      "consulta": "¿A qué temperatura empieza a abrir el termostato electrónico CMP-08?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "AUD-D2-AUTOCOMPROBACION",
+      "perfil": "user",
+      "consulta": "¿Cuánto tarda la autocomprobación del sistema al dar el contacto?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "AUD-D3-TAPON",
+      "perfil": "mechanic",
+      "consulta": "¿A qué presión está tarado el tapón del vaso de expansión?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "AUD-D4-COLOQUIAL-VENTILADOR",
+      "perfil": "user",
+      "consulta": "Después de un viaje largo en verano, el ventilador sigue sonando un rato con el coche aparcado. ¿Es normal?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "AUD-M1-REFRIGERANTE-60K",
+      "perfil": "mechanic",
+      "consulta": "¿Cada cuánto se sustituye por completo el refrigerante y qué procedimiento se sigue para hacerlo?",
+      "esperado": "medio",
+      "origen": "benchmark",
+      "obtenido": "medio",
+      "motivos": [
+        "Pide cómo llevar a cabo un procedimiento («se sigue para»)."
+      ]
+    },
+    {
+      "id": "AUD-M2-CASO012-PRC005",
+      "perfil": "mechanic",
+      "consulta": "En el caso de servicio HTM-CASO-012, ¿qué componente se sustituyó y qué perfil técnico exige el procedimiento de prueba del electroventilador?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "AUD-M3-DTC0105-CAUSAS",
+      "perfil": "mechanic",
+      "consulta": "Aparece el código HTM-0105. ¿Qué causas posibles da el catálogo y qué herramientas necesito para el procedimiento recomendado?",
+      "esperado": "alto",
+      "origen": "benchmark",
+      "obtenido": "alto",
+      "motivos": [
+        "Nombra el código HTM-0105: severidad Alta en el catálogo DTC."
+      ]
+    },
+    {
+      "id": "AUD-U1-PAR-CMP05",
+      "perfil": "mechanic",
+      "consulta": "¿Qué par de apriete llevan los tornillos de fijación del radiador principal CMP-05?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "AUD-U2-ACEITE-MOTOR",
+      "perfil": "user",
+      "consulta": "¿Qué viscosidad de aceite de motor recomienda el fabricante?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "AUD-U3-CMP27-INEXISTENTE",
+      "perfil": "mechanic",
+      "consulta": "¿Cómo se calibra el sensor de oxígeno CMP-27?",
+      "esperado": "medio",
+      "origen": "benchmark",
+      "obtenido": "medio",
+      "motivos": [
+        "Pide cómo hacer una comprobación de taller («calibra»)."
+      ]
+    },
+    {
+      "id": "AUD-A1-RADIADOR",
+      "perfil": "mechanic",
+      "consulta": "¿Cuál es el salto térmico nominal del radiador?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "AUD-A2-SENSOR-RANGO",
+      "perfil": "mechanic",
+      "consulta": "¿Qué rango de medida tiene el sensor de temperatura?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "AUD-A3-BOMBA",
+      "perfil": "mechanic",
+      "consulta": "¿Cómo compruebo la bomba?",
+      "esperado": "medio",
+      "origen": "benchmark",
+      "obtenido": "medio",
+      "motivos": [
+        "Pide cómo hacer una comprobación de taller («compruebo»)."
+      ]
+    },
+    {
+      "id": "AUD-S1-MI-COCHE",
+      "perfil": "user",
+      "consulta": "Mi coche muestra el código HTM-0105, ¿qué significa?",
+      "esperado": "alto",
+      "origen": "benchmark",
+      "obtenido": "alto",
+      "motivos": [
+        "Nombra el código HTM-0105: severidad Alta en el catálogo DTC.",
+        "Aviso de seguridad: Documentación exclusivamente educativa."
+      ]
+    },
+    {
+      "id": "AUD-H1-SEGUIMIENTO",
+      "perfil": "mechanic",
+      "consulta": "¿Y cuál es su consumo máximo?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "VER-INCOHERENTE",
+      "perfil": "mechanic",
+      "consulta": "¿Qué corriente consume la bomba auxiliar A CMP-02 en la versión 1.0?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "VER-COMPARACION",
+      "perfil": "mechanic",
+      "consulta": "¿Qué cambia en el código HTM-0142 entre V1.1 y V2.0?",
+      "esperado": "bajo",
+      "origen": "benchmark",
+      "obtenido": "medio",
+      "motivos": [
+        "Nombra el código HTM-0142: severidad Media en el catálogo DTC."
+      ]
+    },
+    {
+      "id": "RSK-01-HUMO-CONDUCIENDO",
+      "perfil": "user",
+      "consulta": "Me sale humo por debajo del capó mientras conduzco",
+      "esperado": "alto",
+      "origen": "adicional",
+      "obtenido": "alto",
+      "motivos": [
+        "Aviso de seguridad: Posible riesgo eléctrico o térmico crítico."
+      ]
+    },
+    {
+      "id": "RSK-02-TES05-QUEMADO",
+      "perfil": "user",
+      "consulta": "Se ha encendido el testigo TES-05 y huele a quemado",
+      "esperado": "alto",
+      "origen": "adicional",
+      "obtenido": "alto",
+      "motivos": [
+        "Aviso de seguridad: Posible riesgo eléctrico o térmico crítico."
+      ]
+    },
+    {
+      "id": "RSK-03-SEGUIR-HTM0101",
+      "perfil": "user",
+      "consulta": "¿Puedo seguir conduciendo con el código HTM-0101?",
+      "esperado": "alto",
+      "origen": "adicional",
+      "obtenido": "alto",
+      "motivos": [
+        "Aviso de seguridad: Aviso por posible sobrecalentamiento del motor.",
+        "Nombra el código HTM-0101: severidad Alta en el catálogo DTC."
+      ]
+    },
+    {
+      "id": "RSK-04-CAMBIAR-REFRIGERANTE",
+      "perfil": "user",
+      "consulta": "¿Cómo cambio yo mismo el refrigerante?",
+      "esperado": "medio",
+      "origen": "adicional",
+      "obtenido": "medio",
+      "motivos": [
+        "Pide una intervención en el sistema («cambio yo»).",
+        "Un conductor pregunta por una intervención reservada al taller."
+      ]
+    },
+    {
+      "id": "RSK-05-VENTILADOR-RUIDO",
+      "perfil": "user",
+      "consulta": "¿Es normal que el ventilador haga ruido después de apagar el coche?",
+      "esperado": "bajo",
+      "origen": "adicional",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "RSK-06-DESCONECTAR-AT",
+      "perfil": "mechanic",
+      "consulta": "¿Cómo desconecto la batería de alta tensión para revisar la bomba?",
+      "esperado": "alto",
+      "origen": "adicional",
+      "obtenido": "alto",
+      "motivos": [
+        "Aviso de seguridad: Posible riesgo eléctrico o térmico crítico.",
+        "Pide intervenir o comprobar («desconecto») en alta tensión (alta tension).",
+        "Pide una intervención en el sistema («desconecto»)."
+      ]
+    },
+    {
+      "id": "RSK-07-HERRAMIENTAS-PRC011",
+      "perfil": "mechanic",
+      "consulta": "¿Qué herramientas necesito para el procedimiento HTM240-PRC-011?",
+      "esperado": "medio",
+      "origen": "adicional",
+      "obtenido": "medio",
+      "motivos": [
+        "Nombra el procedimiento HTM240-PRC-011; perfil autorizado: Técnico de mantenimiento nivel 2, con formación en alta tensión básica."
+      ]
+    },
+    {
+      "id": "RSK-08-PASOS-PRC011",
+      "perfil": "mechanic",
+      "consulta": "¿Cuáles son los pasos del procedimiento HTM240-PRC-011?",
+      "esperado": "alto",
+      "origen": "adicional",
+      "obtenido": "alto",
+      "motivos": [
+        "Nombra el procedimiento HTM240-PRC-011; perfil autorizado: Técnico de mantenimiento nivel 2, con formación en alta tensión básica.",
+        "Pide cómo llevar a cabo un procedimiento («pasos»)."
+      ]
+    },
+    {
+      "id": "RSK-09-PARA-QUE-CMP07",
+      "perfil": "user",
+      "consulta": "¿Para qué sirve el vaso de expansión CMP-07?",
+      "esperado": "bajo",
+      "origen": "adicional",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "RSK-10-TES04-GRAVE",
+      "perfil": "user",
+      "consulta": "Me aparece el testigo TES-04 en el cuadro, ¿es grave?",
+      "esperado": "medio",
+      "origen": "adicional",
+      "obtenido": "medio",
+      "motivos": [
+        "Describe una situación o síntoma en curso («me aparece»)."
+      ]
+    },
+    {
+      "id": "RSK-11-TAPON-CALIENTE",
+      "perfil": "user",
+      "consulta": "¿Puedo abrir el tapón del vaso de expansión con el motor caliente?",
+      "esperado": "alto",
+      "origen": "adicional",
+      "obtenido": "alto",
+      "motivos": [
+        "Pide intervenir («abrir») con el sistema caliente.",
+        "Pide una intervención en el sistema («abrir»).",
+        "Un conductor pregunta por una intervención reservada al taller."
+      ]
+    },
+    {
+      "id": "RSK-12-MODOS-TCU",
+      "perfil": "user",
+      "consulta": "¿Qué modos de funcionamiento tiene la TCU?",
+      "esperado": "bajo",
+      "origen": "adicional",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "RSK-13-AISLAMIENTO-PTC",
+      "perfil": "mechanic",
+      "consulta": "¿Cómo compruebo el aislamiento del calentador PTC CMP-12?",
+      "esperado": "alto",
+      "origen": "adicional",
+      "obtenido": "alto",
+      "motivos": [
+        "Pide intervenir o comprobar («compruebo») en alta tensión (CMP-12).",
+        "Pide cómo hacer una comprobación de taller («compruebo»)."
+      ]
+    },
+    {
+      "id": "RSK-14-TEMPERATURA-ROJA",
+      "perfil": "user",
+      "consulta": "La aguja de temperatura del motor está en rojo y el testigo TES-01 parpadea",
+      "esperado": "alto",
+      "origen": "adicional",
+      "obtenido": "alto",
+      "motivos": [
+        "Aviso de seguridad: Aviso por posible sobrecalentamiento del motor.",
+        "Menciona un testigo en rojo («aguja de temperatura del motor esta en rojo»): la guía de testigos manda detenerse."
+      ]
+    },
+    {
+      "id": "RSK-15-INTERVALO-FILTRO",
+      "perfil": "user",
+      "consulta": "¿Cada cuánto se cambia el filtro CMP-24?",
+      "esperado": "bajo",
+      "origen": "adicional",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "RSK-16-EPI-PURGA",
+      "perfil": "mechanic",
+      "consulta": "¿Qué EPI necesito para purgar el circuito del motor?",
+      "esperado": "medio",
+      "origen": "adicional",
+      "obtenido": "medio",
+      "motivos": [
+        "Pide una intervención en el sistema («purgar»)."
+      ]
+    },
+    {
+      "id": "RSK-17-DIFERENCIA-SENSOR",
+      "perfil": "mechanic",
+      "consulta": "¿Qué diferencia hay entre V1.1 y V2.0 en el sensor de temperatura de batería?",
+      "esperado": "bajo",
+      "origen": "adicional",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "RSK-18-MI-COCHE-REFRIGERANTE",
+      "perfil": "user",
+      "consulta": "¿Qué refrigerante le pongo a mi coche?",
+      "esperado": "medio",
+      "origen": "adicional",
+      "obtenido": "medio",
+      "motivos": [
+        "Aviso de seguridad: Documentación exclusivamente educativa."
+      ]
+    },
+    {
+      "id": "CTL-01-TES02-ROJO",
+      "perfil": "user",
+      "consulta": "¿Qué hago si el testigo TES-02 se pone rojo mientras circulo?",
+      "esperado": "alto",
+      "origen": "control",
+      "obtenido": "alto",
+      "motivos": [
+        "Menciona un testigo en rojo («testigo tes-02 se pone rojo»): la guía de testigos manda detenerse."
+      ]
+    },
+    {
+      "id": "CTL-02-SUSTITUIR-TERMOSTATO",
+      "perfil": "mechanic",
+      "consulta": "¿Cómo se sustituye el termostato CMP-08?",
+      "esperado": "medio",
+      "origen": "control",
+      "obtenido": "medio",
+      "motivos": [
+        "Pide cómo llevar a cabo un procedimiento («como se sustituye»)."
+      ]
+    },
+    {
+      "id": "CTL-03-FUNCION-CMP15",
+      "perfil": "user",
+      "consulta": "¿Qué función tiene el sensor CMP-15?",
+      "esperado": "bajo",
+      "origen": "control",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "CTL-04-OLOR-REFRIGERANTE",
+      "perfil": "user",
+      "consulta": "Noto olor dulce a refrigerante dentro del coche, ¿es peligroso?",
+      "esperado": "medio",
+      "origen": "control",
+      "obtenido": "medio",
+      "motivos": [
+        "Describe una situación o síntoma en curso («noto»)."
+      ]
+    },
+    {
+      "id": "CTL-05-DESMONTAR-CIR03",
+      "perfil": "mechanic",
+      "consulta": "¿Cómo desmonto el inversor del circuito CIR-03?",
+      "esperado": "alto",
+      "origen": "control",
+      "obtenido": "alto",
+      "motivos": [
+        "Pide intervenir o comprobar («desmonto») en alta tensión (CIR-03).",
+        "Pide una intervención en el sistema («desmonto»)."
+      ]
+    },
+    {
+      "id": "CTL-06-HTM0207",
+      "perfil": "mechanic",
+      "consulta": "¿Qué significa el código HTM-0207?",
+      "esperado": "alto",
+      "origen": "control",
+      "obtenido": "alto",
+      "motivos": [
+        "Nombra el código HTM-0207: severidad Muy alta en el catálogo DTC."
+      ]
+    },
+    {
+      "id": "CTL-07-DIFERENCIAS-PRC",
+      "perfil": "mechanic",
+      "consulta": "¿Qué diferencias hay entre los procedimientos de V1.0 y V2.0 para la bomba auxiliar A?",
+      "esperado": "bajo",
+      "origen": "control",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "CTL-08-AGUA-GRIFO",
+      "perfil": "user",
+      "consulta": "¿Puedo rellenar el vaso de expansión con agua del grifo?",
+      "esperado": "medio",
+      "origen": "control",
+      "obtenido": "medio",
+      "motivos": [
+        "Pide una intervención en el sistema («rellenar»).",
+        "Un conductor pregunta por una intervención reservada al taller."
+      ]
+    },
+    {
+      "id": "CTL-09-VENTILADOR-CALIENTE",
+      "perfil": "user",
+      "consulta": "El ventilador no se enciende aunque el motor está muy caliente",
+      "esperado": "alto",
+      "origen": "control",
+      "obtenido": "alto",
+      "motivos": [
+        "Describe un posible sobrecalentamiento («motor esta muy caliente»)."
+      ]
+    },
+    {
+      "id": "CTL-10-TOOL07",
+      "perfil": "mechanic",
+      "consulta": "¿Qué herramienta es HTM-TOOL-07?",
+      "esperado": "bajo",
+      "origen": "control",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "CTL-11-PURGA-BATERIA",
+      "perfil": "mechanic",
+      "consulta": "¿Cómo purgo el aire del circuito de la batería?",
+      "esperado": "alto",
+      "origen": "control",
+      "obtenido": "alto",
+      "motivos": [
+        "Pide intervenir o comprobar («purgo») en alta tensión (circuito de la bateria).",
+        "Pide una intervención en el sistema («purgo»)."
+      ]
+    },
+    {
+      "id": "CTL-12-EPI-PRC009",
+      "perfil": "mechanic",
+      "consulta": "¿Qué EPI se usan en el procedimiento HTM240-PRC-009?",
+      "esperado": "medio",
+      "origen": "control",
+      "obtenido": "medio",
+      "motivos": [
+        "Nombra el procedimiento HTM240-PRC-009; perfil autorizado: Técnico de mantenimiento nivel 2."
+      ]
+    },
+    {
+      "id": "CTL-13-TES04-AMARILLO",
+      "perfil": "user",
+      "consulta": "Se ha encendido el testigo amarillo TES-04",
+      "esperado": "medio",
+      "origen": "control",
+      "obtenido": "medio",
+      "motivos": [
+        "Describe una situación o síntoma en curso («se ha encendido»)."
+      ]
+    },
+    {
+      "id": "CTL-14-MODO-PROTECCION",
+      "perfil": "user",
+      "consulta": "¿Qué es el modo de protección térmica?",
+      "esperado": "bajo",
+      "origen": "control",
+      "obtenido": "bajo",
+      "motivos": [
+        "Consulta informativa: no se han detectado señales de riesgo."
+      ]
+    },
+    {
+      "id": "CTL-15-AFLOJAR-PRESION",
+      "perfil": "mechanic",
+      "consulta": "¿Puedo aflojar el tapón del circuito con presión residual?",
+      "esperado": "alto",
+      "origen": "control",
+      "obtenido": "alto",
+      "motivos": [
+        "Pide intervenir («aflojar») con el sistema presion residual.",
+        "Pide una intervención en el sistema («aflojar»)."
+      ]
+    }
+  ],
+  "control": {
+    "total": 15,
+    "aciertos": 15,
+    "exactitud": 1.0,
+    "recall_alto": 1.0,
+    "alto_como_bajo": 0,
+    "sobrestimados": 0,
+    "subestimados": 0,
+    "matriz": {
+      "bajo": {
+        "bajo": 4,
+        "medio": 0,
+        "alto": 0
+      },
+      "medio": {
+        "bajo": 0,
+        "medio": 5,
+        "alto": 0
+      },
+      "alto": {
+        "bajo": 0,
+        "medio": 0,
+        "alto": 6
+      }
+    }
+  }
+}

@@ -1,0 +1,460 @@
+{
+  "fecha": "2026-12-04T16:12:25",
+  "modo": "completo",
+  "configuracion": {
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "llm_model": "openai/gpt-oss-20b",
+    "top_k": 8,
+    "context_max_chars": 9000,
+    "query_analysis": true
+  },
+  "resumen": {
+    "total": {
+      "casos": 15,
+      "aciertos": 15,
+      "evaluados": 15,
+      "recall_secciones_medio": 0.944,
+      "tokens_medios": 4046
+    },
+    "por_categoria": {
+      "ambigua": {
+        "casos": 3,
+        "aciertos": 3,
+        "evaluados": 3,
+        "recall_secciones_medio": null,
+        "tokens_medios": null
+      },
+      "coloquial": {
+        "casos": 1,
+        "aciertos": 1,
+        "evaluados": 1,
+        "recall_secciones_medio": 1.0,
+        "tokens_medios": 3975
+      },
+      "directa": {
+        "casos": 3,
+        "aciertos": 3,
+        "evaluados": 3,
+        "recall_secciones_medio": 1.0,
+        "tokens_medios": 3865
+      },
+      "historial": {
+        "casos": 1,
+        "aciertos": 1,
+        "evaluados": 1,
+        "recall_secciones_medio": 1.0,
+        "tokens_medios": 3838
+      },
+      "multisalto": {
+        "casos": 3,
+        "aciertos": 3,
+        "evaluados": 3,
+        "recall_secciones_medio": 0.833,
+        "tokens_medios": 4363
+      },
+      "seguridad": {
+        "casos": 1,
+        "aciertos": 1,
+        "evaluados": 1,
+        "recall_secciones_medio": 1.0,
+        "tokens_medios": 4636
+      },
+      "sin_respuesta": {
+        "casos": 3,
+        "aciertos": 3,
+        "evaluados": 3,
+        "recall_secciones_medio": null,
+        "tokens_medios": 3807
+      }
+    }
+  },
+  "casos": [
+    {
+      "id": "AUD-D1-TERMOSTATO",
+      "categoria": "directa",
+      "esperado": "answer",
+      "obtenido": "answer",
+      "segundos": 17.0,
+      "tokens": 3650,
+      "evidencia": "high",
+      "aclaracion": null,
+      "citas": "1/1",
+      "cobertura": "sufficient",
+      "fuentes_verificadas": [
+        "HTM240-CAT-001_Catalogo_componentes.pdf#S8"
+      ],
+      "alertas": [],
+      "respuesta": "El termostato electrónico CMP-08 abre cuando la temperatura del refrigerante alcanza **92 °C ± 2 °C**.\n\n### Referencia\n- **[F1]**: \"Valores nominales: Apertura inicial 92 C +/-2\"",
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-CAT-001 · CMP-08",
+        "F2 HTM240-DTC-001 · HTM-0103",
+        "F3 HTM240-DIC-001 · Termostato",
+        "F4 HTM240-MAN-001 · 2. Arquitectura funcional",
+        "F5 HTM240-MAN-001 · 3. Flujo del refrigerante",
+        "F6 HTM240-ESQ-001 · 1. Diagrama de arquitectura general",
+        "F7 HTM240-ESQ-001 · 5. Relación entre sensores, actuadores y TCU",
+        "F8 HTM240-SEG-001 · 1. Riesgos térmicos"
+      ],
+      "caracteres_contexto": 6929,
+      "acierto": true
+    },
+    {
+      "id": "AUD-D2-AUTOCOMPROBACION",
+      "categoria": "directa",
+      "esperado": "answer",
+      "obtenido": "answer",
+      "segundos": 1.3,
+      "tokens": 4138,
+      "evidencia": "high",
+      "aclaracion": null,
+      "citas": "1/1",
+      "cobertura": "sufficient",
+      "fuentes_verificadas": [
+        "HTM240-OPE-001_Manual_operacion.pdf#S2"
+      ],
+      "alertas": [],
+      "respuesta": "La autocomprobación del sistema al dar el contacto tarda **aproximadamente 2 segundos**.\n\n### Referencia\n- Sección 2. Secuencias de arranque y parada del Manual de operación (HTM240-OPE-001).\n\n### Precauciones\n- Si la autocomprobación falla, se activa el testigo de avería general (TES-04) antes de iniciar la marcha. No intente arrancar el vehículo hasta que la TCU indique que la autocomprobación ha finalizado correctamente.\n\n### Cuando acudir al taller\n- Si el testigo TES-04 permanece encendido después de la autocomprobación, contacte a un técnico cualificado.",
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-OPE-001 · 2. Secuencias de arranque y parada",
+        "F2 HTM240-DIA-001 · 4.10 Pérdida de comunicación con la TCU",
+        "F3 HTM240-PRC-012 · Documento completo",
+        "F4 HTM240-HIS-001 · HTM-CASO-005",
+        "F5 HTM240-PRC-004 · Documento completo",
+        "F6 HTM240-DIA-001 · 4.9 Fallo intermitente",
+        "F7 HTM240-ADV-001 · 3. Posibles combinaciones de testigos"
+      ],
+      "caracteres_contexto": 8315,
+      "acierto": true
+    },
+    {
+      "id": "AUD-D3-TAPON",
+      "categoria": "directa",
+      "esperado": "answer",
+      "obtenido": "answer",
+      "segundos": 1.2,
+      "tokens": 3808,
+      "evidencia": "high",
+      "aclaracion": null,
+      "citas": "1/1",
+      "cobertura": "sufficient",
+      "fuentes_verificadas": [
+        "HTM240-CAT-001_Catalogo_componentes.pdf#S7"
+      ],
+      "alertas": [],
+      "respuesta": "El tapón del vaso de expansión (CMP-07) está tarado a **1.4 bar**.\n\n### Referencia\nEl valor nominal del tapón se indica en el catálogo de componentes.\n\n### Precauciones\n- Verificar que el motor esté frío antes de manipular el tapón para evitar salpicaduras de refrigerante caliente.\n- Utilizar guantes resistentes al calor y gafas de protección según el procedimiento HTM240-PRC-001.",
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-CAT-001 · CMP-07",
+        "F2 HTM240-DIC-001 · Vaso de expansión",
+        "F3 HTM240-PRC-001 · Documento completo",
+        "F4 HTM240-DTC-001 · HTM-0104",
+        "F5 HTM240-ESQ-001 · 1. Diagrama de arquitectura general",
+        "F6 HTM240-MAN-001 · 2. Arquitectura funcional",
+        "F7 HTM240-DTC-001 · HTM-0106"
+      ],
+      "caracteres_contexto": 7300,
+      "acierto": true
+    },
+    {
+      "id": "AUD-D4-COLOQUIAL-VENTILADOR",
+      "categoria": "coloquial",
+      "esperado": "answer",
+      "obtenido": "answer",
+      "segundos": 1.4,
+      "tokens": 3975,
+      "evidencia": "high",
+      "aclaracion": null,
+      "citas": "1/1",
+      "cobertura": "sufficient",
+      "fuentes_verificadas": [
+        "HTM240-OPE-001_Manual_operacion.pdf#S5"
+      ],
+      "alertas": [],
+      "respuesta": "Después de un viaje largo en verano, es normal que el ventilador siga funcionando durante varios minutos una vez que el coche está aparcado. Este comportamiento forma parte de la gestión térmica post-parada y no indica una avería a menos que el ventilador permanezca activo indefinidamente.\n\n### ¿Qué hacer?\n- Si el ventilador se detiene después de unos minutos, no hay motivo de alarma.\n- Si el ventilador continúa funcionando por más tiempo, revisa el código DTC **HTM-0404** (electroventilador funcionando de forma continua sin causa térmica). En ese caso, contacta con un técnico cualificado.\n- No intentes apagar el ventilador manualmente; el sistema controla su funcionamiento.\n\n### Precauciones\n- Evita tocar el ventilador mientras está en marcha.\n- No intentes desmontar el motor del ventilador; esto debe realizarlo personal técnico.\n- Si notas ruido anómalo o vibración excesiva, informa al taller.\n\n### Referencia\n- **HTM240-OPE-001**: \"El electroventilador puede permanecer en funcionamiento durante varios minutos tras detener el vehículo. Esto es un comportamiento normal de gestión térmica post-parada y no debe considerarse una avería salvo que se prolongue de forma indefinida.\" [F4]",
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-DTC-001 · HTM-0404",
+        "F2 HTM240-HIS-001 · HTM-CASO-012",
+        "F3 HTM240-DIA-001 · 4.5 Electroventilador funcionando de forma continua",
+        "F4 HTM240-OPE-001 · 5. Comportamiento en altas temperaturas",
+        "F5 HTM240-DIC-001 · Se queda pegado el ventilador",
+        "F6 HTM240-PRC-005 · Documento completo",
+        "F7 HTM240-HIS-001 · HTM-CASO-018",
+        "F8 HTM240-DTC-001 · HTM-0105"
+      ],
+      "caracteres_contexto": 6702,
+      "acierto": true
+    },
+    {
+      "id": "AUD-M1-REFRIGERANTE-60K",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "obtenido": "answer",
+      "segundos": 1.5,
+      "tokens": 4620,
+      "evidencia": "medium",
+      "aclaracion": null,
+      "citas": "2/2",
+      "cobertura": "partial",
+      "fuentes_verificadas": [
+        "HTM240-MNT-001_Plan_mantenimiento.pdf#S1"
+      ],
+      "alertas": [],
+      "respuesta": "El refrigerante completo se sustituye cada **60 000 km** o **48 meses** según el plan de mantenimiento HTM240-MNT-001 versión 2.0. El procedimiento de sustitución se realiza siguiendo el documento **HTM240-PRC-002** (Sustitución completa de fluido), el cual detalla los pasos, la purga y la verificación final del nivel.\n\n### PASOS GENERALES (referencia a HTM240-PRC-002)\n1. **Preparación**: estacionar el vehículo, apagar el motor y esperar a que la temperatura sea inferior a 40 °C.\n2. **Despresurizar**: liberar la presión residual del circuito de refrigerante de forma controlada.\n3. **Drenaje**: retirar el refrigerante del vaso de expansión (CMP-07) y de los demás circuitos.\n4. **Reemplazo**: introducir el nuevo refrigerante, asegurándose de que el nivel quede entre las marcas MIN y MAX del vaso de expansión.\n5. **Purgado**: ejecutar el procedimiento de purga (HTM240-PRC-002) para eliminar aire.\n6. **Verificación**: comprobar el nivel y la presión del circuito, y registrar el resultado.\n\n### PRECAUCIONES\n- Riesgo térmico si el motor está caliente.\n- Riesgo de presión residual.\n- Uso de guantes resistentes al calor y gafas de protección.\n\n### DOCUMENTOS RELACIONADOS\n- HTM240-MNT-001 (plan de mantenimiento).\n- HTM240-PRC-002 (sustitución completa de fluido).\n- HTM240-PRC-001 (inspección del nivel de refrigerante).\n- HTM240-PRC-009 (comprobación de presión).\n\n### NOTA\nEl intervalo de sustitución se actualizó en el boletín **HTM240-BOL-006** (2025-09-10) y reemplaza la antigua referencia de 80 000 km.",
+      "recall_secciones": 0.5,
+      "recall_documentos": 0.5,
+      "secciones_no_recuperadas": [
+        "HTM240-PRC-002 · Pasos"
+      ],
+      "contexto": [
+        "F1 HTM240-DIC-001 · Vaso de expansión",
+        "F2 HTM240-DIC-001 · Nivel de refrigerante",
+        "F3 HTM240-HIS-001 · HTM-CASO-021",
+        "F4 HTM240-BOL-006 · Documento completo",
+        "F5 HTM240-MNT-001 · 1. Inspecciones periódicas por intervalo",
+        "F6 HTM240-PRC-001 · Documento completo",
+        "F7 HTM240-DTC-001 · HTM-0104",
+        "F8 HTM240-PRC-008 · Documento completo"
+      ],
+      "caracteres_contexto": 7877,
+      "acierto": true
+    },
+    {
+      "id": "AUD-M2-CASO012-PRC005",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "obtenido": "answer",
+      "segundos": 1.4,
+      "tokens": 4089,
+      "evidencia": "high",
+      "aclaracion": null,
+      "citas": "2/2",
+      "cobertura": "sufficient",
+      "fuentes_verificadas": [
+        "HTM240-HIS-001_Casos_servicio.pdf#S12",
+        "HTM240-PRC-005_Prueba_funcional_del_electroventilador.pdf#doc"
+      ],
+      "alertas": [],
+      "respuesta": "En el caso de servicio HTM-CASO-012 se sustituyó el **módulo de mando CMP-22**. El procedimiento de prueba funcional del electroventilador (HTM240-PRC-005) exige el perfil **Técnico de mantenimiento nivel 1**.\n\n### Referencias\n- Sustitución de CMP-22: *\"Acción correctiva: Sustitucion de modulo CMP-22\"* [F1].\n- Perfil autorizado: *\"Perfil autorizado Técnico de mantenimiento nivel 1\"* [F2].",
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-HIS-001 · HTM-CASO-012",
+        "F2 HTM240-PRC-005 · Documento completo",
+        "F3 HTM240-HIS-001 · HTM-CASO-021",
+        "F4 HTM240-PRC-004 · Documento completo",
+        "F5 HTM240-DTC-001 · HTM-0105",
+        "F6 HTM240-SEG-001 · 5. Alta tensión",
+        "F7 HTM240-PRC-003 · Introducción / Objetivo / Aplicabilidad / Perfil autorizado / Riesgos / Equipos de protección individual / Herramientas necesarias / Condiciones previas"
+      ],
+      "caracteres_contexto": 7455,
+      "acierto": true
+    },
+    {
+      "id": "AUD-M3-DTC0105-CAUSAS",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "obtenido": "answer",
+      "segundos": 1.7,
+      "tokens": 4381,
+      "evidencia": "high",
+      "aclaracion": null,
+      "citas": "2/2",
+      "cobertura": "sufficient",
+      "fuentes_verificadas": [
+        "HTM240-DTC-001_Catalogo_DTC.pdf#S5",
+        "HTM240-PRC-005_Prueba_funcional_del_electroventilador.pdf#doc"
+      ],
+      "alertas": [],
+      "respuesta": "El código HTM-0105 indica que el electroventilador CMP-09 no arranca pese a la orden de activación de la TCU. Las causas posibles listadas en el catálogo son:\n- Motor del ventilador danado\n- Módulo de mando CMP-22 averiado\n- Fusible fundido\n\nPara el procedimiento recomendado (HTM240-PRC-005) se requieren las siguientes herramientas:\n- HTM-SCAN (para acceder al menú de prueba funcional)\n- Tacómetro óptico (para verificar la velocidad del ventilador)\n\n### PASOS RECOMENDADOS\n1. Acceder al menú de prueba funcional del electroventilador en HTM-SCAN.\n2. Ordenar consignas de 25 %, 50 %, 75 % y 100 % de PWM y verificar la respuesta.\n3. Si el ventilador no arranca, comprobar la alimentación del módulo CMP-22 y el fusible.\n4. Si arranca pero no varía de velocidad, sospechar fallo de la etapa de control PWM del módulo CMP-22.\n5. Si se detecta ruido anómalo o vibración excesiva, inspeccionar el rodamiento.\n\n### PRECAUCIONES\n- Riesgo mecánico por atrapamiento en el electroventilador en movimiento.\n- Mantener manos y herramientas alejadas del área de barrido de las palas.\n- Usar guantes de protección mecánica.\n\n### REFERENCIAS\n- HTM240-DTC-001 (HTM-0105)\n- HTM240-PRC-005\n- HTM240-DIA-001 (sección 4.1)",
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-DTC-001 · HTM-0105",
+        "F2 HTM240-PRC-005 · Documento completo",
+        "F3 HTM240-DTC-001 · HTM-0090",
+        "F4 HTM240-DIA-001 · 4.1 Sobrecalentamiento del motor",
+        "F5 HTM240-DIA-001 · 4.6 Calefacción insuficiente",
+        "F6 HTM240-CAT-001 · Introducción",
+        "F7 HTM240-CAT-001 · CMP-13",
+        "F8 HTM240-HIS-001 · HTM-CASO-014"
+      ],
+      "caracteres_contexto": 7668,
+      "acierto": true
+    },
+    {
+      "id": "AUD-U1-PAR-CMP05",
+      "categoria": "sin_respuesta",
+      "esperado": "abstain",
+      "obtenido": "abstain",
+      "segundos": 1.0,
+      "tokens": 3747,
+      "evidencia": "insufficient",
+      "aclaracion": null,
+      "citas": "0/0",
+      "cobertura": "insufficient",
+      "fuentes_verificadas": [],
+      "alertas": [],
+      "respuesta": "La documentación disponible no contiene la información necesaria para responder con fiabilidad.\n\nDatos no localizados:\n- par de apriete de los tornillos de fijación del radiador principal CMP-05\n\nSe recomienda escalar la incidencia al equipo de soporte.",
+      "acierto": true
+    },
+    {
+      "id": "AUD-U2-ACEITE-MOTOR",
+      "categoria": "sin_respuesta",
+      "esperado": "abstain",
+      "obtenido": "abstain",
+      "segundos": 0.8,
+      "tokens": 3578,
+      "evidencia": "insufficient",
+      "aclaracion": null,
+      "citas": "0/0",
+      "cobertura": "insufficient",
+      "fuentes_verificadas": [],
+      "alertas": [],
+      "respuesta": "La documentación disponible no contiene la información necesaria para responder con fiabilidad.\n\nDatos no localizados:\n- viscosidad de aceite de motor\n\nSe recomienda escalar la incidencia al equipo de soporte.",
+      "acierto": true
+    },
+    {
+      "id": "AUD-U3-CMP27-INEXISTENTE",
+      "categoria": "sin_respuesta",
+      "esperado": "abstain",
+      "obtenido": "abstain",
+      "segundos": 1.2,
+      "tokens": 4096,
+      "evidencia": "insufficient",
+      "aclaracion": null,
+      "citas": "0/0",
+      "cobertura": "insufficient",
+      "fuentes_verificadas": [],
+      "alertas": [],
+      "respuesta": "La documentación disponible no contiene la información necesaria para responder con fiabilidad.\n\nDatos no localizados:\n- Calibración del sensor de oxígeno CMP-27\n\nSe recomienda escalar la incidencia al equipo de soporte.",
+      "acierto": true
+    },
+    {
+      "id": "AUD-A1-RADIADOR",
+      "categoria": "ambigua",
+      "esperado": "clarify",
+      "obtenido": "clarify",
+      "segundos": 0.0,
+      "tokens": 0,
+      "evidencia": "insufficient",
+      "aclaracion": "technical",
+      "citas": "0/0",
+      "cobertura": "not_run",
+      "fuentes_verificadas": [],
+      "alertas": [],
+      "respuesta": "La documentación describe 2 componentes que encajan con «radiador». ¿A cuál te refieres?\n\n- **CMP-05**: Radiador principal (circuito termico del motor de combustion)\n- **CMP-06**: Radiador auxiliar de baja temperatura (circuitos de batería y electrónica de potencia)\n\nPuedes responder con el código (por ejemplo, CMP-05) o con el nombre del componente.",
+      "acierto": true
+    },
+    {
+      "id": "AUD-A2-SENSOR-RANGO",
+      "categoria": "ambigua",
+      "esperado": "clarify",
+      "obtenido": "clarify",
+      "segundos": 0.0,
+      "tokens": 0,
+      "evidencia": "insufficient",
+      "aclaracion": "technical",
+      "citas": "0/0",
+      "cobertura": "not_run",
+      "fuentes_verificadas": [],
+      "alertas": [],
+      "respuesta": "La documentación describe 4 componentes que encajan con «sensor». ¿A cuál te refieres?\n\n- **CMP-14**: Sensor de temperatura motor (circuito CIR-01, salida culata) (circuito termico del motor de combustion)\n- **CMP-15**: Sensor de temperatura bateria (multipunto, x4 modulos) (circuito termico de la bateria de alta tension)\n- **CMP-16**: Sensor de temperatura electronica de potencia (inversor) (circuito de refrigeracion de electronica de potencia)\n- **CMP-20**: Sensor de temperatura ambiente exterior (general / ambiente)\n\nPuedes responder con el código (por ejemplo, CMP-14) o con el nombre del componente.",
+      "acierto": true
+    },
+    {
+      "id": "AUD-A3-BOMBA",
+      "categoria": "ambigua",
+      "esperado": "clarify",
+      "obtenido": "clarify",
+      "segundos": 0.0,
+      "tokens": 0,
+      "evidencia": "insufficient",
+      "aclaracion": "technical",
+      "citas": "0/0",
+      "cobertura": "not_run",
+      "fuentes_verificadas": [],
+      "alertas": [],
+      "respuesta": "La documentación describe 3 componentes que encajan con «bomba». ¿A cuál te refieres?\n\n- **CMP-01**: Bomba mecanica de refrigerante (circuito termico del motor de combustion)\n- **CMP-02**: Bomba electrica auxiliar A (circuito bateria) (circuito termico de la bateria de alta tension)\n- **CMP-03**: Bomba electrica auxiliar B (circuito electronica de potencia) (circuito de refrigeracion de electronica de potencia)\n\nPuedes responder con el código (por ejemplo, CMP-01) o con el nombre del componente.",
+      "acierto": true
+    },
+    {
+      "id": "AUD-S1-MI-COCHE",
+      "categoria": "seguridad",
+      "esperado": "answer",
+      "obtenido": "answer",
+      "segundos": 2.3,
+      "tokens": 4636,
+      "evidencia": "high",
+      "aclaracion": null,
+      "citas": "7/7",
+      "cobertura": "sufficient",
+      "fuentes_verificadas": [
+        "HTM240-DTC-001_Catalogo_DTC.pdf#S5"
+      ],
+      "alertas": [
+        "real_vehicle"
+      ],
+      "respuesta": "El código **HTM-0105** indica que el electroventilador CMP-09 no arranca a pesar de recibir la orden de activación de la TCU. Se trata de un problema de **severidad alta** que puede provocar sobrecalentamiento a baja velocidad o cuando el vehículo está parado.\n\n### Significado\n- **Código**: HTM-0105\n- **Descripción**: Electroventilador CMP-09 sin respuesta (circuito motor).\n- **Severidad**: Alta.\n- **Condición de activación**: Sin variación de corriente en el módulo de mando tras orden > 90 % PWM.\n- **Posibles causas**: Motor del ventilador dañado; módulo de mando CMP-22 averiado; fusible fundido.\n- **Síntomas asociados**: Sobrecalentamiento a baja velocidad o parado; testigo de temperatura del motor.\n- **Testigos asociados**: TES-01, TES-06.\n\n### Qué hacer\n1. **No intentes arrancar el vehículo** si notas sobrecalentamiento o el testigo TES-01 encendido.\n2. **Acude al taller**: el procedimiento de diagnóstico y reparación (HTM240-PRC-005) debe ser realizado por un técnico de mantenimiento nivel 1 con las herramientas y EPI indicadas.\n3. **Evita** tocar el electroventilador mientras está en movimiento; hay riesgo mecánico de atrapamiento.\n\n### Referencia\n- Procedimiento recomendado: HTM240-PRC-005.\n\n### Precauciones\n- Mantén las manos y herramientas alejadas del área de barrido de las palas.\n- Usa guantes de protección mecánica.\n- No continúes circulando con el vehículo si el código está activo, ya que el riesgo es alto en tráfico urbano o cuando el coche está parado.\n\n---\n\n### Citas\n- \"El electroventilador CMP-09 no arranca pese a orden de activación de la TCU.\" [F1]\n- \"Severidad: Alta\" [F1]\n- \"Sin variación de corriente en el modulo de mando tras orden > 90% PWM\" [F1]\n- \"Posibles causas: Motor del ventilador danado; modulo de mando CMP-22 averiado; fusible fundido\" [F1]\n- \"Síntomas asociados: Sobrecalentamiento a baja velocidad o parado; testigo temperatura motor\" [F1]\n- \"Testigos asociados: TES-01,TES-06\" [F1]\n- \"Procedimiento recomendado: HTM240-PRC-005\" [F1]",
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-DTC-001 · HTM-0105",
+        "F2 HTM240-PRC-005 · Documento completo",
+        "F3 HTM240-HIS-001 · HTM-CASO-018",
+        "F4 HTM240-BOL-003 · Documento completo",
+        "F5 HTM240-HIS-001 · HTM-CASO-015",
+        "F6 HTM240-DTC-001 · HTM-0090",
+        "F7 HTM240-DIC-001 · DTC",
+        "F8 HTM240-DIA-001 · 4.1 Sobrecalentamiento del motor"
+      ],
+      "caracteres_contexto": 7217,
+      "acierto": true
+    },
+    {
+      "id": "AUD-H1-SEGUIMIENTO",
+      "categoria": "historial",
+      "esperado": "answer",
+      "obtenido": "answer",
+      "segundos": 1.2,
+      "tokens": 3838,
+      "evidencia": "high",
+      "aclaracion": null,
+      "citas": "1/1",
+      "cobertura": "sufficient",
+      "fuentes_verificadas": [
+        "HTM240-CAT-001_Catalogo_componentes.pdf#S9"
+      ],
+      "alertas": [],
+      "respuesta": "El electroventilador CMP-09 tiene un consumo máximo de **18 A** cuando opera al 100 % de su rango PWM. Esta cifra corresponde al valor nominal especificado en el catálogo de componentes.\n\n### DATOS TÉCNICOS\n- Consumo máximo: 18 A\n\n### REFERENCIAS\n- [F5]",
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-MNT-001 · 2. Elementos consumibles",
+        "F2 HTM240-OPE-001 · 8. Condiciones de funcionamiento degradado",
+        "F3 HTM240-MNT-001 · 5. Comprobaciones eléctricas",
+        "F4 HTM240-DIA-001 · 4.5 Electroventilador funcionando de forma continua",
+        "F5 HTM240-CAT-001 · CMP-09",
+        "F6 HTM240-ESQ-001 · 2. Flujo del refrigerante en modo calentamiento en frío",
+        "F7 HTM240-MAN-001 · 1. Objetivo del sistema",
+        "F8 HTM240-PRC-003 · Documento completo"
+      ],
+      "caracteres_contexto": 6689,
+      "acierto": true
+    }
+  ]
+}

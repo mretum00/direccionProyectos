@@ -10,6 +10,12 @@ const EVIDENCE_BADGES: Record<NonNullable<AnswerMeta['evidence_status']>, { labe
   insufficient: { label: 'Evidencia insuficiente', color: 'insignia-peligro' },
 };
 
+const RISK_BADGES: Record<NonNullable<AnswerMeta['risk_assessment']>['level'], { label: string; color: string }> = {
+  low: { label: 'Riesgo: BAJO', color: 'insignia-exito' },
+  medium: { label: 'Riesgo: MEDIO', color: 'insignia-aviso' },
+  high: { label: 'Riesgo: ALTO', color: 'insignia-peligro' },
+};
+
 /** Respuesta más reciente del asistente con metadatos (recorre desde el final, sin copiar el array). */
 function lastAnswer(conversation: Conversation | null): (ChatMessage & { response: AnswerMeta }) | undefined {
   const messages = conversation?.messages ?? [];
@@ -37,6 +43,7 @@ export function ContextPanel({ conversation }: ContextPanelProps) {
   const answer = lastAnswer(conversation);
   const response = answer?.response;
   const evidence = response?.evidence_status && EVIDENCE_BADGES[response.evidence_status];
+  const risk = response?.risk_assessment && RISK_BADGES[response.risk_assessment.level];
   const hasSources = (response?.sources?.length ?? 0) > 0;
   const answeredFor = formatSelection(answer?.engine_version, answer?.profile);
   const selectionChanged =
@@ -77,6 +84,7 @@ export function ContextPanel({ conversation }: ContextPanelProps) {
               </div>
             )}
             {evidence && <div className={`${evidence.color} w-full px-3 py-2`}>{evidence.label}</div>}
+            {risk && <div className={`${risk.color} w-full px-3 py-2`}>{risk.label}</div>}
             {response.documents_consulted !== undefined && (
               <div className="text-xs text-texto-400">Documentos consultados: {response.documents_consulted}</div>
             )}

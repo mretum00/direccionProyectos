@@ -1,12 +1,13 @@
 import { memo, type ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
-import { User, Bot, Settings2, CircleHelp, SearchX } from 'lucide-react';
+import { User, Settings2, CircleHelp, SearchX } from 'lucide-react';
+import { BugiaIcon } from '@/components/ui/Logo';
 import { useAppStore } from '@/store/appStore';
 import type { AnswerMeta, ChatMessage, ClarificationKind } from '@/types/chat';
 import { EvidencePanel } from '@/components/sources/EvidencePanel';
 import { Callout, CalloutButton } from '@/components/ui/Callout';
 import { ReasoningSteps } from './ReasoningSteps';
-import { ClaimsCheck, SafetyAlerts, SufficiencyCheck } from './Checks';
+import { ClaimsCheck, RiskLevel, SafetyAlerts, SufficiencyCheck } from './Checks';
 import { parseAnswer, stripSourceReferences, type ParsedAnswer } from '@/utils/answer';
 
 // Estilos del markdown definidos como variantes de Tailwind sobre el contenedor:
@@ -89,8 +90,11 @@ function AssistantRow({ children }: { children: ReactNode }) {
   return (
     <div className="flex justify-start animate-in">
       <div className="flex items-start gap-2.5 max-w-[88%] w-full">
-        <div className="icono-marca w-8 h-8 rounded-full">
-          <Bot className="w-4 h-4 text-sobre-marca" />
+        <div
+          className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-panel ring-1 ring-marca-500/40"
+          title="BUG-IA"
+        >
+          <BugiaIcon className="h-7 w-auto" />
         </div>
         <div className="flex-1 min-w-0 space-y-4 pt-1">{children}</div>
       </div>
@@ -108,6 +112,7 @@ function kindOf(response?: AnswerMeta): AssistantKind {
 
 /**
  * Mensaje del asistente. Sea cual sea el tipo, el orden es siempre el mismo:
+ *   0. nivel de riesgo de la consulta
  *   1. avisos de seguridad
  *   2. pasos seguidos (si ha llegado a buscar)
  *   3. contenido: aclaración, aviso de falta de evidencia o respuesta
@@ -122,6 +127,7 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
 
   return (
     <AssistantRow>
+      <RiskLevel risk={response?.risk_assessment} />
       <SafetyAlerts alerts={response?.safety_alerts ?? []} />
 
       {steps.length > 0 && <ReasoningSteps steps={steps} />}
