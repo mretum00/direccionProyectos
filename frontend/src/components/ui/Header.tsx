@@ -31,7 +31,10 @@ export function Header({ page, onPageChange, onMenuClick }: HeaderProps) {
     <header className="flex items-center justify-between gap-3 px-4 h-14 border-b border-contraste/5 bg-panel/80 backdrop-blur-sm flex-shrink-0">
       <div className="flex items-center gap-3 min-w-0">
         <button
+          type="button"
           onClick={onMenuClick}
+          aria-label="Abrir historial de conversaciones"
+          title="Historial de conversaciones"
           className="lg:hidden p-1.5 rounded-md hover:bg-contraste/5 text-texto-400"
         >
           <Menu className="w-5 h-5" />
@@ -46,7 +49,12 @@ export function Header({ page, onPageChange, onMenuClick }: HeaderProps) {
         {navItems.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
+            type="button"
             onClick={() => onPageChange(id)}
+            // En móvil solo se ve el icono: el nombre accesible y el tooltip indican la sección.
+            aria-label={label}
+            aria-current={page === id ? 'page' : undefined}
+            title={label}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
               page === id
                 ? 'bg-marca-500/10 text-marca-400'

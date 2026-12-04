@@ -55,8 +55,13 @@ export function InfoRow({ icon: Icon, title, detail, badge, actionIcon: ActionIc
         <Icon className="w-4 h-4 text-texto-400" />
       </div>
       <div className="flex-1 min-w-0">
-        <div className="text-sm font-medium text-texto-200 truncate">{title}</div>
-        <div className="flex items-center gap-2 text-[11px] text-texto-500 mt-0.5">{detail}</div>
+        <div className="text-sm font-medium text-texto-200 truncate" title={title}>
+          {title}
+        </div>
+        {/* En pantallas estrechas los datos pasan a otra línea completos, sin partir cada palabra. */}
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-texto-500 mt-0.5 [&>*]:whitespace-nowrap">
+          {detail}
+        </div>
       </div>
       {badge}
       <div className="w-4 h-4 flex-shrink-0" aria-hidden="true">
