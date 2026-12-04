@@ -84,7 +84,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       toast.show({
         tone: 'exito',
         title: 'Sesión iniciada',
-        description: `Hola, ${session.user.username}. Ya puedes consultar a BUG-IA.`,
+        description: `Hola, ${session.user.username}. Ya puedes consultar el asistente.`,
       });
     },
     [toast],

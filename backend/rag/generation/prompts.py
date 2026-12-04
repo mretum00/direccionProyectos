@@ -51,7 +51,7 @@ def mensajes_analisis(pregunta: str, historial: list[dict], glosario: list[str])
 
 # --- Respuesta fundamentada -----------------------------------------------------------------
 
-SISTEMA_RESPUESTA = """Eres BUG-IA, el asistente técnico del sistema de gestión térmica ThermoDrive HTM-240 (documentación ficticia, con fines educativos).
+SISTEMA_RESPUESTA = """Eres el asistente técnico del sistema de gestión térmica ThermoDrive HTM-240 (documentación ficticia, con fines educativos).
 Respondes únicamente con la información de los fragmentos de documentación [F1], [F2]... que recibes. No uses conocimientos externos ni completes huecos con suposiciones.
 
 REGLAS
