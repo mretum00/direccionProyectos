@@ -529,6 +529,34 @@ Pruebas que validan decisiones de alcance:
 - El registro de consultas fallidas ([sección 13](#13-registro-de-auditoría-de-consultas)) se valida en `backend/tests/test_chat_registro.py` y `backend/tests/test_registro.py`.
 - El alcance de solo lectura de la documentación ([sección 17](#17-estado-del-proyecto-alcance-y-validación)) se valida en `backend/tests/test_documents_solo_lectura.py`.
 
+### Pruebas de la interfaz web (Playwright)
+
+Están en `frontend/tests/e2e/`. La web se compila y habla con un **backend simulado dentro del navegador** (`frontend/tests/e2e/support/fakeBackend.ts`), que responde como la API real: no hace falta Python, Groq ni Docker y los resultados son siempre los mismos. Cada prueba se ejecuta en escritorio (Chrome) y en móvil (Pixel 7).
+
+```bash
+cd frontend
+npx playwright install chromium   # solo la primera vez
+npm run test:e2e
+```
+
+Cubren: inicio de sesión, registro y sus validaciones, cierre y caducidad de la sesión, panel de administración solo para `admin`; consulta con selección de versión y perfil, referencias y detalle de la fuente, historial que se conserva al recargar, aclaraciones, respuestas sin evidencia y avisos de seguridad; errores 429, 500 y 503, sin conexión, reintento sin duplicar la pregunta y cancelación; navegación, catálogo de documentos con enlace al PDF, avisos cuando el backend no responde y ausencia de scroll horizontal en móvil.
+
+El informe HTML queda en `frontend/playwright-report/` (`npx playwright show-report`).
+
+**Prueba de humo contra la aplicación desplegada** (backend, RAG y Groq reales; crea una cuenta de prueba):
+
+```powershell
+docker compose up -d
+cd frontend
+$env:E2E_REAL_URL = 'http://localhost:5173'; npm run test:e2e:real
+```
+
+### Integración continua (GitHub Actions)
+
+Está preparado un workflow (`.github/workflows/pruebas.yml`) que se ejecutaría en cada `push` a `main` y en cada pull request: pruebas unitarias y de integración del backend, y en el frontend tipos, lint, build y Playwright, con el informe de Playwright como artefacto. No usa la clave de Groq ni ningún otro secreto.
+
+**Pendiente:** aún no está en el repositorio. GitHub solo acepta ficheros de `.github/workflows/` si el token de quien los sube tiene el permiso `workflow`. Debe subirlo alguien con ese permiso (o crearlo desde la web de GitHub).
+
 ---
  
 ## 13. Registro de auditoría de consultas

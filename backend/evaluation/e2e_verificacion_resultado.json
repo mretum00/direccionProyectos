@@ -1,0 +1,233 @@
+{
+  "build": "main@c55ac62 + cambios frontend 2026-12-04 (docker compose)",
+  "base": "http://127.0.0.1:8000",
+  "fecha": "2026-12-04T13:13:03+00:00",
+  "credenciales_prueba": {
+    "usuario_a": "e2e-a-ec7132bb51",
+    "usuario_b": "e2e-b-ec7132bb51"
+  },
+  "conversacion_prueba": "a31caebb-5d5b-4340-9261-23e85048b2e5",
+  "resumen": {
+    "total": 27,
+    "ok": 23,
+    "fallos": 4
+  },
+  "casos": [
+    {
+      "id": "E2E-01",
+      "area": "API",
+      "caso": "GET /api/versions responde",
+      "resultado": "OK",
+      "detalle": "HTTP 200",
+      "segundos": 0.03
+    },
+    {
+      "id": "E2E-02",
+      "area": "Fuentes",
+      "caso": "Catálogo documental no vacío",
+      "resultado": "OK",
+      "detalle": "31 documentos",
+      "segundos": 0.01
+    },
+    {
+      "id": "E2E-03",
+      "area": "Fuentes",
+      "caso": "Abrir PDF real del catálogo",
+      "resultado": "OK",
+      "detalle": "HTTP 200 application/pdf",
+      "segundos": 0.01
+    },
+    {
+      "id": "E2E-04",
+      "area": "Errores",
+      "caso": "PDF inexistente devuelve 404",
+      "resultado": "OK",
+      "detalle": "HTTP 404",
+      "segundos": 0.0
+    },
+    {
+      "id": "E2E-05",
+      "area": "Auth",
+      "caso": "Alta de usuario",
+      "resultado": "OK",
+      "detalle": "HTTP 201",
+      "segundos": 0.11
+    },
+    {
+      "id": "E2E-06",
+      "area": "Auth",
+      "caso": "Alta duplicada rechazada (409)",
+      "resultado": "OK",
+      "detalle": "HTTP 409",
+      "segundos": 0.11
+    },
+    {
+      "id": "E2E-07",
+      "area": "Auth",
+      "caso": "Contraseña corta rechazada (422)",
+      "resultado": "OK",
+      "detalle": "HTTP 422",
+      "segundos": 0.0
+    },
+    {
+      "id": "E2E-08",
+      "area": "Auth",
+      "caso": "Login con contraseña errónea (401)",
+      "resultado": "OK",
+      "detalle": "HTTP 401",
+      "segundos": 0.11
+    },
+    {
+      "id": "E2E-09",
+      "area": "Auth",
+      "caso": "Inicio de sesión correcto",
+      "resultado": "OK",
+      "detalle": "HTTP 200",
+      "segundos": 0.12
+    },
+    {
+      "id": "E2E-10",
+      "area": "Auth",
+      "caso": "GET /api/auth/me con sesión",
+      "resultado": "OK",
+      "detalle": "HTTP 200",
+      "segundos": 0.0
+    },
+    {
+      "id": "E2E-11",
+      "area": "Errores",
+      "caso": "Chat sin token (401)",
+      "resultado": "OK",
+      "detalle": "HTTP 401",
+      "segundos": 0.0
+    },
+    {
+      "id": "E2E-12",
+      "area": "Errores",
+      "caso": "Chat con cuerpo vacío (422)",
+      "resultado": "OK",
+      "detalle": "HTTP 422",
+      "segundos": 0.0
+    },
+    {
+      "id": "E2E-13",
+      "area": "Errores",
+      "caso": "Consulta vacía rechazada (422)",
+      "resultado": "OK",
+      "detalle": "HTTP 422",
+      "segundos": 0.0
+    },
+    {
+      "id": "E2E-14",
+      "area": "Chat",
+      "caso": "Sin versión pide aclaración",
+      "resultado": "OK",
+      "detalle": "HTTP 200 kind=engine_version",
+      "segundos": 0.04
+    },
+    {
+      "id": "E2E-15",
+      "area": "Chat RAG",
+      "caso": "[V2.0/mechanic] ¿Qué función tiene el electroventilador?",
+      "resultado": "FALLO",
+      "detalle": "HTTP 503; evidencia=None; fuentes=0 (en catálogo 0); detail=El servicio de IA no está disponible por un problema de configuración. Contacta con el administrador.",
+      "segundos": 2.4
+    },
+    {
+      "id": "E2E-16",
+      "area": "Chat RAG",
+      "caso": "[V1.1/mechanic] ¿Cómo se inspecciona el nivel de refrigerante?",
+      "resultado": "FALLO",
+      "detalle": "HTTP 503; evidencia=None; fuentes=0 (en catálogo 0); detail=El servicio de IA no está disponible por un problema de configuración. Contacta con el administrador.",
+      "segundos": 0.22
+    },
+    {
+      "id": "E2E-17",
+      "area": "Chat RAG",
+      "caso": "[V2.0/user] ¿Qué significa un testigo de temperatura encendido en el cuadro?",
+      "resultado": "FALLO",
+      "detalle": "HTTP 503; evidencia=None; fuentes=0 (en catálogo 0); detail=El servicio de IA no está disponible por un problema de configuración. Contacta con el administrador.",
+      "segundos": 0.22
+    },
+    {
+      "id": "E2E-18",
+      "area": "Chat RAG",
+      "caso": "[V1.0/mechanic] ¿Cómo se verifica la comunicación CAN de la TCU?",
+      "resultado": "FALLO",
+      "detalle": "HTTP 503; evidencia=None; fuentes=0 (en catálogo 0); detail=El servicio de IA no está disponible por un problema de configuración. Contacta con el administrador.",
+      "segundos": 0.2
+    },
+    {
+      "id": "E2E-19",
+      "area": "Chat RAG",
+      "caso": "Pregunta fuera de dominio no inventa fuentes",
+      "resultado": "OK",
+      "detalle": "HTTP 200; evidencia=insufficient; fuentes=5",
+      "segundos": 0.11
+    },
+    {
+      "id": "E2E-21",
+      "area": "Historial",
+      "caso": "Las conversaciones quedan guardadas",
+      "resultado": "OK",
+      "detalle": "2 conversaciones",
+      "segundos": 0.03
+    },
+    {
+      "id": "E2E-22",
+      "area": "Aislamiento",
+      "caso": "Otro usuario no ve la conversación (404)",
+      "resultado": "OK",
+      "detalle": "HTTP 404",
+      "segundos": 0.01
+    },
+    {
+      "id": "E2E-23",
+      "area": "Aislamiento",
+      "caso": "Historial de otro usuario vacío",
+      "resultado": "OK",
+      "detalle": "HTTP 200",
+      "segundos": 0.0
+    },
+    {
+      "id": "E2E-24",
+      "area": "Aislamiento",
+      "caso": "No se puede escribir en conversación ajena",
+      "resultado": "OK",
+      "detalle": "HTTP 404",
+      "segundos": 0.0
+    },
+    {
+      "id": "E2E-25",
+      "area": "Permisos",
+      "caso": "Usuario normal sin acceso a administración (403)",
+      "resultado": "OK",
+      "detalle": "HTTP 403",
+      "segundos": 0.01
+    },
+    {
+      "id": "E2E-26",
+      "area": "Auth",
+      "caso": "Cierre de sesión",
+      "resultado": "OK",
+      "detalle": "HTTP 204",
+      "segundos": 0.03
+    },
+    {
+      "id": "E2E-27",
+      "area": "Auth",
+      "caso": "Token invalidado tras logout (401)",
+      "resultado": "OK",
+      "detalle": "HTTP 401",
+      "segundos": 0.0
+    },
+    {
+      "id": "E2E-28",
+      "area": "Historial",
+      "caso": "Historial persiste tras volver a iniciar sesión",
+      "resultado": "OK",
+      "detalle": "2 conversaciones",
+      "segundos": 0.03
+    }
+  ]
+}
