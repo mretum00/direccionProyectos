@@ -1,14 +1,75 @@
 import { useState } from 'react';
-import { AlertCircle, AlertTriangle, CheckCircle2, ChevronDown, CircleHelp, type LucideIcon } from 'lucide-react';
+import {
+  AlertCircle,
+  AlertTriangle,
+  CheckCircle2,
+  ChevronDown,
+  CircleHelp,
+  ShieldAlert,
+  ShieldCheck,
+  ShieldX,
+  type LucideIcon,
+} from 'lucide-react';
 import type {
   ClaimCheckStatus,
   ClaimVerification,
   EvidenceSufficiency,
   RequestedEvidenceStatus,
+  RiskAssessment,
+  RiskLevel as RiskLevelValue,
   SafetyAlert,
   Source,
 } from '@/types/chat';
 import { Callout, StatusChip, type Tone } from '@/components/ui/Callout';
+import { TONES } from '@/components/ui/tones';
+
+// --- Nivel de riesgo ---------------------------------------------------------------------
+
+const RISK_LEVELS: Record<RiskLevelValue, { label: string; tone: Tone; icon: LucideIcon }> = {
+  low: { label: 'Riesgo bajo', tone: 'success', icon: ShieldCheck },
+  medium: { label: 'Riesgo medio', tone: 'warning', icon: ShieldAlert },
+  high: { label: 'Riesgo alto', tone: 'danger', icon: ShieldX },
+};
+
+/**
+ * Nivel de riesgo de la consulta (reglas fijas del backend, sin el LLM). Se ve de entrada como
+ * una etiqueta; los motivos se despliegan al pulsarla.
+ */
+export function RiskLevel({ risk }: { risk?: RiskAssessment }) {
+  const [open, setOpen] = useState(false);
+  if (!risk) return null;
+  const { label, tone, icon: Icon } = RISK_LEVELS[risk.level];
+
+  return (
+    <div className="space-y-1.5">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-label={`${label}: ${open ? 'ocultar motivos' : 'ver por qué'}`}
+        title={open ? 'Ocultar motivos' : 'Ver por qué'}
+        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider transition-opacity hover:opacity-80 ${TONES[tone].chip}`}
+      >
+        <Icon className="h-3.5 w-3.5" />
+        {label}
+        <ChevronDown className={`h-3 w-3 transition-transform ${open ? 'rotate-180' : ''}`} />
+      </button>
+      {open && (
+        <ul className="space-y-1 pl-1 text-xs leading-relaxed text-texto-400">
+          {risk.reasons.map((reason) => (
+            <li key={reason} className="flex gap-2">
+              <span className="text-texto-600" aria-hidden="true">•</span>
+              <span>{reason}</span>
+            </li>
+          ))}
+          <li className="pt-1 text-[11px] text-texto-500">
+            Calculado con reglas fijas a partir de la pregunta y de la documentación, sin la IA.
+          </li>
+        </ul>
+      )}
+    </div>
+  );
+}
 
 // --- Avisos de seguridad -------------------------------------------------------------------
 

@@ -10,7 +10,7 @@ import { ApiError, api, setUnauthorizedHandler } from '@/services/api';
 import { clearSession, loadSession, saveSession } from '@/services/session';
 import { useToast } from '@/useToast';
 import type { ToastData } from '@/components/ui/Toast';
-import type { User } from '@/types/user';
+import type { User, UserRole } from '@/types/user';
 
 import { AuthContext, type AuthStatus } from './authContext';
 
@@ -84,14 +84,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       toast.show({
         tone: 'exito',
         title: 'Sesión iniciada',
-        description: `Hola, ${session.user.username}. Ya puedes consultar el asistente.`,
+        description: `Hola, ${session.user.username}. Ya puedes consultar a BUG-IA.`,
       });
     },
     [toast],
   );
 
-  const register = useCallback(async (username: string, password: string) => {
-    await api.register(username, password);
+  const register = useCallback(async (username: string, password: string, role: UserRole) => {
+    await api.register(username, password, role);
   }, []);
 
   const logout = useCallback(async () => {

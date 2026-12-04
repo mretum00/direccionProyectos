@@ -3,14 +3,16 @@ Modelos Peewee de las tablas SQLite del backend.
 
 Hay DOS bases de datos, separadas a propósito:
 
-- `rag_db` -> thermodrive_rag.db (settings.db_path): fragmentos de los manuales (`rag_documents`).
-  La genera backend/db/database_generator.py, que la BORRA y la vuelve a crear cada vez.
+- `rag_db` -> thermodrive_rag.db (settings.db_path): documentos, bloques y fragmentos indexados.
+  La genera `python -m rag.ingestion.build_index`, que la BORRA y la vuelve a crear cada vez.
 - `app_db` -> thermodrive_app.db (settings.app_db_path): usuarios (con su sesión) y el historial
   de conversaciones. Se crea sola al arrancar el backend (`init_app_db`) y nunca se borra.
 
 Los modelos solo describen las tablas. Quien lee y escribe en ellas son los repositorios
 (backend/db/repositories/): nadie más debería usar estos modelos directamente.
 """
+
+from datetime import datetime, timezone
 
 from peewee import (
     AutoField,
@@ -36,27 +38,85 @@ app_db = SqliteDatabase(str(settings.app_db_path), pragmas={"foreign_keys": 1, "
 
 
 # --- BD del RAG ---------------------------------------------------------------
+# Cuatro tablas: documentos, bloques de contexto ("padres"), fragmentos que se buscan ("hijos",
+# con su vector) y metadatos del índice (modelo de embeddings y parámetros de troceado).
 
 
-class RagChunk(Model):
-    """Un fragmento de un documento técnico."""
+class _RagMeta:
+    database = rag_db
 
-    chunk_id = TextField(primary_key=True)
-    text = TextField(null=True)
-    category = TextField(null=True)               # Manual | DTC | Dictionary
-    applicable_versions = TextField(null=True)    # lista JSON: '["V1.0", "V1.1"]'
-    embedding = BlobField(null=True)              # float32 normalizado
-    page = IntegerField(null=True)                # página del PDF donde empieza el fragmento
-    section = TextField(null=True)                # apartado, código de entrada o de caso
 
-    class Meta:
-        database = rag_db
+class RagModel(Model):
+    Meta = _RagMeta
+
+
+class RagDocument(RagModel):
+    """Un archivo indexado y sus metadatos (versiones, tipo, si es una edición sustituida)."""
+    doc_id = TextField(primary_key=True)          # nombre del archivo: "HTM240-PRC-003_....pdf"
+    code = TextField(null=True)                   # "HTM240-PRC-003"
+    title = TextField()
+    doc_type = TextField(null=True)               # "PRC", "DTC", "HIS"...
+    source_type = TextField()                     # tipo de fuente del contrato de la API
+    versions = TextField()                        # lista JSON: '["V1.1", "V2.0"]'
+    version_notes = TextField(default="{}")       # JSON {versión: nota} (ediciones heredadas)
+    superseded = BooleanField(default=False)
+    pages = IntegerField(default=0)
+
+    class Meta(_RagMeta):
         table_name = "rag_documents"
+
+
+class RagParent(RagModel):
+    """Bloque de contexto que recibe el LLM: una entrada, un apartado o un documento corto."""
+    parent_id = TextField(primary_key=True)
+    doc_id = TextField(index=True)
+    section = TextField()
+    page = IntegerField(null=True)
+    text = TextField()
+    versions = TextField(null=True)               # solo si difieren de las del documento (casos)
+
+    class Meta(_RagMeta):
+        table_name = "rag_parents"
+
+
+class RagChunk(RagModel):
+    """Fragmento que se busca: texto, vector normalizado (float32) y bloque al que pertenece."""
+    chunk_id = TextField(primary_key=True)
+    parent_id = TextField(index=True)
+    doc_id = TextField(index=True)
+    section = TextField()
+    page = IntegerField(null=True)
+    text = TextField()
+    versions = TextField(null=True)
+    embedding = BlobField()
+
+    class Meta(_RagMeta):
+        table_name = "rag_chunks"
+
+
+class RagIndexMeta(RagModel):
+    """Parámetros con los que se generó el índice; el backend los comprueba al arrancar."""
+    key = TextField(primary_key=True)
+    value = TextField()
+
+    class Meta(_RagMeta):
+        table_name = "rag_meta"
+
+
+RAG_TABLES = [RagDocument, RagParent, RagChunk, RagIndexMeta]
+
+# Versión del esquema de estas tablas: la guarda la ingesta y el backend la exige al responder.
+RAG_SCHEMA_VERSION = "2"
 
 
 # --- BD de la aplicación --------------------------------------------------------
 # Las fechas se guardan como texto ISO 8601 en UTC ("2026-11-18T10:00:00.000Z"), el mismo
-# formato que usa el frontend: así se pueden ordenar y comparar como cadenas.
+# formato que usa el frontend (`Date.toISOString()`): así se pueden ordenar y comparar como cadenas.
+
+
+def ahora_iso() -> str:
+    """La fecha actual en el formato que guarda la BD de la aplicación."""
+    return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
 
 class _AppMeta:

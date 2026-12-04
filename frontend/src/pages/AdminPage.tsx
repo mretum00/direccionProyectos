@@ -1,6 +1,18 @@
 import { useCallback, useEffect, useState } from 'react';
-import { RefreshCw, Shield, ShieldOff, UserCheck, UserX } from 'lucide-react';
+import {
+  AlertCircle,
+  Loader2,
+  RefreshCw,
+  Shield,
+  ShieldCheck,
+  ShieldOff,
+  User as UserIcon,
+  UserCheck,
+  UserX,
+  Users,
+} from 'lucide-react';
 
+import { InfoRow, PageLayout } from '@/components/ui/PageLayout';
 import { ApiError, api } from '@/services/api';
 import { useToast } from '@/useToast';
 import type { User, UserRole } from '@/types/user';
@@ -10,13 +22,16 @@ export function AdminPage({ currentUserId }: { currentUserId: number }) {
   const toast = useToast();
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
+  const [available, setAvailable] = useState(true);
   const [busyId, setBusyId] = useState<number | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
     try {
       setUsers(await api.listUsers());
+      setAvailable(true);
     } catch {
+      setAvailable(false);
       toast.show({
         tone: 'peligro',
         title: 'No se han podido cargar las cuentas',
@@ -52,98 +67,100 @@ export function AdminPage({ currentUserId }: { currentUserId: number }) {
     }
   };
 
-  return (
-    <div className="h-full overflow-y-auto p-6">
-      <div className="max-w-4xl mx-auto">
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h1 className="text-xl font-semibold text-texto-100">Administración de cuentas</h1>
-            <p className="text-sm text-texto-400 mt-1">
-              Activa o desactiva cuentas y gestiona quién es administrador. Las conversaciones de cada
-              usuario son privadas y no se muestran aquí.
-            </p>
-          </div>
-          <button
-            onClick={() => void load()}
-            disabled={loading}
-            className="flex items-center gap-2 text-sm text-texto-400 hover:text-texto-100 disabled:opacity-50"
-          >
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
-            Actualizar
-          </button>
-        </div>
+  const refresh = (
+    <button
+      onClick={() => void load()}
+      disabled={loading}
+      className="btn-secundario flex-shrink-0 px-3 py-1.5 text-xs"
+      title="Volver a cargar las cuentas"
+    >
+      <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+      <span className="hidden sm:inline">Actualizar</span>
+    </button>
+  );
 
-        {loading && users.length === 0 ? (
-          <p className="text-sm text-texto-400">Cargando cuentas…</p>
-        ) : (
-          <div className="overflow-x-auto rounded-lg border border-contraste/10">
-            <table className="w-full text-sm">
-              <thead className="text-left text-texto-400 border-b border-contraste/10">
-                <tr>
-                  <th className="px-4 py-3 font-medium">Usuario</th>
-                  <th className="px-4 py-3 font-medium">Alta</th>
-                  <th className="px-4 py-3 font-medium">Rol</th>
-                  <th className="px-4 py-3 font-medium">Estado</th>
-                  <th className="px-4 py-3 font-medium text-right">Acciones</th>
-                </tr>
-              </thead>
-              <tbody>
-                {users.map((u) => {
-                  const isMe = u.id === currentUserId;
-                  const busy = busyId === u.id;
-                  return (
-                    <tr key={u.id} className="border-b border-contraste/5 last:border-0">
-                      <td className="px-4 py-3 text-texto-100">
-                        {u.username}
-                        {isMe && <span className="ml-2 text-xs text-texto-400">(tú)</span>}
-                      </td>
-                      <td className="px-4 py-3 text-texto-400">
-                        {new Date(u.created_at).toLocaleDateString('es-ES')}
-                      </td>
-                      <td className="px-4 py-3">
-                        <span
-                          className={`px-2 py-0.5 rounded text-xs ${
-                            u.role === 'admin' ? 'text-marca-400 bg-marca-500/10' : 'text-texto-400 bg-texto-500/10'
-                          }`}
-                        >
-                          {u.role === 'admin' ? 'Administrador' : 'Usuario'}
-                        </span>
-                      </td>
-                      <td className="px-4 py-3">
-                        <span className={u.active ? 'text-emerald-400' : 'text-red-400'}>
-                          {u.active ? 'Activa' : 'Desactivada'}
-                        </span>
-                      </td>
-                      <td className="px-4 py-3">
-                        <div className="flex justify-end gap-2">
-                          <button
-                            onClick={() => change(u, { role: u.role === 'admin' ? 'user' : 'admin' })}
-                            disabled={isMe || busy}
-                            title={isMe ? 'No puedes cambiar tu propio rol' : undefined}
-                            className="flex items-center gap-1 px-2 py-1 rounded border border-contraste/10 text-texto-100 hover:bg-contraste/5 disabled:opacity-40 disabled:cursor-not-allowed"
-                          >
-                            {u.role === 'admin' ? <ShieldOff className="w-4 h-4" /> : <Shield className="w-4 h-4" />}
-                            {u.role === 'admin' ? 'Quitar admin' : 'Hacer admin'}
-                          </button>
-                          <button
-                            onClick={() => change(u, { active: !u.active })}
-                            disabled={isMe || busy}
-                            title={isMe ? 'No puedes desactivar tu propia cuenta' : undefined}
-                            className="flex items-center gap-1 px-2 py-1 rounded border border-contraste/10 text-texto-100 hover:bg-contraste/5 disabled:opacity-40 disabled:cursor-not-allowed"
-                          >
-                            {u.active ? <UserX className="w-4 h-4" /> : <UserCheck className="w-4 h-4" />}
-                            {u.active ? 'Desactivar' : 'Activar'}
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
+  return (
+    <PageLayout
+      icon={Users}
+      title="Administración"
+      subtitle="Cuentas de usuario, roles y acceso"
+      actions={refresh}
+    >
+      {loading && users.length === 0 ? (
+        <div className="flex items-center justify-center py-12">
+          <Loader2 className="w-6 h-6 text-marca-400 animate-spin" />
+        </div>
+      ) : !available && users.length === 0 ? (
+        <div className="text-center py-12">
+          <AlertCircle className="w-8 h-8 text-texto-600 mx-auto mb-3" />
+          <p className="text-sm text-texto-400">No se han podido cargar las cuentas</p>
+          <p className="text-xs text-texto-600 mt-1">Comprueba que el backend está en marcha y pulsa Actualizar</p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-2">
+          {users.map((u) => {
+            const isMe = u.id === currentUserId;
+            const busy = busyId === u.id;
+            const isAdmin = u.role === 'admin';
+            return (
+              <div
+                key={u.id}
+                className="tarjeta fila flex-wrap sm:flex-nowrap [&>div:last-child]:hidden sm:[&>div:last-child]:block"
+              >
+                <InfoRow
+                  icon={isAdmin ? ShieldCheck : UserIcon}
+                  title={u.username}
+                  detail={
+                    <>
+                      <span>Alta {new Date(u.created_at).toLocaleDateString('es-ES')}</span>
+                      {isMe && <span className="text-marca-400">· Tu cuenta</span>}
+                    </>
+                  }
+                  badge={
+                    <div className="flex basis-full items-center gap-1.5 pl-12 sm:basis-auto sm:flex-shrink-0 sm:pl-0">
+                      <span className={`${isAdmin ? 'insignia bg-marca-500/10 text-marca-400' : 'insignia-neutra'} justify-center sm:w-[6.75rem]`}>
+                        {isAdmin ? 'Administrador' : 'Usuario'}
+                      </span>
+                      <span className={`${u.active ? 'insignia-exito' : 'insignia-peligro'} justify-center sm:w-[6.25rem]`}>
+                        {u.active ? 'Activa' : 'Desactivada'}
+                      </span>
+                      <span className="mx-1 h-5 w-px bg-contraste/10" aria-hidden="true" />
+                      <button
+                        onClick={() => change(u, { role: isAdmin ? 'user' : 'admin' })}
+                        disabled={isMe || busy}
+                        title={isMe ? 'No puedes cambiar tu propio rol' : isAdmin ? 'Quitar admin' : 'Hacer admin'}
+                        aria-label={isAdmin ? 'Quitar admin' : 'Hacer admin'}
+                        className="btn-secundario justify-start px-2 py-1.5 text-xs md:w-[7.25rem]"
+                      >
+                        {isAdmin ? <ShieldOff className="w-4 h-4" /> : <Shield className="w-4 h-4" />}
+                        <span className="hidden md:inline">{isAdmin ? 'Quitar admin' : 'Hacer admin'}</span>
+                      </button>
+                      <button
+                        onClick={() => change(u, { active: !u.active })}
+                        disabled={isMe || busy}
+                        title={isMe ? 'No puedes desactivar tu propia cuenta' : u.active ? 'Desactivar' : 'Activar'}
+                        aria-label={u.active ? 'Desactivar' : 'Activar'}
+                        className="btn-secundario justify-start px-2 py-1.5 text-xs md:w-[6.5rem]"
+                      >
+                        {u.active ? <UserX className="w-4 h-4" /> : <UserCheck className="w-4 h-4" />}
+                        <span className="hidden md:inline">{u.active ? 'Desactivar' : 'Activar'}</span>
+                      </button>
+                    </div>
+                  }
+                />
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      <div className="alerta-info mt-4 rounded-lg p-3 text-xs">
+        <Shield className="w-4 h-4 flex-shrink-0 mt-px" />
+        <p className="text-texto-400">
+          Los administradores ven esta página y pueden activar o desactivar cuentas y cambiar roles. Tu propia
+          cuenta no se puede modificar desde aquí. Las conversaciones de cada usuario son privadas y no se muestran.
+        </p>
       </div>
-    </div>
+    </PageLayout>
   );
 }

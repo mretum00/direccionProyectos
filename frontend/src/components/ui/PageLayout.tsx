@@ -5,14 +5,16 @@ interface PageLayoutProps {
   icon: LucideIcon;
   title: string;
   subtitle: string;
+  /** Botones de la cabecera, alineados a la derecha (p. ej. "Actualizar"). */
+  actions?: ReactNode;
   children: ReactNode;
 }
 
 /**
- * Marco común de las páginas secundarias (Documentación, Información del sistema): mismo ancho,
+ * Marco común de las páginas secundarias (Documentación, Información del sistema, Administración): mismo ancho,
  * márgenes y cabecera, para que todas queden alineadas igual.
  */
-export function PageLayout({ icon: Icon, title, subtitle, children }: PageLayoutProps) {
+export function PageLayout({ icon: Icon, title, subtitle, actions, children }: PageLayoutProps) {
   return (
     // Hueco de la barra de scroll siempre reservado: con o sin scroll, el contenido queda en el mismo sitio.
     <div className="h-full overflow-y-auto [scrollbar-gutter:stable]">
@@ -21,10 +23,11 @@ export function PageLayout({ icon: Icon, title, subtitle, children }: PageLayout
           <div className="w-9 h-9 rounded-lg bg-marca-500/10 flex items-center justify-center">
             <Icon className="w-5 h-5 text-marca-400" />
           </div>
-          <div>
+          <div className="flex-1 min-w-0">
             <h2 className="text-lg font-bold text-texto">{title}</h2>
             <p className="text-xs text-texto-500">{subtitle}</p>
           </div>
+          {actions}
         </div>
         {children}
       </div>

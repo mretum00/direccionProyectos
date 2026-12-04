@@ -1,6 +1,8 @@
-# ThermoDrive · Asistente técnico ARSOFT AI
+# BUG-IA · Asistente técnico ThermoDrive (ARSOFT AI)
+
+<p align="center"><img src="frontend/public/favicon-bugia.svg" alt="Logo de BUG-IA" width="96"></p>
  
-Asistente técnico basado en RAG (Retrieval-Augmented Generation) sobre la documentación del sistema ficticio **HTM-240 / ThermoDrive**. El usuario hace preguntas en lenguaje natural; el backend busca los fragmentos relevantes de los manuales, los pasa a un LLM (Groq) y devuelve la respuesta junto con las fuentes consultadas.
+**BUG-IA** (juego de palabras con «bujía» e «IA») es un asistente técnico basado en RAG (Retrieval-Augmented Generation) sobre la documentación del sistema ficticio **HTM-240 / ThermoDrive**. El usuario hace preguntas en lenguaje natural; el backend busca los fragmentos relevantes de los manuales, los pasa a un LLM (Groq) y devuelve la respuesta junto con las fuentes consultadas.
  
 > **Aviso de uso educativo:** HTM-240 es un sistema ficticio utilizado con fines educativos. Esta aplicación no sustituye a los manuales oficiales ni a la evaluación de un profesional. La interfaz muestra este aviso de forma permanente.
  
@@ -8,6 +10,17 @@ Asistente técnico basado en RAG (Retrieval-Augmented Generation) sobre la docum
 - **Backend:** Python + FastAPI
 - **RAG:** SQLite (`thermodrive_rag.db`) + embeddings multilingües + LLM de Groq
 - **Persistencia de usuarios y chats:** SQLite (`thermodrive_app.db`)
+
+> **Inicio rápido con Docker** (solo necesitas Docker y una clave de Groq):
+>
+> ```bash
+> git clone https://github.com/mretum00/direccionProyectos.git && cd direccionProyectos
+> copy .env.example .env          # Linux/macOS: cp .env.example .env
+> # Edita .env y pon tu GROQ_API_KEY
+> docker compose up --build -d
+> ```
+>
+> Abre <http://localhost:5173>, regístrate y pregunta. Detalles en la [sección 8](#8-ejecución-con-docker).
 ---
  
 ## Índice
@@ -127,22 +140,19 @@ VITE_API_URL=http://localhost:8000
 | `DB_NAME` | No | `thermodrive_rag.db` | BD vectorial (ruta relativa a la raíz del repo, o absoluta) |
 | `APP_DB_NAME` | No | `thermodrive_app.db` | BD de usuarios, roles e historial (ruta relativa a la raíz del repo, o absoluta). En Docker debe apuntar a un volumen (por ejemplo `/data/thermodrive_app.db`) para conservar los datos al reiniciar o actualizar |
 | `MANUALS_DIR` | No | `manual_htm240` | Carpeta de manuales a indexar (relativa a `backend/db/`, o absoluta) |
-| `EMBEDDING_MODEL` | No | `paraphrase-multilingual-MiniLM-L12-v2` | Modelo de embeddings. **Debe ser el mismo al generar la BD y al responder** |
+| `EMBEDDING_MODEL` | No | `intfloat/multilingual-e5-small` | Modelo de embeddings. **Debe ser el mismo al generar la BD y al responder**: la BD guarda el modelo con el que se generó y el backend se niega a usarla con otro |
 | `LLM_MODEL` | No | `openai/gpt-oss-20b` | Modelo de Groq |
 | `LLM_TEMPERATURE` | No | `0.1` | Temperatura del LLM |
-| `RAG_TOP_K` | No | `5` | Fragmentos que se pasan al LLM |
-| `RAG_DICTIONARY_TOP_K` | No | `3` | Términos del glosario usados para reescribir la consulta |
-| `RAG_DICTIONARY_MIN_SCORE` | No | `0.3` | Puntuación mínima de los términos del glosario |
-| `RAG_CHUNK_SIZE` | No | `600` | Tamaño de los fragmentos al indexar |
-| `RAG_CHUNK_OVERLAP` | No | `120` | Solape entre fragmentos al indexar |
+| `LLM_MAX_TOKENS` | No | `2048` | Tokens máximos de la respuesta (incluye el razonamiento de gpt-oss) |
+| `RAG_CHUNK_MAX_CHARS` / `RAG_CHUNK_OVERLAP` | No | `1400` / `150` | Tamaño máximo y solape de los fragmentos de búsqueda al indexar |
+| `RAG_PARENT_MAX_CHARS` | No | `3500` | Los documentos más cortos (procedimientos, boletines) se entregan enteros al modelo |
+| `RAG_TOP_K` | No | `6` | Fragmentos que devuelve la búsqueda |
+| `RAG_MAX_CHUNKS_PER_DOCUMENT` | No | `2` | Máximo de fragmentos de un mismo documento (diversidad) |
+| `RAG_CONTEXT_MAX_CHARS` | No | `9000` | Caracteres de documentación que recibe el modelo |
+| `RAG_QUERY_ANALYSIS_ENABLED` | No | `true` | Llamada que reformula preguntas de seguimiento y traduce términos coloquiales con el glosario |
+| `RAG_AMBIGUITY_DETECTION_ENABLED` | No | `true` | Aclaración ante un componente del que hay varios («la bomba», «el radiador») |
+| `RAG_PRELOAD_MODEL` | No | `true` | Comprueba la BD del RAG y carga el modelo de embeddings al arrancar |
 | `SOURCE_EXCERPT_CHARS` | No | `700` | Longitud del extracto mostrado en cada fuente |
-| `RAG_EVIDENCE_MIN_SCORE` | No | ver `config.py` | Similitud mínima: por debajo, la consulta termina «sin evidencia» y no se llama al generador |
-| `RAG_EVIDENCE_HIGH_SCORE` | No | ver `config.py` | Similitud a partir de la cual la evidencia se marca como `high` |
-| `RAG_AMBIGUITY_DETECTION_ENABLED` | No | ver `config.py` | R06: pide aclaración ante preguntas técnicas ambiguas («la bomba») |
-| `RAG_EVIDENCE_SUFFICIENCY_ENABLED` | No | ver `config.py` | R07: comprueba que los fragmentos contienen los datos pedidos antes de generar |
-| `RAG_CLAIM_VERIFICATION_ENABLED` | No | ver `config.py` | Segunda pasada que verifica las afirmaciones de la respuesta frente a los fragmentos |
- 
-> Los tres interruptores (R06, R07 y verificación) **desactivan esa comprobación si están a `false`**. Para validar el sistema completo deben estar activados; comprueba sus valores en `backend/config.py` y en `.env.example`.
  
 ---
  
@@ -186,7 +196,8 @@ python -m pip check
 El repositorio incluye `thermodrive_rag.db`. Si **no existe** en la raíz o cambian los manuales, genérala (ver [sección 6](#6-sistema-rag-generar-y-regenerar-la-base-documental)):
  
 ```bash
-python backend/db/database_generator.py
+cd backend
+python -m rag.ingestion.build_index
 ```
  
 Arranca el servidor:
@@ -245,47 +256,49 @@ El RAG usa dos bases de datos SQLite en la raíz del repositorio:
  
 | Archivo | Contenido | Quién la crea | ¿Se borra? |
 |---|---|---|---|
-| `thermodrive_rag.db` | Fragmentos de los manuales con sus embeddings | `backend/db/database_generator.py` | **Sí: el generador la borra y la recrea cada vez** |
+| `thermodrive_rag.db` | Documentos, bloques, fragmentos con sus embeddings y metadatos del índice | `python -m rag.ingestion.build_index` (desde `backend/`) | **Sí: se borra y se recrea cada vez** |
 | `thermodrive_app.db` | Usuarios (con su sesión) e historial de chats | Se crea sola al arrancar el backend | **Nunca se borra** |
  
 ### Generar la base RAG
  
 ```bash
-python backend/db/database_generator.py
+cd backend
+python -m rag.ingestion.build_index
 ```
  
-El script lee los manuales de `MANUALS_DIR` (por defecto `manual_htm240`, relativa a `backend/db/`), los divide en fragmentos (`RAG_CHUNK_SIZE` / `RAG_CHUNK_OVERLAP`) y calcula sus embeddings con `EMBEDDING_MODEL`.
+El script lee los manuales de `MANUALS_DIR`, los limpia, detecta su estructura (entradas del catálogo, códigos DTC, casos de servicio, apartados de procedimientos) y los trocea según su tipo. Después calcula los embeddings con `EMBEDDING_MODEL`, comprueba el resultado (vectores, versiones, totales declarados por cada documento) y guarda los parámetros usados. Si la comprobación falla, borra la BD en lugar de dejar una a medias.
  
 ### Cuándo hay que regenerarla
  
 - Si `thermodrive_rag.db` no existe.
 - Si cambian, se añaden o se eliminan manuales.
-- Si cambias `EMBEDDING_MODEL`, `RAG_CHUNK_SIZE` o `RAG_CHUNK_OVERLAP`.
-Tras regenerarla, reinicia el backend. **Regenerar la base RAG no afecta a usuarios ni a chats**, que están en `thermodrive_app.db`.
+- Si cambias `EMBEDDING_MODEL`, `RAG_CHUNK_MAX_CHARS`, `RAG_CHUNK_OVERLAP` o `RAG_PARENT_MAX_CHARS`. El backend detecta al arrancar si la BD se generó con otro modelo y lo indica en el registro; el chat responde 503 hasta que se regenera.
+ 
+Si el backend está en marcha, recarga la BD nueva en la siguiente consulta, sin reiniciar. **Regenerar la base RAG no afecta a usuarios ni a chats**, que están en `thermodrive_app.db`.
  
 ### Cómo funciona una consulta
  
-El orquestador es `backend/services/rag_pipeline.py` (`armar_respuesta`), llamado desde `POST /api/chat`. Los **avisos de seguridad** son deterministas y se calculan siempre al principio: acompañan a cualquier respuesta, también a las aclaraciones. Después, cada fase puede terminar la consulta antes de tiempo:
+El orquestador es `backend/rag/pipeline.py` (`responder`), llamado desde `POST /api/chat`. Los **avisos de seguridad** son deterministas y se calculan siempre al principio: acompañan a cualquier respuesta, también a las aclaraciones, y nunca bloquean la consulta. Después, cada fase puede terminar la consulta antes de tiempo:
  
 | Fase | Qué hace | Puede terminar con |
 |---|---|---|
-| 1. Comprobaciones previas | Versión del selector válida; la pregunta no contradice esa versión ni compara varias; la pregunta no es ambigua (R06). No llama al LLM | Petición de aclaración |
-| 2. Preparar la pregunta | Reformula con el historial y la traduce a lenguaje técnico (usa el LLM) | Repetir la aclaración si la respuesta no elige opción |
-| 3. Buscar | Búsqueda vectorial de los `RAG_TOP_K` fragmentos más cercanos de la versión elegida | «Sin evidencia» si la mejor similitud no alcanza `RAG_EVIDENCE_MIN_SCORE` |
-| 4. Cobertura (R07) | Comprueba que los fragmentos contienen los datos concretos pedidos; al generador solo llegan fragmentos con cita literal validada | «Sin evidencia» (cobertura insuficiente) o respuesta limitada a lo respaldado (cobertura parcial) |
-| 5. Generar | Respuesta del LLM de Groq solo con los fragmentos validados | Mensaje preventivo si falla Groq y hay avisos de seguridad |
-| 6. Revisar y cerrar | Verifica las afirmaciones (si hay alguna sin respaldo, la respuesta se limita a las que tienen cita literal), construye las fuentes y los pasos | Respuesta final |
+| 1. Comprobaciones previas | Versión del selector válida y coherente con la pregunta (si menciona varias versiones y una es la seleccionada, se responde con esa). No llama al LLM | Petición de aclaración |
+| 2. Preparar la pregunta | Una llamada al LLM reformula con el historial y añade términos técnicos del glosario | — |
+| 3. Ambigüedad (R06) | Si la pregunta nombra un componente del que hay varios en el catálogo («la bomba», «el radiador»), pide elegir. No llama al LLM | Petición de aclaración |
+| 4. Buscar | Búsqueda vectorial en la BD de los `RAG_TOP_K` fragmentos más cercanos de la versión elegida, con prioridad a los códigos exactos y a los procedimientos a los que remiten. Al LLM se le entrega el bloque completo de cada fragmento. Nada se guarda en memoria entre consultas: cada búsqueda lee la BD | «Sin evidencia» si no hay fragmentos |
+| 5. Generar | Segunda llamada al LLM: respuesta en JSON con una cita literal de la documentación para cada afirmación | Mensaje preventivo si falla Groq y hay avisos de seguridad |
+| 6. Revisar y cerrar (R07) | El backend comprueba cada cita en su fragmento, sin otra llamada al LLM. Si ninguna es válida, no responde; si menos de la mitad lo son, la respuesta se limita a las afirmaciones con cita. Construye las fuentes y los pasos | Respuesta final o «sin evidencia» |
  
-La respuesta incluye el nivel de evidencia (`high`, `medium` o `insufficient`), las fuentes, el número de documentos consultados, los avisos de seguridad y los **pasos seguidos** (campo `steps`), que la interfaz muestra en «Pasos seguidos». Si no hay evidencia suficiente en los manuales, el asistente lo indica en lugar de inventar la respuesta. Si no se puede comprobar la cobertura (R07), tampoco responde: no genera datos sin verificar.
+La respuesta incluye el nivel de evidencia (`high`, `medium` o `insufficient`), las fuentes, el número de documentos consultados, los avisos de seguridad y los **pasos seguidos** (campo `steps`), que la interfaz muestra en «Pasos seguidos». Si no hay evidencia suficiente en los manuales, el asistente lo indica en lugar de inventar la respuesta.
  
-> **Coste en llamadas a Groq:** una sola pregunta puede hacer hasta cinco llamadas (reformular, traducir, cobertura, generar y verificar). Con el plan gratuito esto aumenta la latencia y la probabilidad de error 429.
+> **Coste en llamadas a Groq:** dos llamadas por pregunta (unos 4.000 tokens en total); las aclaraciones no llaman al LLM. Con el plan gratuito (8.000 tokens por minuto) caben unas dos preguntas por minuto.
  
 ---
  
 ## 7. Uso de la aplicación
  
 1. Abre <http://localhost:5173>.
-2. **Primera vez:** pulsa **Regístrate** y crea tu usuario (la contraseña debe tener al menos 8 caracteres). Después inicia sesión.
+2. **Primera vez:** pulsa **Regístrate**, crea tu usuario (la contraseña debe tener al menos 8 caracteres) y elige el **tipo de cuenta**: Usuario o Administrador. Después inicia sesión.
 3. En la cabecera, abre el **selector de motor**, elige la **versión** (`V1.0`, `V1.1` o `V2.0`) y, si procede, el **perfil**.
 4. Escribe tu pregunta y envíala. Verás la respuesta y el **panel de evidencia** con las fuentes y los documentos consultados.
 5. Gestión de conversaciones: **renombrar**, **marcar como favorita**, **duplicar** y **borrar**.
@@ -302,25 +315,20 @@ La respuesta incluye el nivel de evidencia (`high`, `medium` o `insufficient`), 
 
 ### Roles y administración de cuentas
 
-- **Usuario (`user`):** el registro público crea una cuenta activa con este rol. Puede usar el chat y gestionar su propio historial.
+- **Usuario (`user`):** puede usar el chat y gestionar su propio historial.
 - **Administrador (`admin`):** además, tiene acceso a **Administración** en la cabecera. Desde ese panel puede listar cuentas, cambiar su rol y activarlas o desactivarlas. El backend exige el rol `admin` para estas operaciones. No puede acceder a conversaciones ajenas. Desactivar una cuenta cierra su sesión sin borrar su historial.
 - **Perfil de consulta (`mechanic` o `user`):** adapta la respuesta; no cambia el rol ni concede permisos. No existe un rol de Supervisor.
 
-Para asignar el primer administrador, registra primero la cuenta y ejecuta desde la raíz, con el entorno virtual del backend activado y la misma configuración de base de datos:
+El tipo de cuenta se elige en el propio formulario de registro (**Tipo de cuenta: Usuario / Administrador**; por defecto, Usuario). La API lo recibe en el campo `role` de `POST /api/auth/register`. Las operaciones de gestión están en la [sección 11](#11-api).
 
-```bash
-python backend/scripts/crear_admin.py nombre_del_usuario
-```
-
-El script asigna el rol `admin` y activa la cuenta. Las operaciones de gestión se documentan en el [contrato de la API](docs/API_CONTRACT.md#administración-de-cuentas).
+> **Aviso de seguridad del prototipo:** cualquiera que pueda abrir la página de registro puede crearse una cuenta de administrador. Es aceptable en un prototipo educativo de uso local; en un despliegue real el registro debería crear solo usuarios y los administradores asignarse desde una cuenta administradora existente.
 
 Reglas de la administración:
 
-- El rol nunca se acepta desde la petición de registro: aunque se envíe `"role": "admin"`, la cuenta se crea como `user`. El único camino para crear un administrador es el script anterior o el panel de otro administrador.
 - Un administrador **no puede quitarse su propio rol ni desactivar su propia cuenta**, y siempre debe quedar al menos un administrador activo (en ambos casos el backend responde `400`).
 - Las cuentas **se desactivan, no se borran**: borrar un usuario eliminaría en cascada sus conversaciones. Una cuenta desactivada pierde su sesión y no puede iniciar sesión (`403`) hasta que un administrador la reactive; su historial se conserva.
 - El administrador gestiona cuentas, no contenido: no puede leer, modificar ni borrar las conversaciones de otros usuarios (recibe `404`, igual que cualquier otra cuenta).
-- Las bases de datos creadas antes de los roles se actualizan solas al arrancar el backend: se añaden las columnas `role` (por defecto `user`) y `active` (por defecto activa) sin perder usuarios ni conversaciones. Tras la migración, asigna el primer administrador con el script.
+- Las bases de datos creadas antes de los roles se actualizan solas al arrancar el backend: se añaden las columnas `role` (por defecto `user`) y `active` (por defecto activa) sin perder usuarios ni conversaciones. Para tener un administrador, registra una cuenta nueva de tipo Administrador o pide a uno existente que cambie el rol de la tuya.
  
 ### Notas sobre el comportamiento de los chats
  
@@ -350,23 +358,65 @@ docker-compose.yml        Orquestación de ambos servicios, puertos y volúmenes
 
 La clave de Groq **no se copia en ninguna imagen**: el contenedor del backend la lee del `.env` al arrancar (`env_file`). El `.env` está excluido tanto en `.gitignore` como en `.dockerignore`.
 
-### Comandos
+### Puesta en marcha paso a paso
+
+**1. Instala Docker.** Docker Desktop en Windows y macOS; Docker Engine con el plugin Compose v2 en Linux. Ábrelo y espera a que indique que está en marcha. Compruébalo con:
 
 ```bash
-# Primera vez y tras cada actualización (la primera construcción tarda varios minutos)
-docker compose up --build -d
-
-# Ver registros
-docker compose logs -f
-
-# Estado de los contenedores
-docker compose ps
-
-# Parar (conserva los datos)
-docker compose down
+docker --version
+docker compose version
 ```
 
-URLs: frontend en <http://localhost:5173> y backend en <http://localhost:8000>.
+**2. Crea el `.env` en la raíz del repositorio** y pon tu clave de Groq (sección 3):
+
+```bash
+# Windows (PowerShell o CMD)
+copy .env.example .env
+
+# Linux / macOS
+cp .env.example .env
+```
+
+```env
+GROQ_API_KEY=tu_clave_de_groq
+```
+
+El resto de valores de `.env.example` sirven tal cual. Docker no necesita entorno virtual, `pip` ni `npm`.
+
+**3. Construye y arranca** desde la raíz del repositorio (donde está `docker-compose.yml`):
+
+```bash
+docker compose up --build -d
+```
+
+La primera vez tarda varios minutos: descarga Python, PyTorch (solo CPU), Node y el modelo de embeddings. Las siguientes reutilizan la caché.
+
+**4. Espera a que el backend esté listo:**
+
+```bash
+docker compose ps
+```
+
+Cuando `backend` aparece como `healthy` (hasta un minuto), arranca el frontend. Si tarda, mira los registros con `docker compose logs -f backend`.
+
+**5. Abre la aplicación** en <http://localhost:5173>:
+
+1. Pulsa **Regístrate**, elige usuario y contraseña (8 caracteres o más) y el tipo de cuenta (**Usuario** o **Administrador**).
+2. Inicia sesión, elige la versión del motor y el perfil, y escribe una pregunta.
+
+El backend y su documentación interactiva están en <http://localhost:8000> y <http://localhost:8000/docs>.
+
+**6. Comandos habituales:**
+
+| Para | Comando |
+|---|---|
+| Ver los registros | `docker compose logs -f` |
+| Ver el estado | `docker compose ps` |
+| Parar (conserva usuarios y chats) | `docker compose down` |
+| Volver a arrancar sin reconstruir | `docker compose up -d` |
+| Aplicar cambios de código o de `.env` | `docker compose up --build -d` |
+
+Si cambias `GROQ_API_KEY`, basta con `docker compose up -d --force-recreate backend`; si cambias `VITE_API_URL`, hay que reconstruir el frontend (`--build`).
 
 ### Variables que Docker Compose sobrescribe
 
@@ -396,7 +446,7 @@ La base RAG (`thermodrive_rag.db`), los PDF de los manuales y el modelo de embed
 
 - El backend define un `HEALTHCHECK` sobre `GET /api/versions`. `docker compose ps` lo muestra como `healthy` cuando está listo, y el frontend no arranca hasta entonces.
 - El backend se ejecuta con un usuario sin privilegios (`app`), no como `root`.
-- `.dockerignore` deja fuera de las imágenes `.env`, la BD de usuarios, los registros, las pruebas, la documentación y los entornos locales.
+- `.dockerignore` deja fuera de las imágenes `.env`, la BD de usuarios, los registros, las pruebas, la evaluación y los entornos locales. Los PDF de los manuales sí entran, para poder abrirlos desde *Documentación*.
 
 ### Copia de seguridad de los datos
 
@@ -438,7 +488,7 @@ cd frontend && npm install && cd ..
 # 4. Comparar .env con .env.example por si hay variables nuevas
  
 # 5. Regenerar la base RAG SOLO si cambiaron manuales o parámetros (sección 6)
-python backend/db/database_generator.py
+cd backend && python -m rag.ingestion.build_index && cd ..
  
 # 6. Arrancar de nuevo (sección 5)
 ```
@@ -474,16 +524,16 @@ Con el backend parado, sustituye `thermodrive_app.db` por la copia (`thermodrive
 Las capas van siempre en el mismo sentido, de la vista a la base de datos:
  
 - **Frontend:** vistas (`pages/`, `components/`) → hooks (`useChat`, `useConversations`) y sesión (`auth.tsx`) → `services/api.ts`, el único sitio que llama al backend.
-- **Backend:** `routers/` (endpoints HTTP) → `services/` (lógica: `auth.py`, `rag_pipeline.py`…) y `db/repositories/` (el único sitio con consultas a la BD) → `db/models.py`.
+- **Backend:** `api/routers/` (endpoints HTTP) → `core/` (autenticación y registro) y `rag/` (lógica del RAG; `rag/pipeline.py` orquesta) y `db/repositories/` (el único sitio con consultas a la BD) → `db/models.py`.
 ---
  
 ## 11. API
 
-La documentación interactiva está en <http://localhost:8000/docs>. El [contrato de la API](docs/API_CONTRACT.md) detalla las peticiones, las respuestas, los errores y los ejemplos reproducibles.
+La documentación interactiva (Swagger), con los modelos de cada petición y respuesta, está en <http://localhost:8000/docs>.
 
 | Método | Ruta | Sesión | Qué hace |
 |---|---|---|---|
-| `POST` | `/api/auth/register` | no | Crea una cuenta activa con rol `user` (`username`, `password` ≥ 8 caracteres) |
+| `POST` | `/api/auth/register` | no | Crea una cuenta activa (`username`, `password` ≥ 8 caracteres, `role`: `user` por defecto o `admin`) |
 | `POST` | `/api/auth/login` | no | Devuelve `token` y `user` |
 | `POST` | `/api/auth/logout` | sí | Invalida el token |
 | `GET` | `/api/auth/me` | sí | Usuario de la sesión actual |
@@ -525,9 +575,20 @@ python -m pytest -o addopts= -m integration -v
 
 Pruebas que validan decisiones de alcance:
 
-- La autenticación, los roles y el aislamiento de historiales se comprueban con varias cuentas en `backend/tests/test_auth_roles.py` (8 pruebas): la contraseña no se guarda en claro, el registro ignora un rol enviado, el cierre de sesión invalida el token, un usuario no puede leer, renombrar, duplicar ni borrar conversaciones de otro, un usuario normal recibe `403` en las rutas de administración, un administrador puede desactivar y reactivar cuentas, no puede quitarse su rol y no ve conversaciones ajenas.
-- El registro de consultas fallidas ([sección 13](#13-registro-de-auditoría-de-consultas)) se valida en `backend/tests/test_chat_registro.py` y `backend/tests/test_registro.py`.
-- El alcance de solo lectura de la documentación ([sección 17](#17-estado-del-proyecto-alcance-y-validación)) se valida en `backend/tests/test_documents_solo_lectura.py`.
+- La autenticación, los roles y el aislamiento de historiales se comprueban con varias cuentas en `backend/tests/api/test_auth_roles.py` (10 pruebas): la contraseña no se guarda en claro, el registro crea la cuenta con el tipo elegido (usuario por defecto, administrador si se pide) y rechaza un rol desconocido, el cierre de sesión invalida el token, un usuario no puede leer, renombrar, duplicar ni borrar conversaciones de otro, un usuario normal recibe `403` en las rutas de administración, un administrador puede desactivar y reactivar cuentas, no puede quitarse su rol y no ve conversaciones ajenas.
+- El registro de consultas fallidas ([sección 13](#13-registro-de-auditoría-de-consultas)) se valida en `backend/tests/api/test_chat_audit.py` y `backend/tests/unit/test_audit_log.py`.
+- El alcance de solo lectura de la documentación ([sección 17](#17-estado-del-proyecto-alcance-y-validación)) se valida en `backend/tests/api/test_documents.py`.
+
+Evaluación del RAG con la batería de `backend/evaluation/datasets/benchmark.json` (los resultados se guardan en `backend/evaluation/resultados/`):
+
+```bash
+cd backend
+python -m evaluation.run_benchmark --modo recuperacion   # sin LLM ni coste
+python -m evaluation.run_benchmark --modo completo --pausa 40
+python -m evaluation.evaluar_riesgo                      # nivel de riesgo, sin LLM ni coste
+```
+
+**Nivel de riesgo.** Cada respuesta lleva un nivel de riesgo (bajo, medio o alto) calculado con reglas fijas en `backend/rag/riesgo.py`, sin el LLM, a partir de la pregunta y de datos de la propia documentación: severidad de los DTC, perfil autorizado de los procedimientos, prioridad de los boletines, componentes de alta tensión del catálogo y la guía de testigos. El frontend lo muestra como una etiqueta encima de la respuesta que se despliega con los motivos. `evaluar_riesgo` lo compara con los niveles esperados de `backend/evaluation/datasets/riesgo.json`, etiquetados a mano.
 
 ---
  
@@ -567,7 +628,7 @@ Los archivos de `backend/logs/` están excluidos de Git porque pueden contener t
 .env                          Variables reales (NO se versiona)
 requirements.txt              Dependencias de Python del backend
 requirements-dev.txt          Dependencias de desarrollo y pruebas
-thermodrive_rag.db            BD vectorial (la genera backend/db/database_generator.py)
+thermodrive_rag.db            BD del RAG (la genera `python -m rag.ingestion.build_index`)
 thermodrive_app.db            Usuarios y chats (se crea sola; no se versiona)
 frontend/                     Interfaz React + Vite
   src/config.ts               Única lectura de variables VITE_*
@@ -577,24 +638,25 @@ frontend/                     Interfaz React + Vite
   src/services/api.ts         Único punto de llamada al backend
 backend/                      API FastAPI
   config.py                   Única lectura de variables de entorno
-  main.py                     Arranque, CORS y registro de rutas
-  routers/                    Endpoints HTTP (auth.py, admin.py, chat.py...)
-  scripts/                    crear_admin.py: asigna el rol de administrador
-  services/                   Lógica
-    auth.py                   Registro, login, sesiones (PBKDF2 + token con hash)
-    rag_pipeline.py           Orquestador del RAG (armar_respuesta)
+  main.py                     Arranque, CORS, registro de rutas y comprobación de la BD del RAG
+  api/                        Contrato HTTP
+    schemas.py                Modelos Pydantic de la API
+    routers/                  Endpoints (auth, admin, chat, conversations, documents: incluye /api/versions)
+  core/                       auth.py (PBKDF2 + token con hash), audit_log.py (registro JSONL con traza)
+  rag/                        Asistente RAG
+    pipeline.py               Flujo completo de una consulta (responder)
+    responses.py              Formato único de respuesta y pasos visibles
     safety.py                 Avisos de seguridad deterministas
-    coherencia_version.py     Versión de la pregunta frente a la del selector
-    ambiguedad.py             Preguntas técnicas ambiguas (R06)
-    llm.py                    Reformular, traducir y llamar a Groq
-    retrieval.py              Búsqueda de fragmentos
-    suficiencia_evidencia.py  Cobertura documental (R07)
-    prompts.py                Construcción del prompt final
-    verificacion.py           Verificación de afirmaciones
-    pasos.py, respuestas.py   Pasos visibles y formato único de respuesta
-  db/                         Generador de la BD vectorial, modelos y repositorios
-  logs/                       Registro de auditoría (no se versiona)
-docs/                         API_CONTRACT.md
+    riesgo.py                 Nivel de riesgo de la consulta (bajo, medio, alto) con reglas fijas
+    texto.py, embeddings.py   Normalización compartida y modelo e5
+    ingestion/                catalog.py, loader.py, chunking.py, build_index.py
+    retrieval/                store.py (lectura de la BD), search.py (vectores + códigos), context.py
+    query/                    version.py, ambiguity.py (desde el catálogo), analyzer.py (LLM)
+    generation/               llm_client.py (Groq), prompts.py, grounding.py (citas validadas)
+  db/                         Modelos Peewee, repositorios y manuales (manual_htm240/)
+  evaluation/                 run_benchmark.py, evaluar_riesgo.py y datasets/ (benchmark.json, riesgo.json)
+  tests/                      unit/, api/, integration/ (marca integration)
+  logs/                       Registro de consultas (no se versiona)
 ```
  
 ---
@@ -606,18 +668,18 @@ docs/                         API_CONTRACT.md
 | `python` no se reconoce | Python no instalado o no está en el PATH | Instala Python 3.10+ y marca «Add to PATH». Prueba `python3` o `py` |
 | `pip install` falla | Versión antigua de Python o falta de entorno virtual | Usa Python 3.10+, crea el entorno virtual (paso 1) y ejecuta `python -m pip install --upgrade pip` |
 | `npm install` falla | Node demasiado antiguo o sin conexión | Actualiza a Node 18+/20 LTS; borra `frontend/node_modules` y reintenta |
-| Las consultas devuelven un error interno y falta la BD vectorial | `thermodrive_rag.db` no existe (el backend arranca igualmente, pero no puede buscar) | `python backend/db/database_generator.py` y reinicia el backend |
+| El chat responde «La documentación técnica no está disponible» (503) | `thermodrive_rag.db` no existe o se generó con otro modelo de embeddings (el registro del backend indica cuál) | `cd backend` y `python -m rag.ingestion.build_index` (el backend la carga en la siguiente consulta) |
 | Error por falta de `GROQ_API_KEY` | `.env` sin clave, mal ubicado o backend sin reiniciar | Comprueba que `.env` está en la **raíz**, que la clave es correcta, y reinicia el backend |
 | Error 401/403 de Groq | Clave inválida, revocada o mal copiada (espacios o comillas) | Genera otra clave en console.groq.com y reemplázala |
-| Error 429 o respuestas que fallan a ratos | Límite de uso del plan gratuito de Groq. Cada pregunta puede hacer hasta cinco llamadas | Espera unos minutos y reintenta con el botón de reintento (no duplica la pregunta). Evita enviar preguntas seguidas |
-| La respuesta dice que no pudo comprobar la documentación | Falló la comprobación de cobertura (R07) o Groq no estaba disponible | Es el comportamiento seguro previsto: no se inventa la respuesta. Reintenta más tarde |
-| Una pregunta recibe una petición de aclaración en vez de respuesta | La versión del selector no coincide con la de la pregunta, se comparan varias versiones o la pregunta es ambigua | Elige la versión correcta en el selector, pregunta por una sola versión o concreta el componente |
+| Error 429 o respuestas que fallan a ratos | Límite de uso del plan gratuito de Groq (8.000 tokens por minuto). Cada pregunta hace dos llamadas, unos 4.000 tokens | Espera unos minutos y reintenta con el botón de reintento (no duplica la pregunta). Evita enviar preguntas seguidas |
+| La respuesta dice que no hay información suficiente | La documentación no contiene el dato, o ninguna cita del modelo se encontró en los fragmentos (R07) | Es el comportamiento seguro previsto: no se inventa la respuesta. «Pasos seguidos» muestra qué se buscó y qué falta |
+| Una pregunta recibe una petición de aclaración en vez de respuesta | La versión del selector no coincide con la de la pregunta, o la pregunta nombra un componente del que hay varios («la bomba») | Elige la versión correcta en el selector o responde con el componente (código o nombre) |
 | `Address already in use` / puerto ocupado | Otro proceso usa el 8000 o el 5173 | Cierra el proceso o cambia `API_PORT` (y `VITE_API_URL` y `CORS_ORIGINS` en consecuencia) |
 | El frontend dice que no puede conectar | `VITE_API_URL` incorrecta o servicios sin reiniciar | Revisa `VITE_API_URL`, comprueba que el backend responde en `/api/versions` y reinicia `npm run dev` |
 | Error de CORS en la consola del navegador | `CORS_ORIGINS` no incluye el origen del frontend | Añade el origen (p. ej. `http://localhost:5173`) y reinicia el backend |
 | Te devuelve siempre al login | Sesión cerrada o abierta en otro navegador (401) | Inicia sesión de nuevo; solo hay una sesión activa por usuario |
 | «Cuenta desactivada. Contacta con un administrador» al iniciar sesión (403) | Un administrador desactivó la cuenta | Pide a un administrador que la active desde **Administración** |
-| No aparece el botón **Administración** | La cuenta no tiene rol `admin`, o la sesión se abrió antes de asignarlo | Asigna el rol con `python backend/scripts/crear_admin.py usuario`, cierra sesión y vuelve a entrar |
+| No aparece el botón **Administración** | La cuenta no tiene rol `admin`, o la sesión se abrió antes de asignarlo | Regístrate con el tipo de cuenta Administrador, o pide a un administrador que cambie tu rol; después cierra sesión y vuelve a entrar |
 | `403` en `/api/admin/...` | La cuenta no es administradora | Usa una cuenta con rol `admin` |
 | Pantalla en blanco tras iniciar sesión | Error de ejecución del frontend; Vite no recogió un cambio (frecuente en WSL con OneDrive) | Abre la consola del navegador (F12), reinicia `npm run dev` y recarga con Ctrl + Shift + R |
 | «El servicio de IA no está disponible por un problema de configuración» | Falta `GROQ_API_KEY` o no es válida. No afecta al login, a los roles ni al historial | Revisa la clave en `.env` (sección 3) y reinicia el backend |
@@ -661,7 +723,7 @@ Validación: `backend/tests/test_documents_solo_lectura.py`.
 
 Las consultas fallidas no se guardan en el historial, para permitir reintentos sin duplicados, y sí se registran en el registro de auditoría con su estado y código de error. Detalle en la [sección 13](#13-registro-de-auditoría-de-consultas).
 
-Validación: `backend/tests/test_chat_registro.py` y `backend/tests/test_registro.py`.
+Validación: `backend/tests/api/test_chat_audit.py` y `backend/tests/unit/test_audit_log.py`.
 
 ### Autenticación, roles e historial personalizado (tarea 8)
 
@@ -675,7 +737,7 @@ Validación: `backend/tests/test_chat_registro.py` y `backend/tests/test_registr
 | Roles administrador y usuario | Hecho: `role` y `active` en la tabla `users`, panel **Administración** y rutas `/api/admin/users` | [Sección 7](#roles-y-administración-de-cuentas) |
 | Persistencia tras reiniciar o actualizar | Hecho en ejecución local: `thermodrive_app.db` no se borra y se migra sola | [Sección 9](#9-actualizar-la-aplicación-conservando-los-datos) |
 | Compatibilidad con Docker | Hecho: `docker-compose.yml` guarda `thermodrive_app.db` en el volumen `app_data` (`APP_DB_NAME=/app/data/thermodrive_app.db`) | [Sección 8](#8-ejecución-con-docker) |
-| Pruebas con diferentes cuentas | Hecho: 8 pruebas automáticas y comprobación manual en el navegador con varias cuentas (administrador y usuarios), verificando que cada una ve solo su historial | `backend/tests/test_auth_roles.py` |
+| Pruebas con diferentes cuentas | Hecho: 10 pruebas automáticas y comprobación manual en el navegador con varias cuentas (administrador y usuarios), verificando que cada una ve solo su historial | `backend/tests/api/test_auth_roles.py` |
 
 Decisiones de alcance:
 

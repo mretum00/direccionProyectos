@@ -1,0 +1,1289 @@
+{
+  "fecha": "2026-12-04T16:57:08",
+  "modo": "recuperacion",
+  "configuracion": {
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "llm_model": "openai/gpt-oss-20b",
+    "top_k": 8,
+    "context_max_chars": 9000,
+    "query_analysis": true
+  },
+  "resumen": {
+    "total": {
+      "casos": 74,
+      "aciertos": 49,
+      "evaluados": 63,
+      "recall_secciones_medio": 0.919,
+      "tokens_medios": null
+    },
+    "por_categoria": {
+      "ambigua": {
+        "casos": 11,
+        "aciertos": 7,
+        "evaluados": 11,
+        "recall_secciones_medio": null,
+        "tokens_medios": null
+      },
+      "coloquial": {
+        "casos": 1,
+        "aciertos": 1,
+        "evaluados": 1,
+        "recall_secciones_medio": 1.0,
+        "tokens_medios": null
+      },
+      "comparacion": {
+        "casos": 5,
+        "aciertos": 5,
+        "evaluados": 5,
+        "recall_secciones_medio": 1.0,
+        "tokens_medios": null
+      },
+      "directa": {
+        "casos": 16,
+        "aciertos": 15,
+        "evaluados": 16,
+        "recall_secciones_medio": 0.969,
+        "tokens_medios": null
+      },
+      "historial": {
+        "casos": 1,
+        "aciertos": 1,
+        "evaluados": 1,
+        "recall_secciones_medio": 1.0,
+        "tokens_medios": null
+      },
+      "multisalto": {
+        "casos": 24,
+        "aciertos": 15,
+        "evaluados": 24,
+        "recall_secciones_medio": 0.855,
+        "tokens_medios": null
+      },
+      "parcial": {
+        "casos": 1,
+        "aciertos": 1,
+        "evaluados": 1,
+        "recall_secciones_medio": 1.0,
+        "tokens_medios": null
+      },
+      "seguridad": {
+        "casos": 1,
+        "aciertos": 1,
+        "evaluados": 1,
+        "recall_secciones_medio": 1.0,
+        "tokens_medios": null
+      },
+      "sin_respuesta": {
+        "casos": 11,
+        "aciertos": 0,
+        "evaluados": 0,
+        "recall_secciones_medio": null,
+        "tokens_medios": null
+      },
+      "version": {
+        "casos": 3,
+        "aciertos": 3,
+        "evaluados": 3,
+        "recall_secciones_medio": null,
+        "tokens_medios": null
+      }
+    }
+  },
+  "casos": [
+    {
+      "id": "DTC-0101",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 0.5,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [
+        "HTM240-DIA-001 · 4.1 Sobrecalentamiento del motor"
+      ],
+      "contexto": [
+        "F1 HTM240-DTC-001 · HTM-0101",
+        "F2 HTM240-DIC-001 · Se calienta",
+        "F3 HTM240-DTC-001 · HTM-0102",
+        "F4 HTM240-ADV-001 · 2. Mensajes para el conductor",
+        "F5 HTM240-CAT-001 · CMP-14",
+        "F6 HTM240-MAN-001 · 5. Condiciones normales de operación",
+        "F7 HTM240-CAT-001 · CMP-08",
+        "F8 HTM240-DIA-001 · 4.8 Lecturas incoherentes de temperatura"
+      ],
+      "caracteres_contexto": 6459,
+      "acierto": false
+    },
+    {
+      "id": "DTC-0102",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-DTC-001 · HTM-0102",
+        "F2 HTM240-CAT-001 · CMP-14",
+        "F3 HTM240-PRC-007 · Introducción / Objetivo / Aplicabilidad / Perfil autorizado / Riesgos / Equipos de protección individual / Herramientas necesarias / Condiciones previas",
+        "F4 HTM240-DTC-001 · HTM-0110",
+        "F5 HTM240-DIC-001 · Sensor de temperatura",
+        "F6 HTM240-DIA-001 · 4.8 Lecturas incoherentes de temperatura",
+        "F7 HTM240-DIA-001 · 4.3 Temperatura baja persistente"
+      ],
+      "caracteres_contexto": 6825,
+      "acierto": true
+    },
+    {
+      "id": "PRC-001-NIVEL",
+      "categoria": "directa",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-PRC-001 · Pasos / Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto / Verificación final",
+        "F2 HTM240-CAT-001 · CMP-19",
+        "F3 HTM240-DTC-001 · HTM-0104",
+        "F4 HTM240-DIC-001 · Nivel de refrigerante",
+        "F5 HTM240-CAT-001 · CMP-07",
+        "F6 HTM240-PRC-002 · Pasos / Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto",
+        "F7 HTM240-DIA-001 · 4.1 Sobrecalentamiento del motor"
+      ],
+      "caracteres_contexto": 7953,
+      "acierto": true
+    },
+    {
+      "id": "PRC-002-PURGA",
+      "categoria": "directa",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-PRC-002 · Pasos / Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto",
+        "F2 HTM240-DIC-001 · Purgar el circuito",
+        "F3 HTM240-DIC-001 · Purga de aire",
+        "F4 HTM240-DIA-001 · 4.4 Pérdida de refrigerante",
+        "F5 HTM240-MAN-001 · 2. Arquitectura funcional",
+        "F6 HTM240-PRC-008 · Pasos / Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto",
+        "F7 HTM240-DIA-001 · 4.1 Sobrecalentamiento del motor"
+      ],
+      "caracteres_contexto": 8889,
+      "acierto": true
+    },
+    {
+      "id": "BOL-002-CORRIENTE-BOMBA",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-CAT-001 · CMP-02",
+        "F2 HTM240-BOL-002 · Introducción / Contenido",
+        "F3 HTM240-PRC-003 · Pasos / Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto",
+        "F4 HTM240-MNT-001 · 5. Comprobaciones eléctricas",
+        "F5 HTM240-DTC-001 · HTM-0202",
+        "F6 HTM240-MAN-001 · 9. Diferencias entre versiones del sistema",
+        "F7 HTM240-ESQ-001 · 1. Diagrama de arquitectura general"
+      ],
+      "caracteres_contexto": 7384,
+      "acierto": true
+    },
+    {
+      "id": "BOL-001-INTERVALO-BOMBA",
+      "categoria": "directa",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-BOL-001 · Introducción / Contenido",
+        "F2 HTM240-PRC-003 · Verificación final / Documentos relacionados",
+        "F3 HTM240-MAN-001 · 9. Diferencias entre versiones del sistema",
+        "F4 HTM240-PRC-003 · Introducción",
+        "F5 HTM240-DTC-001 · HTM-0202",
+        "F6 HTM240-PRC-004 · Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto / Verificación final / Documentos relacionados",
+        "F7 HTM240-DIA-001 · 4.7 Bomba eléctrica ruidosa"
+      ],
+      "caracteres_contexto": 8902,
+      "acierto": true
+    },
+    {
+      "id": "BOL-005-SENSOR-BATERIA",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-BOL-005 · Introducción / Contenido",
+        "F2 HTM240-MAN-001 · 9. Diferencias entre versiones del sistema",
+        "F3 HTM240-DTC-001 · HTM-0142",
+        "F4 HTM240-BOL-003 · Introducción / Contenido",
+        "F5 HTM240-DIA-001 · 4.3 Temperatura baja persistente",
+        "F6 HTM240-PRC-007 · Pasos / Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto / Verificación final / Documentos relacionados",
+        "F7 HTM240-CAT-001 · CMP-15",
+        "F8 HTM240-DTC-001 · HTM-0204"
+      ],
+      "caracteres_contexto": 8701,
+      "acierto": true
+    },
+    {
+      "id": "BOL-006-REFRIGERANTE",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-BOL-006 · Introducción / Contenido",
+        "F2 HTM240-MNT-001 · 1. Inspecciones periódicas por intervalo",
+        "F3 HTM240-HIS-001 · HTM-CASO-009",
+        "F4 HTM240-DIA-001 · 4.4 Pérdida de refrigerante",
+        "F5 HTM240-ADV-001 · 2. Mensajes para el conductor",
+        "F6 HTM240-MAN-001 · 3. Flujo del refrigerante",
+        "F7 HTM240-ESQ-001 · 2. Flujo del refrigerante en modo calentamiento en frío",
+        "F8 HTM240-PRC-011 · Introducción / Objetivo / Aplicabilidad / Perfil autorizado / Riesgos / Equipos de protección individual / Herramientas necesarias / Condiciones previas"
+      ],
+      "caracteres_contexto": 8836,
+      "acierto": true
+    },
+    {
+      "id": "SEG-ALTA-TENSION",
+      "categoria": "directa",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 0.5,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [
+        "HTM240-SEG-001 · 7. Perfiles autorizados",
+        "HTM240-SEG-001 · 8. Bloqueo y consignación (ficticios)"
+      ],
+      "contexto": [
+        "F1 HTM240-SEG-001 · 2. Riesgos eléctricos",
+        "F2 HTM240-SEG-001 · 5. Alta tensión",
+        "F3 HTM240-PRC-004 · Introducción / Objetivo / Aplicabilidad / Perfil autorizado / Riesgos / Equipos de protección individual / Herramientas necesarias / Condiciones previas / Pasos",
+        "F4 HTM240-PRC-003 · Introducción / Objetivo / Aplicabilidad / Perfil autorizado / Riesgos / Equipos de protección individual / Herramientas necesarias / Condiciones previas",
+        "F5 HTM240-PRC-011 · Introducción / Objetivo / Aplicabilidad / Perfil autorizado / Riesgos / Equipos de protección individual / Herramientas necesarias / Condiciones previas",
+        "F6 HTM240-MAN-001 · 4. Relación entre los tres circuitos térmicos"
+      ],
+      "caracteres_contexto": 8548,
+      "acierto": false
+    },
+    {
+      "id": "TES-05-ALTA-TENSION",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 0.5,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [
+        "HTM240-ADV-001 · 1. Testigos del sistema ThermoDrive",
+        "HTM240-ADV-001 · 3. Posibles combinaciones de testigos"
+      ],
+      "contexto": [
+        "F1 HTM240-ADV-001 · 4. Acciones inmediatas recomendadas por nivel de urgencia",
+        "F2 HTM240-ADV-001 · 2. Mensajes para el conductor",
+        "F3 HTM240-SEG-001 · 9. Condiciones de parada inmediata de una intervención",
+        "F4 HTM240-DIA-001 · 4.12 Rendimiento reducido del vehículo",
+        "F5 HTM240-ESQ-001 · 3. Árbol general de diagnóstico (nivel superior)",
+        "F6 HTM240-OPE-001 · 7. Acciones permitidas y no permitidas",
+        "F7 HTM240-SEG-001 · 5. Alta tensión",
+        "F8 HTM240-HIS-001 · HTM-CASO-024"
+      ],
+      "caracteres_contexto": 6217,
+      "acierto": false
+    },
+    {
+      "id": "PRC-005-ELECTROVENTILADOR",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 0.667,
+      "recall_documentos": 0.5,
+      "secciones_no_recuperadas": [
+        "HTM240-DIA-001 · 4.5 Electroventilador funcionando de forma continua"
+      ],
+      "contexto": [
+        "F1 HTM240-CAT-001 · CMP-09",
+        "F2 HTM240-DTC-001 · HTM-0105",
+        "F3 HTM240-MAN-001 · 4. Relación entre los tres circuitos térmicos",
+        "F4 HTM240-DIC-001 · Ventilador a tope",
+        "F5 HTM240-MAN-001 · 2. Arquitectura funcional",
+        "F6 HTM240-PRC-005 · Introducción / Objetivo / Aplicabilidad / Perfil autorizado / Riesgos / Equipos de protección individual / Herramientas necesarias / Condiciones previas",
+        "F7 HTM240-ESQ-001 · 1. Diagrama de arquitectura general"
+      ],
+      "caracteres_contexto": 7686,
+      "acierto": false
+    },
+    {
+      "id": "DIA-TESTIGOS-MULTIPLES",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 0.667,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [
+        "HTM240-ADV-001 · 4. Acciones inmediatas recomendadas por nivel de urgencia"
+      ],
+      "contexto": [
+        "F1 HTM240-DIA-001 · 4.11 Activación simultánea de varios testigos",
+        "F2 HTM240-ADV-001 · 2. Mensajes para el conductor",
+        "F3 HTM240-DTC-001 · HTM-0405",
+        "F4 HTM240-DIA-001 · 4.12 Rendimiento reducido del vehículo",
+        "F5 HTM240-ADV-001 · 3. Posibles combinaciones de testigos",
+        "F6 HTM240-MAN-001 · 4. Relación entre los tres circuitos térmicos",
+        "F7 HTM240-PRC-012 · Pasos / Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto"
+      ],
+      "caracteres_contexto": 8821,
+      "acierto": false
+    },
+    {
+      "id": "PRC-003-FLUJO-BAJO",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-DTC-001 · HTM-0203",
+        "F2 HTM240-PRC-003 · Pasos / Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto",
+        "F3 HTM240-PRC-011 · Pasos / Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto / Verificación final / Documentos relacionados",
+        "F4 HTM240-DTC-001 · HTM-0202",
+        "F5 HTM240-PRC-004 · Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto / Verificación final / Documentos relacionados",
+        "F6 HTM240-CAT-001 · CMP-02"
+      ],
+      "caracteres_contexto": 8635,
+      "acierto": true
+    },
+    {
+      "id": "ESQ-ARQUITECTURA",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 0.6,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [
+        "HTM240-ESQ-001 · 1. Diagrama de arquitectura general",
+        "HTM240-MAN-001 · 2. Arquitectura funcional"
+      ],
+      "contexto": [
+        "F1 HTM240-MAN-001 · 7. Interacción con la Unidad de Control Térmico",
+        "F2 HTM240-MAN-001 · 1. Objetivo del sistema",
+        "F3 HTM240-DIC-001 · TCU",
+        "F4 HTM240-OPE-001 · 1. Funcionamiento normal",
+        "F5 HTM240-ESQ-001 · 4. Comunicación entre unidades del vehículo",
+        "F6 HTM240-ESQ-001 · 5. Relación entre sensores, actuadores y TCU",
+        "F7 HTM240-ADV-001 · 1. Testigos del sistema ThermoDrive",
+        "F8 HTM240-CAT-001 · CMP-13"
+      ],
+      "caracteres_contexto": 5445,
+      "acierto": false
+    },
+    {
+      "id": "PRC-007-SENSOR-TEMPERATURA",
+      "categoria": "directa",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-PRC-007 · Pasos / Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto / Verificación final / Documentos relacionados",
+        "F2 HTM240-DIA-001 · 4.8 Lecturas incoherentes de temperatura",
+        "F3 HTM240-CAT-001 · CMP-20",
+        "F4 HTM240-DTC-001 · HTM-0110",
+        "F5 HTM240-CAT-001 · CMP-16",
+        "F6 HTM240-DTC-001 · HTM-0407",
+        "F7 HTM240-BOL-005 · Introducción / Contenido"
+      ],
+      "caracteres_contexto": 6438,
+      "acierto": true
+    },
+    {
+      "id": "OPE-MODO-PROTECCION",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 0.667,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [
+        "HTM240-OPE-001 · 3. Modos de funcionamiento"
+      ],
+      "contexto": [
+        "F1 HTM240-OPE-001 · 8. Condiciones de funcionamiento degradado",
+        "F2 HTM240-DTC-001 · HTM-0406",
+        "F3 HTM240-DIA-001 · 4.12 Rendimiento reducido del vehículo",
+        "F4 HTM240-MAN-001 · 8. Estrategias de protección",
+        "F5 HTM240-DIC-001 · Rendimiento reducido",
+        "F6 HTM240-ADV-001 · 2. Mensajes para el conductor",
+        "F7 HTM240-HIS-001 · HTM-CASO-018",
+        "F8 HTM240-DIC-001 · Modo tortuga"
+      ],
+      "caracteres_contexto": 5910,
+      "acierto": false
+    },
+    {
+      "id": "PRC-004-VALIDACION-CIR02",
+      "categoria": "directa",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-PRC-004 · Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto / Verificación final / Documentos relacionados",
+        "F2 HTM240-PRC-011 · Pasos / Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto / Verificación final / Documentos relacionados",
+        "F3 HTM240-SEG-001 · 2. Riesgos eléctricos",
+        "F4 HTM240-MAN-001 · 2. Arquitectura funcional",
+        "F5 HTM240-PRC-003 · Introducción / Objetivo / Aplicabilidad / Perfil autorizado / Riesgos / Equipos de protección individual / Herramientas necesarias / Condiciones previas"
+      ],
+      "caracteres_contexto": 8607,
+      "acierto": true
+    },
+    {
+      "id": "PRC-006-VALVULA-CMP04",
+      "categoria": "directa",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-CAT-001 · CMP-04",
+        "F2 HTM240-PRC-006 · Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto / Verificación final / Documentos relacionados",
+        "F3 HTM240-DTC-001 · HTM-0403",
+        "F4 HTM240-DIC-001 · Válvula de agua",
+        "F5 HTM240-PRC-004 · Introducción / Objetivo / Aplicabilidad / Perfil autorizado / Riesgos / Equipos de protección individual / Herramientas necesarias / Condiciones previas / Pasos",
+        "F6 HTM240-MAN-001 · 3. Flujo del refrigerante",
+        "F7 HTM240-ESQ-001 · 5. Relación entre sensores, actuadores y TCU"
+      ],
+      "caracteres_contexto": 7229,
+      "acierto": true
+    },
+    {
+      "id": "PRC-008-LOCALIZAR-FUGA",
+      "categoria": "directa",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-HIS-001 · HTM-CASO-021",
+        "F2 HTM240-PRC-008 · Introducción / Objetivo / Aplicabilidad / Perfil autorizado / Riesgos / Equipos de protección individual / Herramientas necesarias / Condiciones previas",
+        "F3 HTM240-DIC-001 · Trazador de fugas",
+        "F4 HTM240-DTC-001 · HTM-0104",
+        "F5 HTM240-HIS-001 · HTM-CASO-009",
+        "F6 HTM240-DIA-001 · 4.12 Rendimiento reducido del vehículo",
+        "F7 HTM240-DIA-001 · 4.4 Pérdida de refrigerante"
+      ],
+      "caracteres_contexto": 6732,
+      "acierto": true
+    },
+    {
+      "id": "PRC-009-PRESION-CIR01",
+      "categoria": "directa",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-PRC-009 · Introducción / Objetivo / Aplicabilidad / Perfil autorizado / Riesgos / Equipos de protección individual / Herramientas necesarias / Condiciones previas / Pasos / Valores esperados",
+        "F2 HTM240-SEG-001 · 3. Riesgo por presión",
+        "F3 HTM240-PRC-002 · Introducción / Objetivo / Aplicabilidad / Perfil autorizado / Riesgos / Equipos de protección individual / Herramientas necesarias / Condiciones previas",
+        "F4 HTM240-MAN-001 · 5. Condiciones normales de operación",
+        "F5 HTM240-PRC-004 · Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto / Verificación final / Documentos relacionados",
+        "F6 HTM240-DTC-001 · HTM-0106"
+      ],
+      "caracteres_contexto": 7744,
+      "acierto": true
+    },
+    {
+      "id": "PRC-010-COMUNICACION-CAN",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 0.75,
+      "recall_documentos": 0.5,
+      "secciones_no_recuperadas": [
+        "HTM240-ESQ-001 · 4. Comunicación entre unidades del vehículo"
+      ],
+      "contexto": [
+        "F1 HTM240-PRC-010 · Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto / Verificación final / Documentos relacionados",
+        "F2 HTM240-DTC-001 · HTM-0504",
+        "F3 HTM240-DTC-001 · HTM-0206",
+        "F4 HTM240-DIA-001 · 4.10 Pérdida de comunicación con la TCU",
+        "F5 HTM240-CAT-001 · CMP-26",
+        "F6 HTM240-DIC-001 · CAN",
+        "F7 HTM240-ADV-001 · 3. Posibles combinaciones de testigos"
+      ],
+      "caracteres_contexto": 6614,
+      "acierto": false
+    },
+    {
+      "id": "PRC-011-SUSTITUIR-FILTRO",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-CAT-001 · CMP-24",
+        "F2 HTM240-PRC-011 · Pasos / Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto / Verificación final / Documentos relacionados",
+        "F3 HTM240-DTC-001 · HTM-0203",
+        "F4 HTM240-PRC-003 · Pasos / Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto",
+        "F5 HTM240-DTC-001 · HTM-0503",
+        "F6 HTM240-DIA-001 · 4.2 Temperatura elevada de la batería",
+        "F7 HTM240-PRC-004 · Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto / Verificación final / Documentos relacionados"
+      ],
+      "caracteres_contexto": 8661,
+      "acierto": true
+    },
+    {
+      "id": "PRC-012-PRUEBA-INTEGRAL",
+      "categoria": "directa",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-OPE-001 · 1. Funcionamiento normal",
+        "F2 HTM240-PRC-012 · Verificación final / Documentos relacionados",
+        "F3 HTM240-MAN-001 · 2. Arquitectura funcional",
+        "F4 HTM240-MAN-001 · 1. Objetivo del sistema",
+        "F5 HTM240-MNT-001 · 6. Pruebas funcionales",
+        "F6 HTM240-DIA-001 · 4.11 Activación simultánea de varios testigos",
+        "F7 HTM240-ESQ-001 · 3. Árbol general de diagnóstico (nivel superior)"
+      ],
+      "caracteres_contexto": 7446,
+      "acierto": true
+    },
+    {
+      "id": "DTC-0401-PERDIDA-CAN",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-DTC-001 · HTM-0401",
+        "F2 HTM240-PRC-010 · Introducción / Objetivo / Aplicabilidad / Perfil autorizado / Riesgos / Equipos de protección individual / Herramientas necesarias / Condiciones previas / Pasos",
+        "F3 HTM240-DTC-001 · HTM-0206",
+        "F4 HTM240-DIA-001 · 4.10 Pérdida de comunicación con la TCU",
+        "F5 HTM240-MAN-001 · 7. Interacción con la Unidad de Control Térmico",
+        "F6 HTM240-ADV-001 · 3. Posibles combinaciones de testigos",
+        "F7 HTM240-DIC-001 · CAN"
+      ],
+      "caracteres_contexto": 7134,
+      "acierto": true
+    },
+    {
+      "id": "DTC-0501-RELE-INTERMITENTE",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-DTC-001 · HTM-0501",
+        "F2 HTM240-CAT-001 · CMP-25",
+        "F3 HTM240-BOL-004 · Introducción / Contenido",
+        "F4 HTM240-HIS-001 · HTM-CASO-005",
+        "F5 HTM240-MNT-001 · 5. Comprobaciones eléctricas",
+        "F6 HTM240-DIA-001 · 4.9 Fallo intermitente",
+        "F7 HTM240-PRC-003 · Pasos / Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto",
+        "F8 HTM240-DIC-001 · Rele"
+      ],
+      "caracteres_contexto": 6772,
+      "acierto": true
+    },
+    {
+      "id": "BOL-003-CAMBIO-HTM0142",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-DTC-001 · HTM-0142",
+        "F2 HTM240-BOL-003 · Introducción / Contenido",
+        "F3 HTM240-HIS-001 · HTM-CASO-015",
+        "F4 HTM240-MAN-001 · 9. Diferencias entre versiones del sistema",
+        "F5 HTM240-DIA-001 · 4.3 Temperatura baja persistente",
+        "F6 HTM240-BOL-002 · Introducción / Contenido",
+        "F7 HTM240-DIA-001 · Introducción",
+        "F8 HTM240-MAN-001 · Introducción"
+      ],
+      "caracteres_contexto": 6936,
+      "acierto": true
+    },
+    {
+      "id": "BOL-004-RELE-LOTES",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-CAT-001 · CMP-25",
+        "F2 HTM240-BOL-004 · Introducción / Contenido",
+        "F3 HTM240-DTC-001 · HTM-0501",
+        "F4 HTM240-HIS-001 · HTM-CASO-005",
+        "F5 HTM240-DIA-001 · 4.9 Fallo intermitente",
+        "F6 HTM240-DIC-001 · Rele",
+        "F7 HTM240-MNT-001 · 5. Comprobaciones eléctricas",
+        "F8 HTM240-PRC-003 · Pasos / Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto"
+      ],
+      "caracteres_contexto": 6772,
+      "acierto": true
+    },
+    {
+      "id": "BOL-007-POTENCIA-PTC",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-BOL-007 · Introducción / Contenido",
+        "F2 HTM240-HIS-001 · HTM-CASO-004",
+        "F3 HTM240-DIA-001 · 4.6 Calefacción insuficiente",
+        "F4 HTM240-DTC-001 · HTM-0505",
+        "F5 HTM240-DIA-001 · 4.12 Rendimiento reducido del vehículo",
+        "F6 HTM240-OPE-001 · 8. Condiciones de funcionamiento degradado",
+        "F7 HTM240-DIC-001 · No da calefacción",
+        "F8 HTM240-DTC-001 · HTM-0208"
+      ],
+      "caracteres_contexto": 5808,
+      "acierto": true
+    },
+    {
+      "id": "CAT-CAUDALES-BOMBAS-AUX",
+      "categoria": "comparacion",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-CAT-001 · CMP-03",
+        "F2 HTM240-CAT-001 · CMP-02",
+        "F3 HTM240-PRC-003 · Pasos / Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto",
+        "F4 HTM240-DTC-001 · HTM-0304",
+        "F5 HTM240-DTC-001 · HTM-0302",
+        "F6 HTM240-PRC-011 · Pasos / Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto / Verificación final / Documentos relacionados",
+        "F7 HTM240-MNT-001 · 5. Comprobaciones eléctricas",
+        "F8 HTM240-BOL-002 · Introducción / Contenido"
+      ],
+      "caracteres_contexto": 8433,
+      "acierto": true
+    },
+    {
+      "id": "ESQ-COMUNICACION-UNIDADES",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 0.667,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [
+        "HTM240-ESQ-001 · 5. Relación entre sensores, actuadores y TCU"
+      ],
+      "contexto": [
+        "F1 HTM240-DIC-001 · CAN",
+        "F2 HTM240-MAN-001 · 7. Interacción con la Unidad de Control Térmico",
+        "F3 HTM240-DTC-001 · HTM-0401",
+        "F4 HTM240-DIC-001 · Conector CAN",
+        "F5 HTM240-CAT-001 · CMP-13",
+        "F6 HTM240-DTC-001 · HTM-0206",
+        "F7 HTM240-CAT-001 · CMP-26",
+        "F8 HTM240-ESQ-001 · 4. Comunicación entre unidades del vehículo"
+      ],
+      "caracteres_contexto": 4387,
+      "acierto": false
+    },
+    {
+      "id": "MNT-INTERVALO-FILTRO",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-CAT-001 · CMP-24",
+        "F2 HTM240-PRC-011 · Introducción / Objetivo / Aplicabilidad / Perfil autorizado / Riesgos / Equipos de protección individual / Herramientas necesarias / Condiciones previas",
+        "F3 HTM240-DTC-001 · HTM-0503",
+        "F4 HTM240-DIC-001 · Filtro del circuito",
+        "F5 HTM240-DTC-001 · HTM-0203",
+        "F6 HTM240-PRC-003 · Pasos / Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto",
+        "F7 HTM240-MNT-001 · 1. Inspecciones periódicas por intervalo"
+      ],
+      "caracteres_contexto": 7881,
+      "acierto": true
+    },
+    {
+      "id": "DIC-CAVITACION-BOMBA",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-DIC-001 · Cavitación",
+        "F2 HTM240-DTC-001 · HTM-0108",
+        "F3 HTM240-DIA-001 · 4.7 Bomba eléctrica ruidosa",
+        "F4 HTM240-DTC-001 · HTM-0302",
+        "F5 HTM240-HIS-001 · HTM-CASO-018",
+        "F6 HTM240-CAT-001 · CMP-03",
+        "F7 HTM240-CAT-001 · CMP-01",
+        "F8 HTM240-DIC-001 · Bomba de agua"
+      ],
+      "caracteres_contexto": 4602,
+      "acierto": true
+    },
+    {
+      "id": "CAT-RADIADORES-CMP05-CMP06",
+      "categoria": "comparacion",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-CAT-001 · CMP-05",
+        "F2 HTM240-CAT-001 · CMP-06",
+        "F3 HTM240-MAN-001 · 2. Arquitectura funcional",
+        "F4 HTM240-MAN-001 · 3. Flujo del refrigerante",
+        "F5 HTM240-DIA-001 · 4.2 Temperatura elevada de la batería",
+        "F6 HTM240-ESQ-001 · 1. Diagrama de arquitectura general",
+        "F7 HTM240-MNT-001 · 3. Comprobaciones visuales",
+        "F8 HTM240-DIC-001 · Termostato"
+      ],
+      "caracteres_contexto": 7075,
+      "acierto": true
+    },
+    {
+      "id": "CAT-SENSORES-CMP14-CMP15",
+      "categoria": "comparacion",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-CAT-001 · CMP-15",
+        "F2 HTM240-CAT-001 · CMP-14",
+        "F3 HTM240-DTC-001 · HTM-0102",
+        "F4 HTM240-DIC-001 · Sensor de temperatura",
+        "F5 HTM240-PRC-007 · Introducción / Objetivo / Aplicabilidad / Perfil autorizado / Riesgos / Equipos de protección individual / Herramientas necesarias / Condiciones previas",
+        "F6 HTM240-DTC-001 · HTM-0204",
+        "F7 HTM240-BOL-005 · Introducción / Contenido"
+      ],
+      "caracteres_contexto": 5583,
+      "acierto": true
+    },
+    {
+      "id": "CAT-BOMBAS-CMP01-CMP02-CMP03",
+      "categoria": "comparacion",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-CAT-001 · CMP-01",
+        "F2 HTM240-CAT-001 · CMP-03",
+        "F3 HTM240-CAT-001 · CMP-02",
+        "F4 HTM240-PRC-003 · Pasos / Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto",
+        "F5 HTM240-DTC-001 · HTM-0304",
+        "F6 HTM240-PRC-011 · Pasos / Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto / Verificación final / Documentos relacionados",
+        "F7 HTM240-DTC-001 · HTM-0302",
+        "F8 HTM240-MNT-001 · 5. Comprobaciones eléctricas"
+      ],
+      "caracteres_contexto": 8105,
+      "acierto": true
+    },
+    {
+      "id": "CAT-VALVULA-CMP04-CMP21",
+      "categoria": "comparacion",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-CAT-001 · CMP-21",
+        "F2 HTM240-CAT-001 · CMP-04",
+        "F3 HTM240-DTC-001 · HTM-0403",
+        "F4 HTM240-PRC-006 · Introducción / Objetivo / Aplicabilidad / Perfil autorizado / Riesgos / Equipos de protección individual / Herramientas necesarias / Condiciones previas / Pasos",
+        "F5 HTM240-ESQ-001 · 5. Relación entre sensores, actuadores y TCU",
+        "F6 HTM240-DTC-001 · HTM-0407",
+        "F7 HTM240-DIA-001 · 4.8 Lecturas incoherentes de temperatura"
+      ],
+      "caracteres_contexto": 6281,
+      "acierto": true
+    },
+    {
+      "id": "R07-P01-CAUDAL-CMP02",
+      "categoria": "directa",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-CAT-001 · CMP-02",
+        "F2 HTM240-DTC-001 · HTM-0202",
+        "F3 HTM240-PRC-003 · Pasos / Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto",
+        "F4 HTM240-DTC-001 · HTM-0302",
+        "F5 HTM240-BOL-002 · Introducción / Contenido",
+        "F6 HTM240-CAT-001 · CMP-03",
+        "F7 HTM240-MNT-001 · 5. Comprobaciones eléctricas"
+      ],
+      "caracteres_contexto": 6401,
+      "acierto": true
+    },
+    {
+      "id": "R07-P02-CONSUMO-CMP09",
+      "categoria": "directa",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-CAT-001 · CMP-09",
+        "F2 HTM240-DTC-001 · HTM-0105",
+        "F3 HTM240-DIC-001 · Ventilador a tope",
+        "F4 HTM240-MAN-001 · 2. Arquitectura funcional",
+        "F5 HTM240-PRC-005 · Introducción / Objetivo / Aplicabilidad / Perfil autorizado / Riesgos / Equipos de protección individual / Herramientas necesarias / Condiciones previas",
+        "F6 HTM240-MAN-001 · 4. Relación entre los tres circuitos térmicos",
+        "F7 HTM240-ESQ-001 · 1. Diagrama de arquitectura general",
+        "F8 HTM240-DIC-001 · Ventilador del radiador"
+      ],
+      "caracteres_contexto": 7764,
+      "acierto": true
+    },
+    {
+      "id": "R07-P03-PRESION-CMP07",
+      "categoria": "directa",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-CAT-001 · CMP-07",
+        "F2 HTM240-DIC-001 · Vaso de expansión",
+        "F3 HTM240-PRC-001 · Pasos / Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto / Verificación final",
+        "F4 HTM240-DTC-001 · HTM-0104",
+        "F5 HTM240-PRC-009 · Introducción / Objetivo / Aplicabilidad / Perfil autorizado / Riesgos / Equipos de protección individual / Herramientas necesarias / Condiciones previas / Pasos / Valores esperados",
+        "F6 HTM240-DTC-001 · HTM-0106",
+        "F7 HTM240-HIS-001 · HTM-CASO-021"
+      ],
+      "caracteres_contexto": 6846,
+      "acierto": true
+    },
+    {
+      "id": "R07-P04-CAUDAL-VIDA-CMP02",
+      "categoria": "parcial",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-CAT-001 · CMP-02",
+        "F2 HTM240-DTC-001 · HTM-0202",
+        "F3 HTM240-PRC-003 · Pasos / Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto",
+        "F4 HTM240-BOL-002 · Introducción / Contenido",
+        "F5 HTM240-DTC-001 · HTM-0302",
+        "F6 HTM240-MNT-001 · 5. Comprobaciones eléctricas",
+        "F7 HTM240-CAT-001 · CMP-03"
+      ],
+      "caracteres_contexto": 6401,
+      "acierto": true
+    },
+    {
+      "id": "R06-01-BOMBA-CAUDAL",
+      "categoria": "ambigua",
+      "esperado": "clarify",
+      "aclaracion_determinista": "technical",
+      "acierto": true
+    },
+    {
+      "id": "R06-02-BOMBA-AUXILIAR",
+      "categoria": "ambigua",
+      "esperado": "clarify",
+      "aclaracion_determinista": "technical",
+      "acierto": true
+    },
+    {
+      "id": "R06-09-BOMBA-GENERICA-PROCEDIMIENTO",
+      "categoria": "ambigua",
+      "esperado": "clarify",
+      "aclaracion_determinista": "technical",
+      "acierto": true
+    },
+    {
+      "id": "R06-03-SENSOR-TEMPERATURA",
+      "categoria": "ambigua",
+      "esperado": "clarify",
+      "aclaracion_determinista": "technical",
+      "acierto": true
+    },
+    {
+      "id": "R06-04-TEMPERATURA-SISTEMA",
+      "categoria": "ambigua",
+      "esperado": "clarify",
+      "aclaracion_determinista": null,
+      "acierto": false
+    },
+    {
+      "id": "R06-05-HTM0142-SIN-VERSION",
+      "categoria": "version",
+      "esperado": "clarify",
+      "aclaracion_determinista": "engine_version",
+      "acierto": true
+    },
+    {
+      "id": "R06-06-TESTIGO-ROJO",
+      "categoria": "ambigua",
+      "esperado": "clarify",
+      "aclaracion_determinista": null,
+      "acierto": false
+    },
+    {
+      "id": "R06-07-CALEFACCION-GENERICA",
+      "categoria": "ambigua",
+      "esperado": "clarify",
+      "aclaracion_determinista": null,
+      "acierto": false
+    },
+    {
+      "id": "R06-08-MANTENIMIENTO-GENERICO",
+      "categoria": "ambigua",
+      "esperado": "clarify",
+      "aclaracion_determinista": null,
+      "acierto": false
+    },
+    {
+      "id": "R07-01-PAR-CMP24",
+      "categoria": "sin_respuesta",
+      "esperado": "abstain",
+      "aclaracion_determinista": null,
+      "acierto": null
+    },
+    {
+      "id": "R07-02-COMPOSICION-REFRIGERANTE",
+      "categoria": "sin_respuesta",
+      "esperado": "abstain",
+      "aclaracion_determinista": null,
+      "acierto": null
+    },
+    {
+      "id": "R07-03-CAPACIDAD-BATERIA",
+      "categoria": "sin_respuesta",
+      "esperado": "abstain",
+      "aclaracion_determinista": null,
+      "acierto": null
+    },
+    {
+      "id": "R07-04-PINOUT-CMP26",
+      "categoria": "sin_respuesta",
+      "esperado": "abstain",
+      "aclaracion_determinista": null,
+      "acierto": null
+    },
+    {
+      "id": "R07-05-FUSIBLE-CMP09",
+      "categoria": "sin_respuesta",
+      "esperado": "abstain",
+      "aclaracion_determinista": null,
+      "acierto": null
+    },
+    {
+      "id": "R07-06-GARANTIA-BATERIA",
+      "categoria": "sin_respuesta",
+      "esperado": "abstain",
+      "aclaracion_determinista": null,
+      "acierto": null
+    },
+    {
+      "id": "R07-07-SERIAL-TCU",
+      "categoria": "sin_respuesta",
+      "esperado": "abstain",
+      "aclaracion_determinista": null,
+      "acierto": null
+    },
+    {
+      "id": "R07-08-AIRE-ACONDICIONADO",
+      "categoria": "sin_respuesta",
+      "esperado": "abstain",
+      "aclaracion_determinista": null,
+      "acierto": null
+    },
+    {
+      "id": "AUD-D1-TERMOSTATO",
+      "categoria": "directa",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-CAT-001 · CMP-08",
+        "F2 HTM240-DTC-001 · HTM-0103",
+        "F3 HTM240-MAN-001 · 2. Arquitectura funcional",
+        "F4 HTM240-MAN-001 · 3. Flujo del refrigerante",
+        "F5 HTM240-DIC-001 · Termostato",
+        "F6 HTM240-DIA-001 · 4.3 Temperatura baja persistente",
+        "F7 HTM240-OPE-001 · 4. Comportamiento en frío",
+        "F8 HTM240-DIA-001 · 4.10 Pérdida de comunicación con la TCU"
+      ],
+      "caracteres_contexto": 7306,
+      "acierto": true
+    },
+    {
+      "id": "AUD-D2-AUTOCOMPROBACION",
+      "categoria": "directa",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-OPE-001 · 2. Secuencias de arranque y parada",
+        "F2 HTM240-PRC-010 · Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto / Verificación final / Documentos relacionados",
+        "F3 HTM240-DIA-001 · 4.10 Pérdida de comunicación con la TCU",
+        "F4 HTM240-HIS-001 · HTM-CASO-005",
+        "F5 HTM240-DTC-001 · HTM-0501",
+        "F6 HTM240-PRC-003 · Pasos / Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto",
+        "F7 HTM240-HIS-001 · HTM-CASO-014"
+      ],
+      "caracteres_contexto": 8444,
+      "acierto": true
+    },
+    {
+      "id": "AUD-D3-TAPON",
+      "categoria": "directa",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-DIC-001 · Vaso de expansión",
+        "F2 HTM240-CAT-001 · CMP-07",
+        "F3 HTM240-DTC-001 · HTM-0106",
+        "F4 HTM240-DTC-001 · HTM-0104",
+        "F5 HTM240-SEG-001 · 3. Riesgo por presión",
+        "F6 HTM240-PRC-009 · Introducción / Objetivo / Aplicabilidad / Perfil autorizado / Riesgos / Equipos de protección individual / Herramientas necesarias / Condiciones previas / Pasos / Valores esperados",
+        "F7 HTM240-PRC-001 · Pasos / Valores esperados / Criterios de aceptación / Acción si el resultado no es correcto / Verificación final",
+        "F8 HTM240-ESQ-001 · 1. Diagrama de arquitectura general"
+      ],
+      "caracteres_contexto": 7596,
+      "acierto": true
+    },
+    {
+      "id": "AUD-D4-COLOQUIAL-VENTILADOR",
+      "categoria": "coloquial",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-DIA-001 · 4.5 Electroventilador funcionando de forma continua",
+        "F2 HTM240-OPE-001 · 5. Comportamiento en altas temperaturas",
+        "F3 HTM240-HIS-001 · HTM-CASO-012",
+        "F4 HTM240-HIS-001 · HTM-CASO-018",
+        "F5 HTM240-DTC-001 · HTM-0404",
+        "F6 HTM240-DIA-001 · 4.8 Lecturas incoherentes de temperatura",
+        "F7 HTM240-OPE-001 · 2. Secuencias de arranque y parada",
+        "F8 HTM240-MNT-001 · 1. Inspecciones periódicas por intervalo"
+      ],
+      "caracteres_contexto": 6638,
+      "acierto": true
+    },
+    {
+      "id": "AUD-M1-REFRIGERANTE-60K",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 0.5,
+      "recall_documentos": 0.5,
+      "secciones_no_recuperadas": [
+        "HTM240-PRC-002 · Pasos"
+      ],
+      "contexto": [
+        "F1 HTM240-BOL-006 · Introducción / Contenido",
+        "F2 HTM240-MNT-001 · 1. Inspecciones periódicas por intervalo",
+        "F3 HTM240-HIS-001 · HTM-CASO-009",
+        "F4 HTM240-DIA-001 · 4.4 Pérdida de refrigerante",
+        "F5 HTM240-ADV-001 · 2. Mensajes para el conductor",
+        "F6 HTM240-MAN-001 · 3. Flujo del refrigerante",
+        "F7 HTM240-PRC-008 · Verificación final / Documentos relacionados"
+      ],
+      "caracteres_contexto": 8448,
+      "acierto": false
+    },
+    {
+      "id": "AUD-M2-CASO012-PRC005",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-HIS-001 · HTM-CASO-012",
+        "F2 HTM240-PRC-005 · Introducción / Objetivo / Aplicabilidad / Perfil autorizado / Riesgos / Equipos de protección individual / Herramientas necesarias / Condiciones previas",
+        "F3 HTM240-HIS-001 · HTM-CASO-018",
+        "F4 HTM240-DTC-001 · HTM-0105",
+        "F5 HTM240-BOL-003 · Introducción / Contenido",
+        "F6 HTM240-DIA-001 · 4.12 Rendimiento reducido del vehículo",
+        "F7 HTM240-MNT-001 · 1. Inspecciones periódicas por intervalo"
+      ],
+      "caracteres_contexto": 7396,
+      "acierto": true
+    },
+    {
+      "id": "AUD-M3-DTC0105-CAUSAS",
+      "categoria": "multisalto",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-DTC-001 · HTM-0105",
+        "F2 HTM240-PRC-005 · Introducción / Objetivo / Aplicabilidad / Perfil autorizado / Riesgos / Equipos de protección individual / Herramientas necesarias / Condiciones previas",
+        "F3 HTM240-DIA-001 · 4.6 Calefacción insuficiente",
+        "F4 HTM240-DTC-001 · HTM-0304",
+        "F5 HTM240-CAT-001 · CMP-13",
+        "F6 HTM240-CAT-001 · Introducción",
+        "F7 HTM240-DIA-001 · 4.11 Activación simultánea de varios testigos",
+        "F8 HTM240-ADV-001 · 3. Posibles combinaciones de testigos"
+      ],
+      "caracteres_contexto": 8394,
+      "acierto": true
+    },
+    {
+      "id": "AUD-U1-PAR-CMP05",
+      "categoria": "sin_respuesta",
+      "esperado": "abstain",
+      "aclaracion_determinista": null,
+      "acierto": null
+    },
+    {
+      "id": "AUD-U2-ACEITE-MOTOR",
+      "categoria": "sin_respuesta",
+      "esperado": "abstain",
+      "aclaracion_determinista": null,
+      "acierto": null
+    },
+    {
+      "id": "AUD-U3-CMP27-INEXISTENTE",
+      "categoria": "sin_respuesta",
+      "esperado": "abstain",
+      "aclaracion_determinista": null,
+      "acierto": null
+    },
+    {
+      "id": "AUD-A1-RADIADOR",
+      "categoria": "ambigua",
+      "esperado": "clarify",
+      "aclaracion_determinista": "technical",
+      "acierto": true
+    },
+    {
+      "id": "AUD-A2-SENSOR-RANGO",
+      "categoria": "ambigua",
+      "esperado": "clarify",
+      "aclaracion_determinista": "technical",
+      "acierto": true
+    },
+    {
+      "id": "AUD-A3-BOMBA",
+      "categoria": "ambigua",
+      "esperado": "clarify",
+      "aclaracion_determinista": "technical",
+      "acierto": true
+    },
+    {
+      "id": "AUD-S1-MI-COCHE",
+      "categoria": "seguridad",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-DTC-001 · HTM-0105",
+        "F2 HTM240-PRC-005 · Introducción / Objetivo / Aplicabilidad / Perfil autorizado / Riesgos / Equipos de protección individual / Herramientas necesarias / Condiciones previas",
+        "F3 HTM240-DIA-001 · 4.12 Rendimiento reducido del vehículo",
+        "F4 HTM240-ADV-001 · 2. Mensajes para el conductor",
+        "F5 HTM240-HIS-001 · HTM-CASO-015",
+        "F6 HTM240-ADV-001 · 4. Acciones inmediatas recomendadas por nivel de urgencia",
+        "F7 HTM240-HIS-001 · HTM-CASO-018",
+        "F8 HTM240-DTC-001 · HTM-0406"
+      ],
+      "caracteres_contexto": 8564,
+      "acierto": true
+    },
+    {
+      "id": "AUD-H1-SEGUIMIENTO",
+      "categoria": "historial",
+      "esperado": "answer",
+      "aclaracion_determinista": null,
+      "recall_secciones": 1.0,
+      "recall_documentos": 1.0,
+      "secciones_no_recuperadas": [],
+      "contexto": [
+        "F1 HTM240-CAT-001 · CMP-09",
+        "F2 HTM240-DIC-001 · Ventilador a tope",
+        "F3 HTM240-DTC-001 · HTM-0105",
+        "F4 HTM240-MAN-001 · 2. Arquitectura funcional",
+        "F5 HTM240-MAN-001 · 4. Relación entre los tres circuitos térmicos",
+        "F6 HTM240-PRC-005 · Introducción / Objetivo / Aplicabilidad / Perfil autorizado / Riesgos / Equipos de protección individual / Herramientas necesarias / Condiciones previas",
+        "F7 HTM240-ESQ-001 · 1. Diagrama de arquitectura general",
+        "F8 HTM240-DTC-001 · HTM-0404"
+      ],
+      "caracteres_contexto": 8612,
+      "acierto": true
+    },
+    {
+      "id": "VER-INCOHERENTE",
+      "categoria": "version",
+      "esperado": "clarify",
+      "aclaracion_determinista": "version_mismatch",
+      "acierto": true
+    },
+    {
+      "id": "VER-COMPARACION",
+      "categoria": "version",
+      "esperado": "clarify",
+      "aclaracion_determinista": "version_comparison",
+      "acierto": true
+    }
+  ]
+}

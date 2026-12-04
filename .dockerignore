@@ -22,8 +22,9 @@ frontend/dist
 # Material que no usa la aplicación
 backend/tests
 backend/evaluation
-docs
 Claude outputs
 .claude
+# PDF sueltos fuera; los manuales sí van en la imagen (se abren desde Documentación)
 *.pdf
+!backend/db/manual_htm240/**/*.pdf
 volcado*.txt

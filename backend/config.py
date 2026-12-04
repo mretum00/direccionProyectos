@@ -19,7 +19,7 @@ PROJECT_ROOT = BACKEND_DIR.parent
 
 # Versiones del sistema ThermoDrive HTM-240 que cubre la documentación. Es la ÚNICA lista:
 # el generador de la BD, el pipeline RAG y el frontend (GET /api/versions) la leen de aquí.
-# Al añadir una versión, hay que regenerar la BD (backend/db/database_generator.py).
+# Al añadir una versión, hay que regenerar la BD (python -m rag.ingestion.build_index).
 ENGINE_VERSIONS = ("V1.0", "V1.1", "V2.0")
 
 # Carga explícita del .env de la raíz, sin depender del directorio desde el que
@@ -32,24 +32,17 @@ def _get_str(name: str, default: str) -> str:
     return value.strip() if value and value.strip() else default
 
 
-def _get_int(name: str, default: int) -> int:
-    raw = os.getenv(name)
-    if raw is None or not raw.strip():
+def _get_number(name: str, default: int | float) -> int | float:
+    """Entero o decimal según el tipo del valor por defecto."""
+    raw = _get_str(name, "")
+    if not raw:
         return default
+    tipo = type(default)
     try:
-        return int(raw)
+        return tipo(raw)
     except ValueError as exc:
-        raise ValueError(f"La variable de entorno {name} debe ser un entero, recibido: {raw!r}") from exc
-
-
-def _get_float(name: str, default: float) -> float:
-    raw = os.getenv(name)
-    if raw is None or not raw.strip():
-        return default
-    try:
-        return float(raw)
-    except ValueError as exc:
-        raise ValueError(f"La variable de entorno {name} debe ser un número, recibido: {raw!r}") from exc
+        esperado = "un entero" if tipo is int else "un número"
+        raise ValueError(f"La variable de entorno {name} debe ser {esperado}, recibido: {raw!r}") from exc
 
 
 def _get_bool(name: str, default: bool) -> bool:
@@ -97,33 +90,30 @@ class Settings:
     llm_max_tokens: int
     llm_reasoning_effort: str
 
-    # --- RAG ---
-    rag_top_k: int
-    rag_dictionary_top_k: int
-    rag_dictionary_min_score: float
-    rag_evidence_min_score: float
-    rag_evidence_high_score: float
-    rag_code_match_bonus: float
-    rag_hybrid_retrieval_enabled: bool
-    rag_rrf_k: int
-    rag_component_anchor_enabled: bool
-    rag_combined_reranking_enabled: bool
-    rag_ambiguity_detection_enabled: bool
-    rag_claim_verification_enabled: bool
-    rag_evidence_sufficiency_enabled: bool
-    rag_chunk_size: int
+    # --- RAG: ingesta ---
+    rag_chunk_max_chars: int
     rag_chunk_overlap: int
+    rag_parent_max_chars: int
+
+    # --- RAG: búsqueda y contexto ---
+    rag_top_k: int
+    rag_max_chunks_per_document: int
+    rag_context_max_chars: int
+    rag_query_analysis_enabled: bool
+    rag_ambiguity_detection_enabled: bool
     source_excerpt_chars: int
+    rag_preload_model: bool
 
 
 def load_settings() -> Settings:
-    rrf_k = _get_int("RAG_RRF_K", 60)
-    if rrf_k < 1:
-        raise ValueError("La variable RAG_RRF_K debe ser un entero mayor que cero")
+    chunk_max = _get_number("RAG_CHUNK_MAX_CHARS", 1400)
+    overlap = _get_number("RAG_CHUNK_OVERLAP", 150)
+    if not 0 <= overlap < chunk_max:
+        raise ValueError("RAG_CHUNK_OVERLAP debe ser >= 0 y menor que RAG_CHUNK_MAX_CHARS")
 
     return Settings(
         api_host=_get_str("API_HOST", "127.0.0.1"),
-        api_port=_get_int("API_PORT", 8000),
+        api_port=_get_number("API_PORT", 8000),
         cors_origins=_get_list("CORS_ORIGINS", "http://localhost:5173,http://localhost:3000"),
         log_level=_get_str("LOG_LEVEL", "INFO").upper(),
         # DB_NAME es relativo a la raíz del repo (o ruta absoluta).
@@ -132,42 +122,33 @@ def load_settings() -> Settings:
         app_db_path=_resolve(PROJECT_ROOT, _get_str("APP_DB_NAME", "thermodrive_app.db")),
         # MANUALS_DIR es relativo a backend/db/ (o ruta absoluta).
         manuals_dir=_resolve(BACKEND_DIR / "db", _get_str("MANUALS_DIR", "manual_htm240")),
-        # Mensajes previos de la conversación que se le pasan al RAG para entender preguntas de seguimiento.
-        chat_history_limit=_get_int("CHAT_HISTORY_LIMIT", 6),
-        embedding_model=_get_str("EMBEDDING_MODEL", "paraphrase-multilingual-MiniLM-L12-v2"),
+        # Mensajes previos de la conversación que se usan para entender preguntas de seguimiento.
+        chat_history_limit=_get_number("CHAT_HISTORY_LIMIT", 6),
+        # Debe ser el mismo al generar la BD y al responder: el backend lo comprueba al arrancar.
+        embedding_model=_get_str("EMBEDDING_MODEL", "intfloat/multilingual-e5-small"),
         groq_api_key=os.getenv("GROQ_API_KEY") or None,
         llm_model=_get_str("LLM_MODEL", "openai/gpt-oss-20b"),
-        llm_temperature=_get_float("LLM_TEMPERATURE", 0.1),
+        llm_temperature=_get_number("LLM_TEMPERATURE", 0.1),
         # Tokens máximos de la respuesta (incluye el razonamiento interno de gpt-oss).
-        llm_max_tokens=_get_int("LLM_MAX_TOKENS", 4096),
+        llm_max_tokens=_get_number("LLM_MAX_TOKENS", 2048),
         # low | medium | high para modelos que razonan (gpt-oss). Vacío = no se envía.
         llm_reasoning_effort=os.getenv("LLM_REASONING_EFFORT", "low").strip(),
-        rag_top_k=_get_int("RAG_TOP_K", 5),
-        rag_dictionary_top_k=_get_int("RAG_DICTIONARY_TOP_K", 3),
-        rag_dictionary_min_score=_get_float("RAG_DICTIONARY_MIN_SCORE", 0.3),
-        # Similitud del mejor fragmento: por debajo de MIN no se responde; desde HIGH la evidencia es alta.
-        rag_evidence_min_score=_get_float("RAG_EVIDENCE_MIN_SCORE", 0.3),
-        rag_evidence_high_score=_get_float("RAG_EVIDENCE_HIGH_SCORE", 0.5),
-        # Extra de puntuación para los fragmentos que contienen el código de avería exacto de la consulta.
-        rag_code_match_bonus=_get_float("RAG_CODE_MATCH_BONUS", 0.15),
-        # BM25 + RRF. Activado por defecto (validado en el benchmark); se puede desactivar en .env.
-        rag_hybrid_retrieval_enabled=_get_bool("RAG_HYBRID_RETRIEVAL_ENABLED", True),
-        rag_rrf_k=rrf_k,
-        # Anclaje de secciones operativas en preguntas sobre componentes CMP.
-        rag_component_anchor_enabled=_get_bool("RAG_COMPONENT_ANCHOR_ENABLED", True),
-        # R03: reranking COMBINADA validado experimentalmente; activado por defecto.
-        rag_combined_reranking_enabled=_get_bool("RAG_COMBINED_RERANKING_ENABLED", True),
-        # Detección determinista de preguntas técnicas ambiguas (R06). Activada por defecto para que
-        # no dependa de que cada .env local tenga la variable (con False no se pedía aclarar "la bomba").
+        # Tamaño máximo de un fragmento de búsqueda: e5-small lee 512 tokens (~1500 caracteres).
+        rag_chunk_max_chars=chunk_max,
+        rag_chunk_overlap=overlap,
+        # Un documento no catalogado más corto que esto se entrega entero al LLM (procedimientos, boletines).
+        rag_parent_max_chars=_get_number("RAG_PARENT_MAX_CHARS", 3500),
+        rag_top_k=_get_number("RAG_TOP_K", 6),
+        rag_max_chunks_per_document=_get_number("RAG_MAX_CHUNKS_PER_DOCUMENT", 2),
+        # Presupuesto de contexto para el LLM, en caracteres (~3 caracteres por token).
+        rag_context_max_chars=_get_number("RAG_CONTEXT_MAX_CHARS", 9000),
+        # Llamada que resuelve el historial y añade términos del glosario a la búsqueda.
+        rag_query_analysis_enabled=_get_bool("RAG_QUERY_ANALYSIS_ENABLED", True),
+        # Aclaración ante preguntas que nombran un componente del que hay varios ("la bomba").
         rag_ambiguity_detection_enabled=_get_bool("RAG_AMBIGUITY_DETECTION_ENABLED", True),
-        # Segunda pasada LLM que revisa afirmaciones frente a los fragmentos recuperados.
-        rag_claim_verification_enabled=_get_bool("RAG_CLAIM_VERIFICATION_ENABLED", True),
-        # R07: exige verificar que los fragmentos cubren los datos solicitados antes de generar.
-        rag_evidence_sufficiency_enabled=_get_bool("RAG_EVIDENCE_SUFFICIENCY_ENABLED", True),
-        # El modelo de embeddings solo lee ~128 tokens (≈ 500 caracteres): con trozos de 800 se perdía el final de cada uno.
-        rag_chunk_size=_get_int("RAG_CHUNK_SIZE", 600),
-        rag_chunk_overlap=_get_int("RAG_CHUNK_OVERLAP", 120),
-        source_excerpt_chars=_get_int("SOURCE_EXCERPT_CHARS", 700),
+        source_excerpt_chars=_get_number("SOURCE_EXCERPT_CHARS", 700),
+        # Comprueba la BD del RAG y carga el modelo de embeddings al arrancar (la primera consulta no espera).
+        rag_preload_model=_get_bool("RAG_PRELOAD_MODEL", True),
     )
 
 

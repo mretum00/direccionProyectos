@@ -1,4 +1,5 @@
-import { Sparkles, Thermometer, AlertTriangle, Shield, Wrench } from 'lucide-react';
+import { Thermometer, AlertTriangle, Shield, Wrench } from 'lucide-react';
+import { BugiaIcon } from '@/components/ui/Logo';
 
 interface WelcomeScreenProps {
   onSuggestion: (text: string) => void;
@@ -31,12 +32,12 @@ export function WelcomeScreen({ onSuggestion }: WelcomeScreenProps) {
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] text-center py-12">
       <div className="relative mb-6">
-        <div className="icono-marca w-16 h-16 rounded-2xl shadow-xl shadow-marca-500/20">
-          <Sparkles className="w-8 h-8 text-sobre-marca" />
+        <div className="flex h-24 w-24 items-center justify-center rounded-3xl bg-panel ring-1 ring-marca-500/40 shadow-xl shadow-marca-500/20">
+          <BugiaIcon className="h-[5.25rem] w-auto" />
         </div>
       </div>
 
-      <h2 className="text-2xl font-bold text-texto mb-2">¿En qué puedo ayudarte?</h2>
+      <h2 className="text-2xl font-bold text-texto mb-2">Soy BUG-IA. ¿En qué puedo ayudarte?</h2>
       <p className="text-sm text-texto-400 max-w-md mb-8">
         Consulta la documentación técnica de tu motor y obtén respuestas verificables.
       </p>

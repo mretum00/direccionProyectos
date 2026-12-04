@@ -16,8 +16,8 @@ RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/wh
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Modelo de embeddings descargado al construir: el contenedor arranca sin depender de Hugging Face.
-# Debe ser el MISMO modelo con el que se generó thermodrive_rag.db.
-ARG EMBEDDING_MODEL=paraphrase-multilingual-MiniLM-L12-v2
+# Debe ser el MISMO modelo con el que se generó thermodrive_rag.db (el backend lo comprueba al arrancar).
+ARG EMBEDDING_MODEL=intfloat/multilingual-e5-small
 RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('${EMBEDDING_MODEL}')"
 
 # Código del backend (incluye los PDF de los manuales) y la base RAG

@@ -4,6 +4,8 @@ import { Logo } from '@/components/ui/Logo';
 import type { ToastData } from '@/components/ui/Toast';
 import { navigate } from '@/router';
 import { ApiError } from '@/services/api';
+import type { UserRole } from '@/types/user';
+import { ToggleGroup } from '@/components/ui/ToggleGroup';
 import { useToast } from '@/useToast';
 
 /** Mismas reglas que el backend (models/schemas.py): así el error se ve antes de enviar. */
@@ -11,6 +13,14 @@ const USERNAME_PATTERN = /^\S{3,50}$/;
 const USERNAME_RULES = 'Entre 3 y 50 caracteres, sin espacios.';
 const MIN_PASSWORD_LENGTH = 8;
 const MAX_PASSWORD_LENGTH = 128;
+const ROLE_OPTIONS = [
+  { label: 'Usuario', value: 'user' },
+  { label: 'Administrador', value: 'admin' },
+] as const satisfies readonly { label: string; value: UserRole }[];
+const ROLE_HINTS: Record<UserRole, string> = {
+  user: 'Consulta a BUG-IA y gestiona tu propio historial.',
+  admin: 'Además, gestiona las cuentas: roles y activación de usuarios.',
+};
 
 type Mode = 'login' | 'register';
 type Field = 'username' | 'password' | 'confirm';
@@ -95,7 +105,7 @@ interface LoginPageProps {
   /** Lo decide la ruta: /login o /register. */
   mode: Mode;
   onLogin: (username: string, password: string) => Promise<void>;
-  onRegister: (username: string, password: string) => Promise<void>;
+  onRegister: (username: string, password: string, role: UserRole) => Promise<void>;
 }
 
 export function LoginPage({ mode, onLogin, onRegister }: LoginPageProps) {
@@ -103,6 +113,7 @@ export function LoginPage({ mode, onLogin, onRegister }: LoginPageProps) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [role, setRole] = useState<UserRole>('user');
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [capsLock, setCapsLock] = useState(false);
@@ -116,7 +127,6 @@ export function LoginPage({ mode, onLogin, onRegister }: LoginPageProps) {
   };
 
   const isRegister = mode === 'register';
-  const submitAction = isRegister ? onRegister : onLogin;
   const cleanUsername = username.trim().toLowerCase();
   const passwordsMatch = confirmPassword.length > 0 && confirmPassword === password;
 
@@ -133,6 +143,7 @@ export function LoginPage({ mode, onLogin, onRegister }: LoginPageProps) {
     setConfirmPassword('');
     setShowPassword(false);
     setShowConfirmPassword(false);
+    setRole('user');
     setFieldErrors({});
   }
 
@@ -190,7 +201,8 @@ export function LoginPage({ mode, onLogin, onRegister }: LoginPageProps) {
     setFieldErrors({});
     setLoading(true);
     try {
-      await submitAction(cleanUsername, password);
+      if (isRegister) await onRegister(cleanUsername, password, role);
+      else await onLogin(cleanUsername, password);
       if (isRegister) {
         // Cuenta creada: se vuelve al inicio de sesión con el usuario ya escrito.
         changeMode('login');
@@ -244,13 +256,13 @@ export function LoginPage({ mode, onLogin, onRegister }: LoginPageProps) {
               <TitleIcon aria-hidden="true" className="h-5 w-5 text-marca-400" />
             </div>
             <h1 id="login-title" className="text-2xl font-bold leading-tight">
-              {isRegister ? 'Crear cuenta' : 'Acceso al asistente'}
+              {isRegister ? 'Crear cuenta' : 'Acceso a BUG-IA'}
             </h1>
           </div>
 
           <p className="mt-3 text-sm text-texto-400">
             {isRegister
-              ? 'Regístrate para acceder al asistente y guardar tu historial de conversaciones.'
+              ? 'Regístrate para acceder a BUG-IA y guardar tu historial de conversaciones.'
               : 'Introduce tus credenciales para acceder al diagnóstico técnico documentado.'}
           </p>
         </div>
@@ -386,6 +398,14 @@ export function LoginPage({ mode, onLogin, onRegister }: LoginPageProps) {
             </div>
           )}
 
+          {isRegister && (
+            <fieldset disabled={loading}>
+              <legend className={LABEL_CLASS}>Tipo de cuenta</legend>
+              <ToggleGroup options={ROLE_OPTIONS} value={role} onChange={setRole} />
+              <p className="mt-2 text-xs text-texto-400">{ROLE_HINTS[role]}</p>
+            </fieldset>
+          )}
+
           <button
             type="submit"
             disabled={loading}
@@ -411,7 +431,7 @@ export function LoginPage({ mode, onLogin, onRegister }: LoginPageProps) {
         </p>
 
         <p className="mt-4 text-center text-xs text-texto-500">
-          Asistente de documentación técnica ARSOFT
+          BUG-IA · Asistente de documentación técnica ARSOFT
         </p>
       </section>
     </main>

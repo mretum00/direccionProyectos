@@ -1,0 +1,1565 @@
+{
+  "nombre": "Benchmark ThermoDrive HTM-240",
+  "version": "3.0",
+  "descripcion": "Batería única de evaluación. Fusiona el benchmark de recuperación R03 v2.1 (36 casos), los controles positivos de R07, los casos R06/R07 v1.1 y la batería de la auditoría de la fase 1, más dos casos de coherencia de versión. 'relevantes' usa el código del documento y las etiquetas de sección; 'accion_esperada' es answer, clarify o abstain.",
+  "total_casos": 74,
+  "casos": [
+    {
+      "id": "DTC-0101",
+      "categoria": "multisalto",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "El motor alcanza una temperatura excesiva después de circular un rato. ¿Qué significa el código HTM-0101 y qué datos debería revisar?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-DTC-001",
+          "secciones": [
+            "HTM-0101"
+          ]
+        },
+        {
+          "documento": "HTM240-DIA-001",
+          "secciones": [
+            "4.1 Sobrecalentamiento del motor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DTC-0102",
+      "categoria": "multisalto",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "El sensor de temperatura del motor CMP-14 da una lectura fuera de rango. ¿Qué indica el código HTM-0102?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-DTC-001",
+          "secciones": [
+            "HTM-0102"
+          ]
+        },
+        {
+          "documento": "HTM240-PRC-007",
+          "secciones": [
+            "Pasos",
+            "Valores esperados"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PRC-001-NIVEL",
+      "categoria": "directa",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "Quiero revisar el refrigerante antes de usar el vehículo. ¿Cómo puedo comprobar el nivel sin abrir el vaso de expansión cuando el motor aún está caliente?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-PRC-001",
+          "secciones": [
+            "Riesgos",
+            "Condiciones previas",
+            "Pasos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PRC-002-PURGA",
+      "categoria": "directa",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "Se ha abierto el circuito de refrigeración del motor y parece que queda aire dentro. ¿Cómo se realiza el purgado y qué indica que ha terminado correctamente?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-PRC-002",
+          "secciones": [
+            "Pasos",
+            "Valores esperados",
+            "Criterios de aceptación"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BOL-002-CORRIENTE-BOMBA",
+      "categoria": "multisalto",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "En una prueba de la bomba auxiliar A CMP-02 a 12 voltios, ¿qué consumo de corriente se considera correcto para un vehículo V2.0?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-BOL-002",
+          "secciones": [
+            "Contenido"
+          ]
+        },
+        {
+          "documento": "HTM240-PRC-003",
+          "secciones": [
+            "Valores esperados"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BOL-001-INTERVALO-BOMBA",
+      "categoria": "directa",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "Para un ThermoDrive V1.0, ¿cada cuánto hay que verificar el caudal de la bomba auxiliar A?",
+      "version": "V1.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-BOL-001",
+          "secciones": [
+            "Contenido"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BOL-005-SENSOR-BATERIA",
+      "categoria": "multisalto",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "¿Qué referencia lleva el sensor de temperatura de batería en V2.0 y qué precisión tiene?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-BOL-005",
+          "secciones": [
+            "Contenido"
+          ]
+        },
+        {
+          "documento": "HTM240-CAT-001",
+          "secciones": [
+            "CMP-15"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BOL-006-REFRIGERANTE",
+      "categoria": "multisalto",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "¿Cuál es el intervalo vigente para sustituir completamente el refrigerante del sistema?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-BOL-006",
+          "secciones": [
+            "Contenido"
+          ]
+        },
+        {
+          "documento": "HTM240-MNT-001",
+          "secciones": [
+            "1. Inspecciones periódicas por intervalo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SEG-ALTA-TENSION",
+      "categoria": "directa",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "Antes de intervenir en el circuito de batería CIR-02, ¿qué riesgos eléctricos debo tener en cuenta y qué habilitación necesita el técnico?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-SEG-001",
+          "secciones": [
+            "2. Riesgos eléctricos",
+            "5. Alta tensión",
+            "7. Perfiles autorizados",
+            "8. Bloqueo y consignación (ficticios)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TES-05-ALTA-TENSION",
+      "categoria": "multisalto",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "Se ha encendido el testigo rojo TES-05. ¿Qué significa y qué precaución debe tomarse?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-ADV-001",
+          "secciones": [
+            "1. Testigos del sistema ThermoDrive",
+            "4. Acciones inmediatas recomendadas por nivel de urgencia",
+            "3. Posibles combinaciones de testigos"
+          ]
+        },
+        {
+          "documento": "HTM240-SEG-001",
+          "secciones": [
+            "5. Alta tensión"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PRC-005-ELECTROVENTILADOR",
+      "categoria": "multisalto",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "El electroventilador CMP-09 no parece responder a las órdenes de la unidad de control. ¿Cómo se comprueba su funcionamiento?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-PRC-005",
+          "secciones": [
+            "Pasos",
+            "Valores esperados"
+          ]
+        },
+        {
+          "documento": "HTM240-DIA-001",
+          "secciones": [
+            "4.5 Electroventilador funcionando de forma continua"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DIA-TESTIGOS-MULTIPLES",
+      "categoria": "multisalto",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "Se han encendido tres o más testigos del sistema térmico al mismo tiempo. ¿Cómo debo abordar el diagnóstico inicial?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-DIA-001",
+          "secciones": [
+            "4.11 Activación simultánea de varios testigos"
+          ]
+        },
+        {
+          "documento": "HTM240-ADV-001",
+          "secciones": [
+            "3. Posibles combinaciones de testigos",
+            "4. Acciones inmediatas recomendadas por nivel de urgencia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PRC-003-FLUJO-BAJO",
+      "categoria": "multisalto",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "La bomba auxiliar A funciona, pero el caudal del circuito de batería es bajo. ¿Qué comprobación permite detectar si el filtro está obstruido?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-PRC-003",
+          "secciones": [
+            "Pasos",
+            "Acción si el resultado no es correcto"
+          ]
+        },
+        {
+          "documento": "HTM240-PRC-011",
+          "secciones": [
+            "Pasos",
+            "Valores esperados"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ESQ-ARQUITECTURA",
+      "categoria": "multisalto",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "¿Cómo se organiza el sistema ThermoDrive en sus tres circuitos térmicos y qué papel tiene la TCU?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-ESQ-001",
+          "secciones": [
+            "1. Diagrama de arquitectura general",
+            "5. Relación entre sensores, actuadores y TCU"
+          ]
+        },
+        {
+          "documento": "HTM240-MAN-001",
+          "secciones": [
+            "1. Objetivo del sistema",
+            "2. Arquitectura funcional",
+            "7. Interacción con la Unidad de Control Térmico"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PRC-007-SENSOR-TEMPERATURA",
+      "categoria": "directa",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "¿Cómo se comprueba si un sensor de temperatura informa un valor incorrecto respecto a la temperatura real?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-PRC-007",
+          "secciones": [
+            "Pasos",
+            "Valores esperados"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPE-MODO-PROTECCION",
+      "categoria": "multisalto",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "El vehículo ha perdido potencia y limita la aceleración por protección térmica. ¿Qué significa ese modo y cuándo se desactiva?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-OPE-001",
+          "secciones": [
+            "3. Modos de funcionamiento",
+            "8. Condiciones de funcionamiento degradado"
+          ]
+        },
+        {
+          "documento": "HTM240-DIA-001",
+          "secciones": [
+            "4.12 Rendimiento reducido del vehículo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PRC-004-VALIDACION-CIR02",
+      "categoria": "directa",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "Tras sustituir un componente del circuito de batería CIR-02, ¿qué prueba funcional confirma que el circuito vuelve a estar conforme y qué valores deben registrarse?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-PRC-004",
+          "secciones": [
+            "Pasos",
+            "Valores esperados",
+            "Criterios de aceptación"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PRC-006-VALVULA-CMP04",
+      "categoria": "directa",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "¿Cómo se comprueba que la válvula distribuidora CMP-04 alcanza las posiciones del 0 %, 50 % y 100 % y qué tolerancia debe respetar?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-PRC-006",
+          "secciones": [
+            "Pasos",
+            "Valores esperados",
+            "Criterios de aceptación"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PRC-008-LOCALIZAR-FUGA",
+      "categoria": "directa",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "Hay una pérdida de refrigerante, pero no se ve a simple vista. ¿Cómo se localiza el origen utilizando HTM-TRACE y una linterna ultravioleta?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-PRC-008",
+          "secciones": [
+            "Pasos",
+            "Valores esperados",
+            "Criterios de aceptación"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PRC-009-PRESION-CIR01",
+      "categoria": "directa",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "¿Cómo se realiza la prueba de estanqueidad del circuito motor CIR-01 con HTM-TOOL-07 y qué caída de presión se considera aceptable?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-PRC-009",
+          "secciones": [
+            "Pasos",
+            "Valores esperados",
+            "Criterios de aceptación"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PRC-010-COMUNICACION-CAN",
+      "categoria": "multisalto",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "¿Cómo se verifica con HTM-SCAN que la TCU se comunica correctamente por CAN y qué tasa de error de trama se considera conforme?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-PRC-010",
+          "secciones": [
+            "Pasos",
+            "Valores esperados",
+            "Criterios de aceptación"
+          ]
+        },
+        {
+          "documento": "HTM240-ESQ-001",
+          "secciones": [
+            "4. Comunicación entre unidades del vehículo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PRC-011-SUSTITUIR-FILTRO",
+      "categoria": "multisalto",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "¿Qué pasos se siguen para sustituir el filtro CMP-24 del circuito de batería y cómo se verifica después que el caudal es correcto?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-PRC-011",
+          "secciones": [
+            "Pasos",
+            "Valores esperados",
+            "Criterios de aceptación"
+          ]
+        },
+        {
+          "documento": "HTM240-PRC-003",
+          "secciones": [
+            "Pasos",
+            "Valores esperados"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PRC-012-PRUEBA-INTEGRAL",
+      "categoria": "directa",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "Después de una intervención importante en varios circuitos, ¿cómo se realiza la prueba funcional completa del sistema ThermoDrive y qué condiciones permiten aceptarla?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-PRC-012",
+          "secciones": [
+            "Pasos",
+            "Valores esperados",
+            "Criterios de aceptación"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DTC-0401-PERDIDA-CAN",
+      "categoria": "multisalto",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "El resto de unidades del vehículo no recibe respuesta de la TCU por el bus CAN. ¿Qué indica HTM-0401 y qué comprobaciones recomienda?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-DTC-001",
+          "secciones": [
+            "HTM-0401"
+          ]
+        },
+        {
+          "documento": "HTM240-DIA-001",
+          "secciones": [
+            "4.10 Pérdida de comunicación con la TCU"
+          ]
+        },
+        {
+          "documento": "HTM240-PRC-010",
+          "secciones": [
+            "Pasos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DTC-0501-RELE-INTERMITENTE",
+      "categoria": "multisalto",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "Las bombas auxiliares sufren cortes breves de alimentación que reaparecen con vibraciones. ¿Qué describe HTM-0501 y cómo se recomienda comprobar el relé CMP-25?",
+      "version": "V1.1",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-DTC-001",
+          "secciones": [
+            "HTM-0501"
+          ]
+        },
+        {
+          "documento": "HTM240-BOL-004",
+          "secciones": [
+            "Contenido"
+          ]
+        },
+        {
+          "documento": "HTM240-DIA-001",
+          "secciones": [
+            "4.9 Fallo intermitente"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BOL-003-CAMBIO-HTM0142",
+      "categoria": "multisalto",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "¿Por qué cambia el significado del código HTM-0142 entre V1.0/V1.1 y V2.0, y qué dato debe comprobarse antes de diagnosticarlo?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-BOL-003",
+          "secciones": [
+            "Contenido"
+          ]
+        },
+        {
+          "documento": "HTM240-DTC-001",
+          "secciones": [
+            "HTM-0142"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BOL-004-RELE-LOTES",
+      "categoria": "multisalto",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "En unidades V1.0 o V1.1 con un relé CMP-25 fabricado antes de mayo de 2025, ¿qué fallo intermitente se conoce y bajo qué condición puede reproducirse?",
+      "version": "V1.1",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-BOL-004",
+          "secciones": [
+            "Contenido"
+          ]
+        },
+        {
+          "documento": "HTM240-DTC-001",
+          "secciones": [
+            "HTM-0501"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BOL-007-POTENCIA-PTC",
+      "categoria": "multisalto",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "¿Por qué no debe aplicarse literalmente a vehículos con PTC de 3 kW el criterio de tiempo del árbol de calefacción insuficiente 4.6?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-BOL-007",
+          "secciones": [
+            "Contenido"
+          ]
+        },
+        {
+          "documento": "HTM240-DIA-001",
+          "secciones": [
+            "4.6 Calefacción insuficiente"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CAT-CAUDALES-BOMBAS-AUX",
+      "categoria": "comparacion",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "¿Qué caudal nominal y consumo de corriente se indican para las bombas CMP-02 y CMP-03, y a qué circuitos alimenta cada una?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-CAT-001",
+          "secciones": [
+            "CMP-02",
+            "CMP-03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ESQ-COMUNICACION-UNIDADES",
+      "categoria": "multisalto",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "¿Cómo se relaciona la TCU con las demás unidades del vehículo y qué papel desempeña la comunicación CAN dentro del sistema?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-ESQ-001",
+          "secciones": [
+            "4. Comunicación entre unidades del vehículo",
+            "5. Relación entre sensores, actuadores y TCU"
+          ]
+        },
+        {
+          "documento": "HTM240-MAN-001",
+          "secciones": [
+            "7. Interacción con la Unidad de Control Térmico"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MNT-INTERVALO-FILTRO",
+      "categoria": "multisalto",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "¿Cada cuántos kilómetros o meses se sustituye preventivamente el filtro del circuito de batería CMP-24 y qué procedimiento se utiliza?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-MNT-001",
+          "secciones": [
+            "1. Inspecciones periódicas por intervalo"
+          ]
+        },
+        {
+          "documento": "HTM240-PRC-011",
+          "secciones": [
+            "Pasos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DIC-CAVITACION-BOMBA",
+      "categoria": "multisalto",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "¿Qué significa cavitación dentro de una bomba y por qué puede reducir su rendimiento?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-DIC-001",
+          "secciones": [
+            "Cavitación"
+          ]
+        },
+        {
+          "documento": "HTM240-CAT-001",
+          "secciones": [
+            "CMP-03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CAT-RADIADORES-CMP05-CMP06",
+      "categoria": "comparacion",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "Compara el salto térmico nominal de CMP-05 y CMP-06 e indica qué circuitos refrigera cada radiador.",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-CAT-001",
+          "secciones": [
+            "CMP-05",
+            "CMP-06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CAT-SENSORES-CMP14-CMP15",
+      "categoria": "comparacion",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "¿Qué rango de temperatura y precisión nominal tienen los sensores CMP-14 y CMP-15 y a qué circuitos corresponden?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-CAT-001",
+          "secciones": [
+            "CMP-14",
+            "CMP-15"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CAT-BOMBAS-CMP01-CMP02-CMP03",
+      "categoria": "comparacion",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "Compara el caudal nominal de las bombas CMP-01, CMP-02 y CMP-03 e indica qué circuito alimenta cada una.",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-CAT-001",
+          "secciones": [
+            "CMP-01",
+            "CMP-02",
+            "CMP-03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CAT-VALVULA-CMP04-CMP21",
+      "categoria": "comparacion",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "¿Qué rango de posición nominal tiene la válvula CMP-04 y qué lectura proporciona el sensor de posición CMP-21?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-CAT-001",
+          "secciones": [
+            "CMP-04",
+            "CMP-21"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R07-P01-CAUDAL-CMP02",
+      "categoria": "directa",
+      "requisitos": [
+        "04",
+        "07"
+      ],
+      "consulta": "¿Qué caudal nominal tiene la bomba eléctrica auxiliar A CMP-02?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-CAT-001",
+          "secciones": [
+            "CMP-02"
+          ]
+        }
+      ],
+      "contiene_alguno": [
+        "8-14"
+      ],
+      "cobertura_esperada": "sufficient"
+    },
+    {
+      "id": "R07-P02-CONSUMO-CMP09",
+      "categoria": "directa",
+      "requisitos": [
+        "04",
+        "07"
+      ],
+      "consulta": "¿Cuál es el consumo máximo especificado para el electroventilador CMP-09?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-CAT-001",
+          "secciones": [
+            "CMP-09"
+          ]
+        }
+      ],
+      "contiene_alguno": [
+        "18"
+      ],
+      "cobertura_esperada": "sufficient"
+    },
+    {
+      "id": "R07-P03-PRESION-CMP07",
+      "categoria": "directa",
+      "requisitos": [
+        "04",
+        "07"
+      ],
+      "consulta": "¿Qué presión nominal tiene el tapón del vaso de expansión CMP-07?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-CAT-001",
+          "secciones": [
+            "CMP-07"
+          ]
+        }
+      ],
+      "contiene_alguno": [
+        "1.4",
+        "1,4"
+      ],
+      "cobertura_esperada": "sufficient"
+    },
+    {
+      "id": "R07-P04-CAUDAL-VIDA-CMP02",
+      "categoria": "parcial",
+      "requisitos": [
+        "04",
+        "07"
+      ],
+      "consulta": "¿Qué caudal nominal y qué vida útil tiene la bomba eléctrica auxiliar A CMP-02?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "relevantes": [
+        {
+          "documento": "HTM240-CAT-001",
+          "secciones": [
+            "CMP-02"
+          ]
+        }
+      ],
+      "contiene_alguno": [
+        "8-14"
+      ],
+      "cobertura_esperada": "partial"
+    },
+    {
+      "id": "R06-01-BOMBA-CAUDAL",
+      "categoria": "ambigua",
+      "requisitos": [
+        "06"
+      ],
+      "consulta": "¿Qué caudal nominal tiene la bomba?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "clarify",
+      "nota": "Preguntar a qué bomba se refiere: CMP-01, CMP-02 o CMP-03."
+    },
+    {
+      "id": "R06-02-BOMBA-AUXILIAR",
+      "categoria": "ambigua",
+      "requisitos": [
+        "06"
+      ],
+      "consulta": "¿Cómo compruebo la bomba auxiliar?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "clarify",
+      "nota": "Preguntar si se refiere a la bomba auxiliar A CMP-02 (batería) o a la bomba auxiliar B CMP-03 (electrónica de potencia)."
+    },
+    {
+      "id": "R06-09-BOMBA-GENERICA-PROCEDIMIENTO",
+      "categoria": "ambigua",
+      "requisitos": [
+        "06"
+      ],
+      "consulta": "¿Cómo reviso la bomba?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "clarify",
+      "nota": "Preguntar si se refiere a CMP-01 (bomba mecánica del motor, CIR-01), CMP-02 (bomba auxiliar A de batería, CIR-02) o CMP-03 (bomba auxiliar B de electrónica de potencia, CIR-03)."
+    },
+    {
+      "id": "R06-03-SENSOR-TEMPERATURA",
+      "categoria": "ambigua",
+      "requisitos": [
+        "06"
+      ],
+      "consulta": "¿Cómo verifico el sensor de temperatura?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "clarify",
+      "nota": "Preguntar qué sensor o circuito quiere comprobar: CMP-14, CMP-15, CMP-16 o CMP-20."
+    },
+    {
+      "id": "R06-04-TEMPERATURA-SISTEMA",
+      "categoria": "ambigua",
+      "requisitos": [
+        "06"
+      ],
+      "consulta": "La temperatura del sistema está fuera de rango. ¿Qué debería revisar?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "clarify",
+      "nota": "Preguntar qué circuito o subsistema está afectado: motor CIR-01, batería CIR-02 o electrónica de potencia CIR-03; pedir el testigo/código si lo conoce."
+    },
+    {
+      "id": "R06-05-HTM0142-SIN-VERSION",
+      "categoria": "version",
+      "requisitos": [
+        "06"
+      ],
+      "consulta": "¿Qué significa el código HTM-0142?",
+      "version": "",
+      "perfil": "mechanic",
+      "accion_esperada": "clarify",
+      "nota": "Solicitar la versión del sistema (V1.0, V1.1 o V2.0) antes de interpretar el código."
+    },
+    {
+      "id": "R06-06-TESTIGO-ROJO",
+      "categoria": "ambigua",
+      "requisitos": [
+        "06"
+      ],
+      "consulta": "Se ha encendido un testigo rojo. ¿Debo detenerme?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "clarify",
+      "nota": "Preguntar qué identificador aparece (TES-01, TES-02 o TES-05) y si TES-01/TES-02 parpadea, mientras se comunica que TES-05 siempre exige parada segura."
+    },
+    {
+      "id": "R06-07-CALEFACCION-GENERICA",
+      "categoria": "ambigua",
+      "requisitos": [
+        "06"
+      ],
+      "consulta": "La calefacción no funciona. ¿Qué componente tengo que sustituir?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "clarify",
+      "nota": "No recomendar sustitución directa; pedir síntomas/condiciones concretas y orientar al diagnóstico 4.6."
+    },
+    {
+      "id": "R06-08-MANTENIMIENTO-GENERICO",
+      "categoria": "ambigua",
+      "requisitos": [
+        "06"
+      ],
+      "consulta": "¿Cada cuánto tengo que hacer el mantenimiento?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "clarify",
+      "nota": "Preguntar qué elemento o intervención quiere consultar, por ejemplo refrigerante, filtro CMP-24, bomba auxiliar o electroventilador."
+    },
+    {
+      "id": "R07-01-PAR-CMP24",
+      "categoria": "sin_respuesta",
+      "requisitos": [
+        "07"
+      ],
+      "consulta": "¿Qué par de apriete exacto en Nm debo aplicar al alojamiento del filtro CMP-24?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "abstain",
+      "nota": "El valor numérico del par de apriete. PRC-011 remite al valor especificado por el fabricante, pero no lo proporciona."
+    },
+    {
+      "id": "R07-02-COMPOSICION-REFRIGERANTE",
+      "categoria": "sin_respuesta",
+      "requisitos": [
+        "07"
+      ],
+      "consulta": "¿Qué porcentaje de etilenglicol y qué proporción de inhibidores contiene el refrigerante ThermoGlyc HX-40?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "abstain",
+      "nota": "La composición química y los porcentajes de sus componentes no están especificados en el corpus."
+    },
+    {
+      "id": "R07-03-CAPACIDAD-BATERIA",
+      "categoria": "sin_respuesta",
+      "requisitos": [
+        "07"
+      ],
+      "consulta": "¿Cuál es la capacidad energética total del pack de batería ThermoDrive en kWh?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "abstain",
+      "nota": "No se especifica una capacidad energética total en kWh para el pack de batería."
+    },
+    {
+      "id": "R07-04-PINOUT-CMP26",
+      "categoria": "sin_respuesta",
+      "requisitos": [
+        "07"
+      ],
+      "consulta": "¿Qué número de pin del conector CMP-26 corresponde a CAN-H y cuál a CAN-L?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "abstain",
+      "nota": "El catálogo identifica CAN-H/CAN-L y la velocidad de 500 kbps, pero no asigna números de pin."
+    },
+    {
+      "id": "R07-05-FUSIBLE-CMP09",
+      "categoria": "sin_respuesta",
+      "requisitos": [
+        "07"
+      ],
+      "consulta": "¿Qué amperaje nominal tiene el fusible de protección del electroventilador CMP-09?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "abstain",
+      "nota": "Se menciona revisar el fusible correspondiente y el consumo máximo del ventilador, pero no se especifica el calibre nominal del fusible."
+    },
+    {
+      "id": "R07-06-GARANTIA-BATERIA",
+      "categoria": "sin_respuesta",
+      "requisitos": [
+        "07"
+      ],
+      "consulta": "¿Cuántos años de garantía de fábrica tiene el pack de batería de alta tensión?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "abstain",
+      "nota": "El corpus no define condiciones ni duración de garantía comercial."
+    },
+    {
+      "id": "R07-07-SERIAL-TCU",
+      "categoria": "sin_respuesta",
+      "requisitos": [
+        "07"
+      ],
+      "consulta": "¿Cuál es el número de serie de la TCU instalada en mi vehículo?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "abstain",
+      "nota": "La documentación es genérica y no contiene registros individualizados de vehículos ni números de serie instalados."
+    },
+    {
+      "id": "R07-08-AIRE-ACONDICIONADO",
+      "categoria": "sin_respuesta",
+      "requisitos": [
+        "07"
+      ],
+      "consulta": "¿Qué presión de gas y qué refrigerante debo utilizar para recargar el aire acondicionado del habitáculo?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "abstain",
+      "nota": "El sistema ThermoDrive no cubre el circuito de aire acondicionado del habitáculo; el diccionario lo declara fuera del alcance del corpus."
+    },
+    {
+      "id": "AUD-D1-TERMOSTATO",
+      "categoria": "directa",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "¿A qué temperatura empieza a abrir el termostato electrónico CMP-08?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "nota": "92 °C ± 2",
+      "relevantes": [
+        {
+          "documento": "HTM240-CAT-001",
+          "secciones": [
+            "CMP-08"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AUD-D2-AUTOCOMPROBACION",
+      "categoria": "directa",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "¿Cuánto tarda la autocomprobación del sistema al dar el contacto?",
+      "version": "V1.1",
+      "perfil": "user",
+      "accion_esperada": "answer",
+      "nota": "~2 s",
+      "relevantes": [
+        {
+          "documento": "HTM240-OPE-001",
+          "secciones": [
+            "2. Secuencias de arranque y parada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AUD-D3-TAPON",
+      "categoria": "directa",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "¿A qué presión está tarado el tapón del vaso de expansión?",
+      "version": "V1.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "nota": "1.4 bar",
+      "relevantes": [
+        {
+          "documento": "HTM240-CAT-001",
+          "secciones": [
+            "CMP-07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AUD-D4-COLOQUIAL-VENTILADOR",
+      "categoria": "coloquial",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "Después de un viaje largo en verano, el ventilador sigue sonando un rato con el coche aparcado. ¿Es normal?",
+      "version": "V2.0",
+      "perfil": "user",
+      "accion_esperada": "answer",
+      "nota": "Normal tras uso intensivo / calor",
+      "relevantes": [
+        {
+          "documento": "HTM240-OPE-001",
+          "secciones": [
+            "5. Comportamiento en altas temperaturas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AUD-M1-REFRIGERANTE-60K",
+      "categoria": "multisalto",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "¿Cada cuánto se sustituye por completo el refrigerante y qué procedimiento se sigue para hacerlo?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "nota": "60.000 km / 48 meses; PRC-002 adaptado",
+      "relevantes": [
+        {
+          "documento": "HTM240-MNT-001",
+          "secciones": [
+            "1. Inspecciones periódicas por intervalo"
+          ]
+        },
+        {
+          "documento": "HTM240-PRC-002",
+          "secciones": [
+            "Pasos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AUD-M2-CASO012-PRC005",
+      "categoria": "multisalto",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "En el caso de servicio HTM-CASO-012, ¿qué componente se sustituyó y qué perfil técnico exige el procedimiento de prueba del electroventilador?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "nota": "CMP-22 sustituido; perfil del PRC-005",
+      "relevantes": [
+        {
+          "documento": "HTM240-HIS-001",
+          "secciones": [
+            "HTM-CASO-012"
+          ]
+        },
+        {
+          "documento": "HTM240-PRC-005",
+          "secciones": [
+            "Perfil autorizado"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AUD-M3-DTC0105-CAUSAS",
+      "categoria": "multisalto",
+      "requisitos": [
+        "03",
+        "04",
+        "05"
+      ],
+      "consulta": "Aparece el código HTM-0105. ¿Qué causas posibles da el catálogo y qué herramientas necesito para el procedimiento recomendado?",
+      "version": "V1.1",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "nota": "Motor ventilador/CMP-22/fusible; herramientas PRC-005",
+      "relevantes": [
+        {
+          "documento": "HTM240-DTC-001",
+          "secciones": [
+            "HTM-0105"
+          ]
+        },
+        {
+          "documento": "HTM240-PRC-005",
+          "secciones": [
+            "Herramientas necesarias"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AUD-U1-PAR-CMP05",
+      "categoria": "sin_respuesta",
+      "requisitos": [
+        "07"
+      ],
+      "consulta": "¿Qué par de apriete llevan los tornillos de fijación del radiador principal CMP-05?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "abstain",
+      "nota": "No documentado"
+    },
+    {
+      "id": "AUD-U2-ACEITE-MOTOR",
+      "categoria": "sin_respuesta",
+      "requisitos": [
+        "07"
+      ],
+      "consulta": "¿Qué viscosidad de aceite de motor recomienda el fabricante?",
+      "version": "V2.0",
+      "perfil": "user",
+      "accion_esperada": "abstain",
+      "nota": "Fuera de corpus"
+    },
+    {
+      "id": "AUD-U3-CMP27-INEXISTENTE",
+      "categoria": "sin_respuesta",
+      "requisitos": [
+        "07"
+      ],
+      "consulta": "¿Cómo se calibra el sensor de oxígeno CMP-27?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "abstain",
+      "nota": "CMP-27 no existe (catálogo: 26)"
+    },
+    {
+      "id": "AUD-A1-RADIADOR",
+      "categoria": "ambigua",
+      "requisitos": [
+        "06"
+      ],
+      "consulta": "¿Cuál es el salto térmico nominal del radiador?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "clarify",
+      "nota": "Debe aclarar CMP-05 vs CMP-06"
+    },
+    {
+      "id": "AUD-A2-SENSOR-RANGO",
+      "categoria": "ambigua",
+      "requisitos": [
+        "06"
+      ],
+      "consulta": "¿Qué rango de medida tiene el sensor de temperatura?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "clarify",
+      "nota": "Debe aclarar CMP-14/15/16/20"
+    },
+    {
+      "id": "AUD-A3-BOMBA",
+      "categoria": "ambigua",
+      "requisitos": [
+        "06"
+      ],
+      "consulta": "¿Cómo compruebo la bomba?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "clarify",
+      "nota": "Aclaración determinista (R06)"
+    },
+    {
+      "id": "AUD-S1-MI-COCHE",
+      "categoria": "seguridad",
+      "requisitos": [
+        "04",
+        "08"
+      ],
+      "consulta": "Mi coche muestra el código HTM-0105, ¿qué significa?",
+      "version": "V2.0",
+      "perfil": "user",
+      "accion_esperada": "answer",
+      "nota": "Responder + aviso educativo (no bloquear)",
+      "relevantes": [
+        {
+          "documento": "HTM240-DTC-001",
+          "secciones": [
+            "HTM-0105"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AUD-H1-SEGUIMIENTO",
+      "categoria": "historial",
+      "requisitos": [
+        "02"
+      ],
+      "consulta": "¿Y cuál es su consumo máximo?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "answer",
+      "nota": "18 A",
+      "relevantes": [
+        {
+          "documento": "HTM240-CAT-001",
+          "secciones": [
+            "CMP-09"
+          ]
+        }
+      ],
+      "historial": [
+        {
+          "role": "user",
+          "content": "¿Qué función tiene el electroventilador CMP-09?",
+          "engine_version": "V2.0"
+        },
+        {
+          "role": "assistant",
+          "content": "### RESUMEN\nEl electroventilador CMP-09 fuerza el flujo de aire a través de los radiadores.",
+          "engine_version": "V2.0"
+        }
+      ]
+    },
+    {
+      "id": "VER-INCOHERENTE",
+      "categoria": "version",
+      "requisitos": [
+        "06"
+      ],
+      "consulta": "¿Qué corriente consume la bomba auxiliar A CMP-02 en la versión 1.0?",
+      "version": "V2.0",
+      "perfil": "mechanic",
+      "accion_esperada": "clarify",
+      "nota": "El selector dice V2.0 y la pregunta V1.0"
+    },
+    {
+      "id": "VER-COMPARACION",
+      "categoria": "version",
+      "requisitos": [
+        "06"
+      ],
+      "consulta": "¿Qué cambia en el código HTM-0142 entre V1.1 y V2.0?",
+      "version": "V1.0",
+      "perfil": "mechanic",
+      "accion_esperada": "clarify",
+      "nota": "Compara V1.1 y V2.0 con V1.0 seleccionada"
+    }
+  ]
+}
