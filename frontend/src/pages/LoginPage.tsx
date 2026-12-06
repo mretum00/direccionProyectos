@@ -4,6 +4,8 @@ import { Logo } from '@/components/ui/Logo';
 import type { ToastData } from '@/components/ui/Toast';
 import { navigate } from '@/router';
 import { ApiError } from '@/services/api';
+import type { UserRole } from '@/types/user';
+import { ToggleGroup } from '@/components/ui/ToggleGroup';
 import { useToast } from '@/useToast';
 
 /** Mismas reglas que el backend (models/schemas.py): así el error se ve antes de enviar. */
@@ -11,6 +13,14 @@ const USERNAME_PATTERN = /^\S{3,50}$/;
 const USERNAME_RULES = 'Entre 3 y 50 caracteres, sin espacios.';
 const MIN_PASSWORD_LENGTH = 8;
 const MAX_PASSWORD_LENGTH = 128;
+const ROLE_OPTIONS = [
+  { label: 'Usuario', value: 'user' },
+  { label: 'Administrador', value: 'admin' },
+] as const satisfies readonly { label: string; value: UserRole }[];
+const ROLE_HINTS: Record<UserRole, string> = {
+  user: 'Consulta el asistente y gestiona tu propio historial.',
+  admin: 'Además, gestiona las cuentas: roles y activación de usuarios.',
+};
 
 type Mode = 'login' | 'register';
 type Field = 'username' | 'password' | 'confirm';
@@ -95,7 +105,7 @@ interface LoginPageProps {
   /** Lo decide la ruta: /login o /register. */
   mode: Mode;
   onLogin: (username: string, password: string) => Promise<void>;
-  onRegister: (username: string, password: string) => Promise<void>;
+  onRegister: (username: string, password: string, role: UserRole) => Promise<void>;
 }
 
 export function LoginPage({ mode, onLogin, onRegister }: LoginPageProps) {
@@ -103,6 +113,7 @@ export function LoginPage({ mode, onLogin, onRegister }: LoginPageProps) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [role, setRole] = useState<UserRole>('user');
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [capsLock, setCapsLock] = useState(false);
@@ -116,7 +127,6 @@ export function LoginPage({ mode, onLogin, onRegister }: LoginPageProps) {
   };
 
   const isRegister = mode === 'register';
-  const submitAction = isRegister ? onRegister : onLogin;
   const cleanUsername = username.trim().toLowerCase();
   const passwordsMatch = confirmPassword.length > 0 && confirmPassword === password;
 
@@ -133,6 +143,7 @@ export function LoginPage({ mode, onLogin, onRegister }: LoginPageProps) {
     setConfirmPassword('');
     setShowPassword(false);
     setShowConfirmPassword(false);
+    setRole('user');
     setFieldErrors({});
   }
 
@@ -190,7 +201,8 @@ export function LoginPage({ mode, onLogin, onRegister }: LoginPageProps) {
     setFieldErrors({});
     setLoading(true);
     try {
-      await submitAction(cleanUsername, password);
+      if (isRegister) await onRegister(cleanUsername, password, role);
+      else await onLogin(cleanUsername, password);
       if (isRegister) {
         // Cuenta creada: se vuelve al inicio de sesión con el usuario ya escrito.
         changeMode('login');
@@ -384,6 +396,14 @@ export function LoginPage({ mode, onLogin, onRegister }: LoginPageProps) {
                 <FieldMessage id="confirm-message" error={fieldErrors.confirm} />
               )}
             </div>
+          )}
+
+          {isRegister && (
+            <fieldset disabled={loading}>
+              <legend className={LABEL_CLASS}>Tipo de cuenta</legend>
+              <ToggleGroup options={ROLE_OPTIONS} value={role} onChange={setRole} />
+              <p className="mt-2 text-xs text-texto-400">{ROLE_HINTS[role]}</p>
+            </fieldset>
           )}
 
           <button

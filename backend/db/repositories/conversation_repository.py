@@ -6,8 +6,7 @@ from dataclasses import dataclass
 
 from peewee import prefetch
 
-from db.fechas import ahora_iso
-from db.models import Conversation, Message, User, app_db
+from db.models import Conversation, Message, User, ahora_iso, app_db
 
 
 @dataclass

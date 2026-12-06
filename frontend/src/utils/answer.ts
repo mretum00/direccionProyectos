@@ -1,9 +1,11 @@
-// Referencias a las fuentes escritas por el LLM (o guardadas en conversaciones antiguas): se
-// ocultan porque las fuentes se muestran como fichas debajo de la respuesta. El modelo las
-// escribe de dos formas:
-//  - como sección:  "### FUENTE" + el resto de la respuesta
-//  - como línea:    "Fuente: ..." / "**Fuente**: ..." / "**Fuentes:** ..." (hasta el final del párrafo)
-const SECCION_FUENTE = /\n#{1,6}\s*FUENTES?\b[\s\S]*$/i;
+// Fuentes o citas escritas por el LLM dentro del texto (o guardadas en conversaciones antiguas):
+// se ocultan porque las fuentes y las citas comprobadas se muestran aparte, bajo la respuesta.
+// El modelo las escribe de dos formas:
+//  - como sección final: "### FUENTE", "**Citas**", "### REFERENCIAS" (con o sin "---" antes)
+//  - como línea:         "Fuente: ..." / "**Fuente**: ..." / "**Fuentes:** ..." (hasta el final del párrafo)
+// La forma en negrita solo cuenta si va sola en su línea: "**Fuente**: F2" es una línea, no una sección.
+const SECCION_FUENTE =
+  /\n(?:-{3,}[ \t]*\n+)?[ \t]*(?:#{1,6}[ \t]*(?:FUENTES?|CITAS|REFERENCIAS)\b|\*\*(?:FUENTES?|CITAS|REFERENCIAS):?\*\*:?[ \t]*\n)[\s\S]*$/i;
 const LINEA_FUENTE = /\n+\*{0,2}FUENTES?(?:\s*:\s*\*{0,2}|\*{0,2}\s*:)[^\n]*(?:\n(?!\n)[^\n]*)*/gi;
 
 // Marcas de fragmento dentro del texto ("[F1]", "[F1, F3]", "(F2)"): las fichas de fuentes no

@@ -61,9 +61,9 @@ function json(method: string, body?: unknown): RequestInit {
 export const api = {
   // --- Usuarios ---
 
-  /** POST /api/auth/register: crea la cuenta (no inicia sesión). */
-  register(username: string, password: string): Promise<User> {
-    return request<User>('/api/auth/register', json('POST', { username, password }));
+  /** POST /api/auth/register: crea la cuenta con el rol elegido (no inicia sesión). */
+  register(username: string, password: string, role: UserRole = 'user'): Promise<User> {
+    return request<User>('/api/auth/register', json('POST', { username, password, role }));
   },
 
   /** POST /api/auth/login: devuelve el token de la sesión y el usuario. */

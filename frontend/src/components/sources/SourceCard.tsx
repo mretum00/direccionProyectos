@@ -7,56 +7,51 @@ interface SourceCardProps {
   onView: (source: Source) => void;
 }
 
+const CITATION_STATUS: Record<NonNullable<Source['citation_status']>, { label: string; className: string; title: string }> = {
+  verified: {
+    label: 'Cita comprobada',
+    className: 'insignia-exito',
+    title: 'La afirmación asociada tiene una cita literal localizada y validada por el backend',
+  },
+  cited: {
+    label: 'Citada por el modelo',
+    className: 'insignia-neutra',
+    title: 'El modelo la ha señalado como respaldo; esa declaración no valida por sí sola la afirmación',
+  },
+  retrieved: {
+    label: 'Recuperada',
+    className: 'insignia-neutra',
+    title: 'Fragmento recuperado y entregado al modelo, pero no citado como respaldo',
+  },
+};
+
 export function SourceCard({ source, onView }: SourceCardProps) {
-  const { label, icon: Icon, color } = SOURCE_TYPES[source.source_type] ?? SOURCE_TYPES.manual;
+  const type = SOURCE_TYPES[source.source_type] ?? SOURCE_TYPES.manual;
+  const status = CITATION_STATUS[source.citation_status ?? 'retrieved'] ?? CITATION_STATUS.retrieved;
   // Los fragmentos vienen con viñetas (•) pegadas: en la ficha se leen mejor como una sola línea.
   const excerpt = source.excerpt?.replace(/\s*•\s*/g, ' · ').replace(/^\s*·\s*/, '');
+  const meta = [type.label, source.section, source.page !== undefined && `pág. ${source.page}`, source.engine_version]
+    .filter(Boolean)
+    .join(' · ');
 
   return (
     <button
       type="button"
       onClick={() => onView(source)}
       title="Ver detalle de la fuente"
-      className="group w-full text-left rounded-lg bg-elevado border border-contraste/5 p-3 hover:border-marca-500/30 transition-colors"
+      className="group flex w-full items-start gap-3 rounded-lg border border-contraste/5 bg-elevado px-4 py-3 text-left transition-colors hover:border-marca-500/30"
     >
-      <div className="flex items-start gap-2.5">
-        <div className={`w-8 h-8 rounded-md flex items-center justify-center flex-shrink-0 ${color}`}>
-          <Icon className="w-4 h-4" />
+      <div className="min-w-0 flex-1 space-y-1">
+        <div className="flex items-center gap-2">
+          <span className="truncate text-xs font-medium text-texto-200">{source.document}</span>
+          <span className={`${status.className} flex-shrink-0 px-1.5 py-0.5 text-[10px]`} title={status.title}>
+            {status.label}
+          </span>
         </div>
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-medium text-texto-200 truncate">{source.document}</span>
-            <span className={`text-[11px] px-1.5 py-0.5 rounded ${color} flex-shrink-0`}>{label}</span>
-            <span
-              className={`text-[10px] px-1.5 py-0.5 rounded flex-shrink-0 ${
-                source.citation_status === 'verified'
-                  ? 'bg-exito-500/10 text-exito-300'
-                  : source.citation_status === 'cited'
-                    ? 'bg-marca-500/10 text-marca-300'
-                    : 'bg-contraste/10 text-texto-500'
-              }`}
-              title={source.citation_status === 'verified'
-                ? 'La afirmación asociada tiene una cita literal localizada y validada por el backend'
-                : source.citation_status === 'cited'
-                  ? 'El modelo la ha incluido en su sección FUENTE; esa declaración no valida por sí sola la afirmación'
-                  : 'Fragmento recuperado y entregado al modelo, pero no citado como respaldo'}
-            >
-              {source.citation_status === 'verified'
-                ? 'Cita comprobada'
-                : source.citation_status === 'cited'
-                  ? 'Citada por el modelo'
-                  : 'Recuperada'}
-            </span>
-          </div>
-          <div className="flex items-center gap-2 flex-wrap text-[11px] text-texto-500">
-            {source.section && <span>{source.section}</span>}
-            {source.page !== undefined && <span>· pág. {source.page}</span>}
-            {source.engine_version && <span className="text-marca-400">· {source.engine_version}</span>}
-          </div>
-          {excerpt && <p className="text-xs text-texto-500 mt-1.5 line-clamp-2">{excerpt}</p>}
-        </div>
-        <ChevronRight className="w-4 h-4 mt-2 flex-shrink-0 text-texto-600 group-hover:text-marca-400 transition-colors" />
+        <p className="text-[11px] text-texto-500">{meta}</p>
+        {excerpt && <p className="line-clamp-2 text-xs text-texto-400">{excerpt}</p>}
       </div>
+      <ChevronRight className="mt-0.5 h-4 w-4 flex-shrink-0 text-texto-600 transition-colors group-hover:text-marca-400" />
     </button>
   );
 }
