@@ -22,7 +22,7 @@ const END_TOASTS: Record<EndReason, ToastData> = {
   expired: {
     tone: 'aviso',
     title: 'Sesión cerrada',
-    description: 'Has entrado con tu usuario en otro dispositivo. Vuelve a iniciar sesión.',
+    description: 'Tu sesión ha caducado o ya no es válida. Vuelve a iniciar sesión.',
   },
   offline: {
     tone: 'peligro',
@@ -46,7 +46,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [toast],
   );
 
-  // Cualquier 401 del backend (sesión cerrada o abierta en otro sitio) devuelve al login.
+  // Si el token caduca o se invalida, el 401 devuelve al login.
   useEffect(() => {
     setUnauthorizedHandler(() => endSession('expired'));
   }, [endSession]);

@@ -133,6 +133,7 @@ VITE_API_URL=http://localhost:8000
 | `GROQ_API_KEY` | Solo para generar respuestas con Groq | — | Clave de Groq (secreto) |
 | `API_HOST` | No | `127.0.0.1` | Interfaz en la que escucha `python main.py` |
 | `API_PORT` | No | `8000` | Puerto del backend |
+| `SESSION_TTL_HOURS` | No | `8` | Horas de validez del token desde el inicio de sesión. Debe ser un entero positivo. |
 | `CORS_ORIGINS` | No | Ver `.env.example` | Orígenes permitidos, separados por comas. La plantilla admite `http://localhost:5173` y `http://127.0.0.1:5173` |
 | `LOG_LEVEL` | No | `INFO` | `DEBUG`, `INFO`, `WARNING`, `ERROR` |
 | `DB_NAME` | No | `thermodrive_rag.db` | BD vectorial (ruta relativa a la raíz del repo, o absoluta) |
@@ -306,10 +307,10 @@ La respuesta incluye el nivel de evidencia (`high`, `medium` o `insufficient`), 
  
 - Al iniciar sesión, el backend devuelve un **token**; el frontend lo guarda y lo envía en cada petición (`Authorization: Bearer <token>`).
 - En la BD solo se guarda su **hash** (`users.token_hash`).
-- Cada usuario tiene **una sola sesión activa**, que **no caduca automáticamente**. Se invalida al cerrar sesión, iniciar otra sesión con la misma cuenta o desactivar la cuenta. La cuenta se puede usar desde cualquier dispositivo con las mismas credenciales y el historial es el mismo en todos; si se entra desde un segundo dispositivo, la sesión del primero se cierra y el frontend lo avisa.
+- Cada usuario tiene **una sola sesión activa**, que **vence a las 8 horas por defecto** desde el inicio de sesión. `SESSION_TTL_HOURS` modifica ese plazo para las sesiones nuevas. Cerrar sesión, desactivar la cuenta o iniciar sesión de nuevo invalida el token anterior. El historial sigue asociado a la misma cuenta.
 - Si el token deja de ser válido, las rutas protegidas responden `401` y el frontend vuelve a la pantalla de login. Al abrir la app, el frontend comprueba el token con `GET /api/auth/me`.
 - Las contraseñas se guardan con PBKDF2-SHA256 (600.000 iteraciones) y sal aleatoria; el token es aleatorio y de la BD solo se conserva su hash SHA-256.
-**Limitación conocida del prototipo: las sesiones no caducan automáticamente.** Se acepta porque es un prototipo educativo de uso local, con datos ficticios y sin información sensible. En un entorno real habría que añadir una fecha de expiración al token (por ejemplo `token_expires_at`), rechazar los tokens caducados con `401`, limitar los intentos de inicio de sesión y servir la aplicación por HTTPS.
+Al actualizar desde una versión anterior, la migración conserva las cuentas y conversaciones. Los tokens previos a la introducción de la caducidad dejan de ser válidos y hay que iniciar sesión de nuevo.
 
 ### Roles y administración de cuentas
 
@@ -577,7 +578,7 @@ python -m pytest -o addopts= -m integration -v
 
 Pruebas que validan decisiones de alcance:
 
-- La autenticación, los roles y el aislamiento de historiales se comprueban con varias cuentas en `backend/tests/api/test_auth_roles.py` (11 pruebas): la contraseña no se guarda en claro, el registro solo crea cuentas de usuario y rechaza el rol administrador y los roles desconocidos, el cierre de sesión invalida el token, un usuario no puede leer, renombrar, duplicar ni borrar conversaciones de otro, un usuario normal recibe `403` en las rutas de administración, un administrador puede desactivar y reactivar cuentas, no puede quitarse su rol y no ve conversaciones ajenas.
+- La autenticación, los roles y el aislamiento de historiales se comprueban con varias cuentas en `backend/tests/api/test_auth_roles.py` (13 pruebas): la contraseña no se guarda en claro, el registro solo crea cuentas de usuario y rechaza el rol administrador y los roles desconocidos, el cierre de sesión invalida el token, un usuario no puede leer, renombrar, duplicar ni borrar conversaciones de otro, un usuario normal recibe `403` en las rutas de administración, un administrador puede desactivar y reactivar cuentas, no puede quitarse su rol y no ve conversaciones ajenas.
 - El registro de consultas fallidas ([sección 13](#13-registro-de-auditoría-de-consultas)) se valida en `backend/tests/api/test_chat_audit.py` y `backend/tests/unit/test_audit_log.py`.
 - El alcance de solo lectura de la documentación ([sección 17](#17-estado-del-proyecto-alcance-y-validación)) se valida en `backend/tests/api/test_documents.py`.
 
@@ -678,7 +679,7 @@ backend/                      API FastAPI
 | `Address already in use` / puerto ocupado | Otro proceso usa el 8000 o el 5173 | Cierra el proceso o cambia `API_PORT` (y `VITE_API_URL` y `CORS_ORIGINS` en consecuencia) |
 | El frontend dice que no puede conectar | `VITE_API_URL` incorrecta o servicios sin reiniciar | Revisa `VITE_API_URL`, comprueba que el backend responde en `/api/versions` y reinicia `npm run dev` |
 | Error de CORS en la consola del navegador | `CORS_ORIGINS` no incluye el origen del frontend | Añade el origen (p. ej. `http://localhost:5173`) y reinicia el backend |
-| Te devuelve siempre al login | Sesión cerrada o abierta en otro navegador (401) | Inicia sesión de nuevo; solo hay una sesión activa por usuario |
+| Te devuelve siempre al login | Sesión caducada, cerrada o abierta en otro navegador (401) | Inicia sesión de nuevo; solo hay una sesión activa por usuario |
 | «Cuenta desactivada. Contacta con un administrador» al iniciar sesión (403) | Un administrador desactivó la cuenta | Pide a un administrador que la active desde **Administración** |
 | No aparece el botón **Administración** | La cuenta no tiene rol `admin`, o la sesión se abrió antes de asignarlo | Pide a un administrador que cambie tu rol o usa el comando local de la sección 7. Después, cierra sesión y vuelve a entrar |
 | `403` en `/api/admin/...` | La cuenta no es administradora | Usa una cuenta con rol `admin` |
@@ -701,8 +702,12 @@ Si el problema persiste, ejecuta el backend con `LOG_LEVEL=DEBUG` en el `.env` y
 - No pongas secretos en variables con prefijo `VITE_`: llegan al navegador.
 - No subas registros reales de `backend/logs/`.
 - La clave de Groq va solo en `.env`, nunca en `.env.example`.
+- La página **Privacidad del prototipo** (`/privacidad`) está enlazada desde el acceso y desde **Sistema**. Explica los datos almacenados, el uso de Groq y la conservación actual. Las conversaciones se pueden borrar desde el historial. Las cuentas y los registros técnicos se conservan hasta que los elimina la persona responsable de la instalación.
 
 ### Comprobación de permisos y credenciales
+
+**Corrección 3-33.** Se comprobaron los permisos, la caducidad en el límite del plazo y la migración de SQLite con una base temporal. Las cuentas antiguas pudieron volver a autenticarse y recuperar su historial. En Edge, con la API real, se verificó que el aviso de privacidad es accesible con y sin sesión y que, al recargar con un token caducado, el navegador elimina la sesión y vuelve al acceso.
+
 
 **Corrección 3-27.** Las 11 pruebas de API pasaron en una base temporal, incluida la comprobación de que el registro rechaza el rol administrador y de que una cuenta normal no puede cambiar su propio rol. En Edge, con el frontend compilado y la API real, se comprobó el registro sin selector de rol, la asignación del primer administrador con el comando local, el acceso al panel solo con rol administrador y el cambio de rol desde el panel. El historial de la cuenta normal se mostró solo en su propia sesión.
 
@@ -710,7 +715,7 @@ Si el problema persiste, ejecuta el backend con `LOG_LEVEL=DEBUG` en el `.env` y
 **7 de diciembre de 2026 · commit revisado: `9070653`.**
 
 - **Permisos.** Pasaron las 10 pruebas de `backend/tests/api/test_auth_roles.py` en una base temporal. Se comprobó el aislamiento de conversaciones, el rechazo a cuentas sin rol administrativo en Administración, la desactivación de cuentas y la invalidación de sesiones al cerrar sesión. La versión revisada permitía elegir el rol administrador al registrarse. La corrección posterior limita el alta pública a cuentas de usuario.
-- **Credenciales.** Git ignora `.env` y la base de usuarios. Las contraseñas se almacenan con PBKDF2-SHA256 y sal aleatoria. El backend guarda el hash SHA-256 del token de sesión, y el navegador conserva el token en `localStorage`. La sesión carece de caducidad automática. Una compilación de Vite con un valor de prueba en `GROQ_API_KEY` confirmó que ese valor no aparecía en el JavaScript generado.
+- **Credenciales.** Git ignora `.env` y la base de usuarios. Las contraseñas se almacenan con PBKDF2-SHA256 y sal aleatoria. El backend guarda el hash SHA-256 del token de sesión, y el navegador conserva el token en `localStorage`. En el commit revisado, la sesión carecía de caducidad automática. Una compilación de Vite con un valor de prueba en `GROQ_API_KEY` confirmó que ese valor no aparecía en el JavaScript generado.
 - **Alcance del escaneo.** Se revisaron 839 objetos de texto del historial accesible de `origin/main` y `origin/frontend` mediante patrones de Groq, GitHub, OpenAI, AWS, Stripe y claves privadas PEM. No se encontraron coincidencias. La revisión excluyó archivos binarios, otros servicios y credenciales que no encajan en esos patrones.
 
 Para repetir la comprobación de permisos, activa el entorno virtual y ejecuta desde la raíz:
@@ -756,13 +761,13 @@ Validación: `backend/tests/api/test_chat_audit.py` y `backend/tests/unit/test_a
 | Roles administrador y usuario | Hecho: `role` y `active` en la tabla `users`, panel **Administración** y rutas `/api/admin/users` | [Sección 7](#roles-y-administración-de-cuentas) |
 | Persistencia tras reiniciar o actualizar | Hecho en ejecución local: `thermodrive_app.db` no se borra y se migra sola | [Sección 9](#9-actualizar-la-aplicación-conservando-los-datos) |
 | Compatibilidad con Docker | Hecho: `docker-compose.yml` guarda `thermodrive_app.db` en el volumen `app_data` (`APP_DB_NAME=/app/data/thermodrive_app.db`) | [Sección 8](#8-ejecución-con-docker) |
-| Pruebas con diferentes cuentas | Hecho: 11 pruebas automáticas y comprobación en el navegador con varias cuentas (administrador y usuarios), verificando que cada una ve solo su historial | `backend/tests/api/test_auth_roles.py` |
+| Pruebas con diferentes cuentas | Hecho: pruebas automáticas y comprobación en el navegador con varias cuentas (administrador y usuarios), verificando que cada una ve solo su historial | `backend/tests/api/test_auth_roles.py` |
 
 Decisiones de alcance:
 
 - El administrador **solo gestiona cuentas** (listar, cambiar rol, activar y desactivar); no accede a conversaciones ajenas, para proteger la privacidad de los técnicos.
 - Las cuentas se desactivan en lugar de borrarse, para no perder historiales por accidente.
-- Se mantiene **una sesión activa por cuenta**. La cuenta es utilizable desde cualquier dispositivo, pero entrar en otro cierra la sesión anterior. Admitir sesiones simultáneas requeriría una tabla de sesiones con caducidad y queda como mejora.
+- Se mantiene **una sesión activa por cuenta**. Entrar desde otro dispositivo invalida la sesión anterior. La caducidad se aplica desde el inicio de sesión.
 - No existe un rol de Supervisor: el perfil de consulta (`mechanic` o `user`) solo adapta la respuesta y no concede permisos.
 
 ### Instalación limpia (A-251)
@@ -795,4 +800,3 @@ La entrega reproducible es el repositorio con este README, `requirements.txt`, `
 ### Pendiente
 
 - Sesiones simultáneas en varios dispositivos (mejora de la tarea 8).
-- Caducidad de las sesiones (limitación conocida, [sección 7](#autenticación-y-sesiones)).

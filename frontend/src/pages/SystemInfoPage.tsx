@@ -53,6 +53,9 @@ export function SystemInfoPage() {
           en <code className="text-marca-400">backend/config.py</code>).
         </p>
       </div>
+      <p className="mt-4 text-sm">
+        <a href="/privacidad" className="text-marca-400 underline underline-offset-2">Privacidad del prototipo</a>
+      </p>
     </PageLayout>
   );
 }

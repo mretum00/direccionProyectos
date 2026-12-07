@@ -138,8 +138,8 @@ class User(AppModel):
     password_hash = TextField()                   # pbkdf2_sha256$iteraciones$sal$hash (nunca la contraseña)
     created_at = TextField()
     # Sesión actual. Solo se guarda el hash del token: si se filtra la BD, el token no sirve.
-    # None = sin sesión iniciada. Las sesiones no caducan.
     token_hash = TextField(null=True, unique=True)
+    token_expires_at = IntegerField(null=True)     # fecha límite como timestamp UTC
     # Rol: "admin" gestiona las cuentas; "user" hace consultas. El registro siempre crea "user";
     # el primer admin se crea con un script, nunca desde la API pública.
     role = TextField(default="user")
@@ -189,7 +189,7 @@ APP_TABLES = [User, Conversation, Message]
 
 
 def init_app_db() -> None:
-    """Crea las tablas de la aplicación si no existen (no toca las que ya hay)."""
+    """Crea o actualiza el esquema, conservando las cuentas y conversaciones."""
     settings.app_db_path.parent.mkdir(parents=True, exist_ok=True)
     with app_db.connection_context():
         # Antes de create_tables: este crea el índice único de users.token_hash y, si la columna aún
@@ -198,13 +198,13 @@ def init_app_db() -> None:
             _move_sessions_to_users()
         app_db.create_tables(APP_TABLES, safe=True)
         _add_message_selection_columns()
-        _add_user_role_columns()
+        _add_user_columns()
 
-def _add_user_role_columns() -> None:
-    """BD creadas antes de los roles: añade `role` y `active` a `users`.
-    Los usuarios que ya existían quedan como "user" y activos; el admin se asigna con el script."""
+
+def _add_user_columns() -> None:
+    """Añade los campos de roles y caducidad que falten en una BD anterior."""
     existing = {column.name for column in app_db.get_columns(User._meta.table_name)}
-    missing = [name for name in ("role", "active") if name not in existing]
+    missing = [name for name in ("role", "active", "token_expires_at") if name not in existing]
     if not missing:
         return
 

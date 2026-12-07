@@ -24,20 +24,23 @@ class UserRepository:
         with app_db.connection_context():
             return User.get_or_none(User.username == username)
 
-    def set_token(self, user: User, token_hash: str) -> None:
-        """Guarda la sesión nueva del usuario. Sustituye a la anterior, que deja de valer."""
+    def set_token(self, user: User, token_hash: str, expires_at: int) -> None:
+        """Guarda la sesión nueva con su caducidad y sustituye la anterior."""
         with app_db.connection_context():
-            User.update(token_hash=token_hash).where(User.id == user.id).execute()
+            User.update(token_hash=token_hash, token_expires_at=expires_at).where(User.id == user.id).execute()
 
-    def get_by_token(self, token_hash: str) -> User | None:
-        """Usuario cuyo token es este (None si no existe: sesión cerrada o abierta en otro sitio)."""
+    def get_by_token(self, token_hash: str, *, now: int) -> User | None:
+        """Devuelve la cuenta activa si el token existe y sigue vigente."""
         with app_db.connection_context():
-            return User.get_or_none(User.token_hash == token_hash)
+            return User.get_or_none(
+                (User.token_hash == token_hash) & User.active & (User.token_expires_at > now)
+            )
 
     def clear_token(self, token_hash: str) -> None:
         """Cierra la sesión de ese token (si existe)."""
         with app_db.connection_context():
-            User.update(token_hash=None).where(User.token_hash == token_hash).execute()
+            User.update(token_hash=None, token_expires_at=None).where(User.token_hash == token_hash).execute()
+
     def get_by_id(self, user_id: int) -> User | None:
         with app_db.connection_context():
             return User.get_or_none(User.id == user_id)
@@ -60,6 +63,7 @@ class UserRepository:
             cambios["active"] = active
             if not active:
                 cambios["token_hash"] = None
+                cambios["token_expires_at"] = None
         with app_db.connection_context():
             if cambios:
                 User.update(**cambios).where(User.id == user_id).execute()
