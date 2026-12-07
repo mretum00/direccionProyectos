@@ -1,6 +1,6 @@
-# ThermoDrive · Asistente técnico ARSOFT AI
+# BUG-IA · Asistente técnico ThermoDrive
  
-Asistente técnico basado en RAG (Retrieval-Augmented Generation) sobre la documentación del sistema ficticio **HTM-240 / ThermoDrive**. El usuario hace preguntas en lenguaje natural; el backend busca los fragmentos relevantes de los manuales, los pasa a un LLM (Groq) y devuelve la respuesta junto con las fuentes consultadas.
+Asistente técnico del proyecto educativo ARSOFT AI basado en RAG (Retrieval-Augmented Generation) sobre la documentación del sistema ficticio **HTM-240 / ThermoDrive**. El usuario hace preguntas en lenguaje natural; el backend busca los fragmentos relevantes de los manuales, los pasa a un LLM (Groq) y devuelve la respuesta junto con las fuentes consultadas.
  
 > **Aviso de uso educativo:** HTM-240 es un sistema ficticio utilizado con fines educativos. Esta aplicación no sustituye a los manuales oficiales ni a la evaluación de un profesional. La interfaz muestra este aviso de forma permanente.
  
@@ -303,6 +303,9 @@ La respuesta incluye el nivel de evidencia (`high`, `medium` o `insufficient`), 
 5. Gestión de conversaciones: **renombrar**, **marcar como favorita**, **duplicar** y **borrar**.
 6. Puedes cancelar una pregunta en curso: no se guardará.
 7. Tus conversaciones se guardan en el servidor y se cargan cada vez que inicias sesión, desde cualquier navegador.
+
+El botón de sol o luna del acceso y de la cabecera alterna entre tema claro y oscuro. La aplicación cambia el logo con el tema y recuerda la elección en ese navegador.
+
 ### Autenticación y sesiones
  
 - Al iniciar sesión, el backend devuelve un **token**; el frontend lo guarda y lo envía en cada petición (`Authorization: Bearer <token>`).

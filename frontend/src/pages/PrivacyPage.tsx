@@ -11,7 +11,7 @@ export function PrivacyPage({ signedIn }: PrivacyPageProps) {
         </a>
         <h1 className="text-2xl font-bold text-texto">Privacidad del prototipo</h1>
         <p>
-          ARSOFT AI es un prototipo educativo para consultar documentación ficticia de ThermoDrive HTM-240.
+          BUG-IA es el asistente del proyecto educativo ARSOFT AI para consultar documentación ficticia de ThermoDrive HTM-240.
           Usa una cuenta de prueba y evita escribir datos personales, contraseñas o claves en las consultas.
         </p>
         <section>

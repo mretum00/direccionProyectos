@@ -5,7 +5,7 @@
 /*
  * TEMA DE LA APLICACIÓN: único sitio donde se definen colores y estilos compartidos.
  *
- * 1. Paleta (:root): cambiar un valor aquí cambia ese color en toda la app.
+ * 1. Paletas (:root y [data-theme='light']): los colores se comparten en toda la app.
  *    Formato "R G B" (sin comas) para que Tailwind pueda aplicar opacidad: bg-contraste/5.
  *    tailwind.config.js las registra como clases (bg-fondo, text-marca-400, border-peligro-500/30...).
  * 2. Componentes (@layer components): botones, campos, tarjetas, avisos e insignias.
@@ -15,6 +15,7 @@
  * solo los de esta paleta.
  */
 :root {
+  color-scheme: dark;
   --color-fondo: 10 10 11;        /* #0a0a0b  fondo principal */
   --color-panel: 13 13 15;        /* #0d0d0f  barra lateral y cabecera */
   --color-tarjeta: 21 21 24;      /* #151518  tarjetas y paneles */
@@ -30,7 +31,7 @@
   --color-texto-600: 107 114 128; /* pistas secundarias (atajos, fechas): el más tenue legible */
   --color-texto-700: 55 65 81;    /* solo iconos decorativos, nunca texto */
 
-  /* Azul de marca (logo ARSOFT, #008BC2): botones, enlaces, selección y acentos.
+  /* Azul de marca (logo de BUG-IA, #008BC2): botones, enlaces, selección y acentos.
      Los demás tonos salen de mezclar ese azul con blanco o negro, así conservan el mismo matiz. */
   --color-marca-300: 102 185 218; /* #66B9DA  40 % blanco */
   --color-marca-400: 51 162 206;  /* #33A2CE  20 % blanco: texto y detalles sobre fondo oscuro */
@@ -50,6 +51,48 @@
   --color-peligro-500: 239 68 68;
 
   --color-sombra: 0 0 0;          /* capa oscura detrás de modales y del menú móvil */
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-fondo: 248 250 252;
+  --color-panel: 241 245 249;
+  --color-tarjeta: 255 255 255;
+  --color-elevado: 255 255 255;
+  --color-contraste: 15 23 42;
+
+  --color-texto: 15 23 42;
+  --color-texto-100: 23 36 56;
+  --color-texto-200: 30 41 59;
+  --color-texto-300: 51 65 85;
+  --color-texto-400: 71 85 105;
+  --color-texto-500: 78 92 111;
+  --color-texto-600: 89 103 123;
+  --color-texto-700: 100 116 139;
+
+  --color-marca-300: 0 86 122;
+  --color-marca-400: 0 92 130;
+  --color-marca-500: 0 110 153;
+  --color-marca-600: 0 88 122;
+
+  --color-exito-300: 20 83 45;
+  --color-exito-400: 22 101 52;
+  --color-exito-500: 21 128 61;
+  --color-aviso-300: 115 56 10;
+  --color-aviso-400: 133 65 11;
+  --color-aviso-500: 161 78 11;
+  --color-peligro-300: 127 29 29;
+  --color-peligro-400: 153 27 27;
+  --color-peligro-500: 185 28 28;
+}
+
+.logo-claro,
+:root[data-theme='light'] .logo-oscuro {
+  display: none;
+}
+
+:root[data-theme='light'] .logo-claro {
+  display: block;
 }
 
 @layer base {

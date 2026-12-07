@@ -4,7 +4,10 @@ import '@fontsource-variable/inter';
 import { AuthProvider } from './auth';
 import { ToastProvider } from './toast';
 import Root from './Root';
+import { applyTheme, readTheme } from './theme';
 import './index.css';
+
+applyTheme(readTheme());
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
