@@ -136,7 +136,7 @@ VITE_API_URL=http://localhost:8000
 | `CORS_ORIGINS` | No | Ver `.env.example` | Orígenes permitidos, separados por comas. La plantilla admite `http://localhost:5173` y `http://127.0.0.1:5173` |
 | `LOG_LEVEL` | No | `INFO` | `DEBUG`, `INFO`, `WARNING`, `ERROR` |
 | `DB_NAME` | No | `thermodrive_rag.db` | BD vectorial (ruta relativa a la raíz del repo, o absoluta) |
-| `APP_DB_NAME` | No | `thermodrive_app.db` | BD de usuarios, roles e historial (ruta relativa a la raíz del repo, o absoluta). En Docker debe apuntar a un volumen (por ejemplo `/data/thermodrive_app.db`) para conservar los datos al reiniciar o actualizar |
+| `APP_DB_NAME` | No | `thermodrive_app.db` | BD de usuarios, roles e historial (ruta relativa a la raíz del repo, o absoluta). En Docker debe apuntar a un volumen (en `docker-compose.yml`, `/app/data/thermodrive_app.db`) para conservar los datos al reiniciar o actualizar |
 | `MANUALS_DIR` | No | `manual_htm240` | Carpeta de manuales a indexar (relativa a `backend/db/`, o absoluta) |
 | `EMBEDDING_MODEL` | No | `intfloat/multilingual-e5-small` | Modelo de embeddings. **Debe ser el mismo al generar la BD y al responder**: la BD guarda el modelo con el que se generó y el backend se niega a usarla con otro |
 | `LLM_MODEL` | No | `openai/gpt-oss-20b` | Modelo de Groq |
@@ -553,10 +553,10 @@ La documentación web es de solo lectura: permite listar y abrir los PDF indexad
  
 ## 12. Pruebas automatizadas
  
-Instala las dependencias de desarrollo desde la raíz:
+Instala las dependencias del backend y pytest desde la raíz:
  
 ```bash
-python -m pip install -r requirements-dev.txt
+python -m pip install -r requirements.txt pytest
 ```
  
 Pruebas unitarias (las de integración se excluyen por defecto):
@@ -625,7 +625,6 @@ Los archivos de `backend/logs/` están excluidos de Git porque pueden contener t
 .env.example                  Plantilla de variables de entorno (se versiona)
 .env                          Variables reales (NO se versiona)
 requirements.txt              Dependencias de Python del backend
-requirements-dev.txt          Dependencias de desarrollo y pruebas
 thermodrive_rag.db            BD del RAG (la genera `python -m rag.ingestion.build_index`)
 thermodrive_app.db            Usuarios y chats (se crea sola; no se versiona)
 frontend/                     Interfaz React + Vite
@@ -686,7 +685,7 @@ backend/                      API FastAPI
 | Los cambios del `.env` no se aplican | Servicios no reiniciados | Reinicia backend y frontend |
 | Respuestas distintas o sin resultados tras cambiar de modelo de embeddings | La BD se generó con otro modelo | Regenera la BD RAG con el mismo `EMBEDDING_MODEL` |
 | `copy` o `cp` no funciona | Comando de otro sistema operativo | Windows: `copy`; Linux/macOS: `cp` |
-| `python -m pytest` no encuentra pytest | Faltan dependencias de desarrollo | `python -m pip install -r requirements-dev.txt` |
+| `python -m pytest` no encuentra pytest | pytest no está instalado | `python -m pip install pytest` |
  
 Si el problema persiste, ejecuta el backend con `LOG_LEVEL=DEBUG` en el `.env` y revisa la salida de la terminal.
  
@@ -713,9 +712,9 @@ La gestión de documentos desde la web es **de solo lectura**:
 | Abrir un PDF | Sí | `GET /api/documents/{filename}/file` |
 | Subir, sustituir o eliminar documentos | **No** (fuera de alcance) | Añadir o quitar los PDF en `MANUALS_DIR` y [regenerar la base RAG](#6-sistema-rag-generar-y-regenerar-la-base-documental) |
 
-No existe ningún endpoint de escritura sobre documentos. La variable `VITE_ENABLE_DOCUMENT_UPLOAD` está reservada y debe quedar en `false`. Ampliar este alcance requiere aprobación previa e implementar los endpoints con validación de archivos, permisos y pruebas.
+No existe ningún endpoint de escritura sobre documentos. Ampliar este alcance requiere aprobación previa e implementar los endpoints con validación de archivos, permisos y pruebas.
 
-Validación: `backend/tests/test_documents_solo_lectura.py`.
+Validación: `backend/tests/api/test_documents.py`.
 
 ### Registro de consultas fallidas (decidido)
 
