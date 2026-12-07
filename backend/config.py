@@ -81,6 +81,7 @@ class Settings:
 
     # --- Usuarios y chats ---
     chat_history_limit: int
+    session_ttl_hours: int
 
     # --- IA ---
     embedding_model: str
@@ -111,6 +112,10 @@ def load_settings() -> Settings:
     if not 0 <= overlap < chunk_max:
         raise ValueError("RAG_CHUNK_OVERLAP debe ser >= 0 y menor que RAG_CHUNK_MAX_CHARS")
 
+    session_ttl_hours = _get_number("SESSION_TTL_HOURS", 8)
+    if session_ttl_hours <= 0:
+        raise ValueError("SESSION_TTL_HOURS debe ser un entero positivo")
+
     return Settings(
         api_host=_get_str("API_HOST", "127.0.0.1"),
         api_port=_get_number("API_PORT", 8000),
@@ -124,6 +129,7 @@ def load_settings() -> Settings:
         manuals_dir=_resolve(BACKEND_DIR / "db", _get_str("MANUALS_DIR", "manual_htm240")),
         # Mensajes previos de la conversación que se usan para entender preguntas de seguimiento.
         chat_history_limit=_get_number("CHAT_HISTORY_LIMIT", 6),
+        session_ttl_hours=session_ttl_hours,
         # Debe ser el mismo al generar la BD y al responder: el backend lo comprueba al arrancar.
         embedding_model=_get_str("EMBEDDING_MODEL", "intfloat/multilingual-e5-small"),
         groq_api_key=os.getenv("GROQ_API_KEY") or None,

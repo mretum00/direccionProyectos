@@ -413,6 +413,9 @@ export function LoginPage({ mode, onLogin, onRegister }: LoginPageProps) {
         <p className="mt-4 text-center text-xs text-texto-500">
           Asistente de documentación técnica ARSOFT
         </p>
+        <p className="mt-2 text-center text-xs">
+          <a href="/privacidad" className="text-marca-400 underline underline-offset-2">Privacidad del prototipo</a>
+        </p>
       </section>
     </main>
   );

@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react';
 
 /**
  * Router mínimo basado en la History API (sin dependencias).
- * Rutas: "/" (asistente), "/login" (inicio de sesión) y "/register" (registro).
+ * Rutas del asistente, el acceso, el registro y la página pública de privacidad.
  */
-export type Route = '/' | '/login' | '/register';
+export type Route = '/' | '/login' | '/register' | '/privacidad';
 
-const ROUTES: Route[] = ['/', '/login', '/register'];
+const ROUTES: Route[] = ['/', '/login', '/register', '/privacidad'];
 const NAVIGATE_EVENT = 'app:navigate';
 
 function currentRoute(): Route {

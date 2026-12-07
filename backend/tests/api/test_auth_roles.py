@@ -6,6 +6,7 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from core import auth
 from db import models
 from db.models import ahora_iso
 from db.repositories import ConversationRepository, NewMessage, UserRepository
@@ -85,6 +86,44 @@ def test_logout_invalida_el_token(client):
     assert client.get("/api/auth/me", headers=cabecera).status_code == 200
     assert client.post("/api/auth/logout", headers=cabecera).status_code == 204
     assert client.get("/api/auth/me", headers=cabecera).status_code == 401
+
+
+def test_la_sesion_caduca_sin_renovar_su_plazo_y_el_historial_se_conserva(client, monkeypatch):
+    now = 1_800_000_000
+    monkeypatch.setattr(auth, "time", lambda: now)
+    cabecera = entrar(client, "ana")
+    conv = crear_conversacion("ana")
+    expires_at = now + auth.settings.session_ttl_hours * 3600
+    assert UserRepository().get_by_username("ana").token_expires_at == expires_at
+
+    now = expires_at - 1
+    assert client.get("/api/auth/me", headers=cabecera).status_code == 200
+    now = expires_at
+    assert client.get("/api/conversations", headers=cabecera).status_code == 401
+
+    login = client.post("/api/auth/login", json={"username": "ana", "password": "clave-segura-1"})
+    assert login.status_code == 200
+    nueva = {"Authorization": f"Bearer {login.json()['token']}"}
+    assert nueva != cabecera
+    assert client.get(f"/api/conversations/{conv}", headers=nueva).status_code == 200
+    assert client.get("/api/auth/me", headers=cabecera).status_code == 401
+
+
+def test_la_migracion_invalida_tokens_sin_caducidad_y_conserva_los_datos(client):
+    cabecera = entrar(client, "ana")
+    conv = crear_conversacion("ana")
+    with models.app_db.connection_context():
+        models.app_db.execute_sql("ALTER TABLE users DROP COLUMN token_expires_at")
+
+    models.init_app_db()
+    models.init_app_db()
+    assert client.get("/api/auth/me", headers=cabecera).status_code == 401
+    assert UserRepository().get_by_username("ana").token_expires_at is None
+
+    login = client.post("/api/auth/login", json={"username": "ana", "password": "clave-segura-1"})
+    assert login.status_code == 200
+    nueva = {"Authorization": f"Bearer {login.json()['token']}"}
+    assert client.get(f"/api/conversations/{conv}", headers=nueva).status_code == 200
 
 
 def test_historiales_independientes(client):
