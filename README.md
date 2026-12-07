@@ -703,6 +703,7 @@ Validación: `backend/tests/test_chat_registro.py` y `backend/tests/test_registr
 | Roles administrador y usuario | Hecho: `role` y `active` en la tabla `users`, panel **Administración** y rutas `/api/admin/users` | [Sección 7](#roles-y-administración-de-cuentas) |
 | Persistencia tras reiniciar o actualizar | Hecho en ejecución local: `thermodrive_app.db` no se borra y se migra sola | [Sección 9](#9-actualizar-la-aplicación-conservando-los-datos) |
 | Compatibilidad con Docker | Hecho: `docker-compose.yml` guarda `thermodrive_app.db` en el volumen `app_data` (`APP_DB_NAME=/app/data/thermodrive_app.db`) | [Sección 8](#8-ejecución-con-docker) |
+| Política de privacidad | Hecho: página pública `/privacidad`, enlazada desde el inicio de sesión y desde el historial | [`docs/POLITICA_PRIVACIDAD.md`](docs/POLITICA_PRIVACIDAD.md) |
 | Pruebas con diferentes cuentas | Hecho: 8 pruebas automáticas y comprobación manual en el navegador con varias cuentas (administrador y usuarios), verificando que cada una ve solo su historial | `backend/tests/test_auth_roles.py` |
 
 Decisiones de alcance:

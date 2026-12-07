@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { AlertCircle, CheckCircle2, Eye, EyeOff, Info, Loader2, LockKeyhole, UserPlus } from 'lucide-react';
+import { Link } from '@/components/ui/Link';
 import { Logo } from '@/components/ui/Logo';
 import type { ToastData } from '@/components/ui/Toast';
 import { navigate } from '@/router';
@@ -411,7 +412,10 @@ export function LoginPage({ mode, onLogin, onRegister }: LoginPageProps) {
         </p>
 
         <p className="mt-4 text-center text-xs text-texto-500">
-          Asistente de documentación técnica ARSOFT
+          Asistente de documentación técnica ARSOFT ·{' '}
+          <Link to="/privacidad" className="text-marca-400 hover:text-marca-300 hover:underline">
+            Política de privacidad
+          </Link>
         </p>
       </section>
     </main>

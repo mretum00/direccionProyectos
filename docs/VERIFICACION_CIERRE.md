@@ -45,7 +45,7 @@ Tras las correcciones: typecheck y lint OK, imagen del frontend reconstruida y v
 
 | Entregable | Ubicación | Resultado (04/12/2026) |
 |---|---|---|
-| Pruebas de la interfaz con Playwright (backend simulado) | `frontend/tests/e2e/*.spec.ts` | **56 OK**, 0 fallos, 2 omitidas a propósito (casos solo de escritorio o solo de móvil); 29 pruebas × escritorio y móvil |
+| Pruebas de la interfaz con Playwright (backend simulado) | `frontend/tests/e2e/*.spec.ts` | **60 OK**, 0 fallos, 2 omitidas a propósito (casos solo de escritorio o solo de móvil); 31 pruebas × escritorio y móvil (07/12: +2 de la política de privacidad) |
 | Prueba de humo contra la aplicación desplegada | `frontend/tests/e2e/real/stack-real.spec.ts` | Registro e inicio de sesión reales: OK. Catálogo real y PDF: OK. Consulta real con referencias: **FALLO por la clave de Groq** |
 | Pruebas de la API desplegada | `backend/evaluation/e2e_verificacion.py` | 23/27 (los 4 fallos son la clave de Groq) |
 | GitHub Actions | `.github/workflows/pruebas.yml` | Preparado pero **no subido**: hace falta un token con permiso `workflow` |

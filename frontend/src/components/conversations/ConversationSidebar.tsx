@@ -6,6 +6,7 @@ import { ConversationItem } from './ConversationItem';
 import { ConversationSearch } from './ConversationSearch';
 import { Logo } from '@/components/ui/Logo';
 import { groupConversationsByDate } from '@/utils/dateUtils';
+import { Link } from '@/components/ui/Link';
 
 interface SidebarProps {
   onNavigate: () => void;
@@ -65,6 +66,12 @@ export function Sidebar({ onNavigate }: SidebarProps) {
             </div>
           ))
         )}
+      </div>
+
+      <div className="px-4 py-2 border-t border-contraste/5 flex-shrink-0">
+        <Link to="/privacidad" className="text-[11px] text-texto-500 hover:text-texto-300 hover:underline">
+          Política de privacidad
+        </Link>
       </div>
 
       <ConversationSearch open={searchOpen} onClose={() => setSearchOpen(false)} onNavigate={onNavigate} />

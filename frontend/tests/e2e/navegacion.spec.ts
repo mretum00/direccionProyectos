@@ -88,3 +88,29 @@ test.describe('Adaptación a la pantalla', () => {
     await expect(page.getByRole('button', { name: 'Abrir historial de conversaciones' })).toBeHidden();
   });
 });
+
+test.describe('Política de privacidad', () => {
+  test('se puede leer sin sesión desde el inicio de sesión', async ({ page }) => {
+    await page.goto('/login');
+    await page.getByRole('link', { name: 'Política de privacidad' }).click();
+    await expect(page).toHaveURL(/\/privacidad$/);
+    await expect(page.getByRole('heading', { name: 'Política de privacidad', level: 1 })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '2. Qué datos se guardan' })).toBeVisible();
+    expect(await overflowingElements(page)).toEqual([]);
+
+    await page.getByRole('link', { name: 'Volver al inicio de sesión' }).click();
+    await expect(page).toHaveURL(/\/login$/);
+  });
+
+  test('con sesión se abre desde el historial y vuelve al asistente', async ({ page, signIn }) => {
+    await signIn();
+    const width = page.viewportSize()?.width ?? 1280;
+    if (width < 1024) await page.getByRole('button', { name: 'Abrir historial de conversaciones' }).click();
+    await page.getByRole('link', { name: 'Política de privacidad' }).filter({ visible: true }).click();
+    await expect(page).toHaveURL(/\/privacidad$/);
+
+    await page.getByRole('link', { name: 'Volver al asistente' }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole('heading', { name: '¿En qué puedo ayudarte?' })).toBeVisible();
+  });
+});
