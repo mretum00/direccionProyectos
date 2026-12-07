@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { AlertCircle, CheckCircle2, Eye, EyeOff, Info, Loader2, LockKeyhole, UserPlus } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import type { ToastData } from '@/components/ui/Toast';
 import { navigate } from '@/router';
 import { ApiError } from '@/services/api';
@@ -232,9 +233,7 @@ export function LoginPage({ mode, onLogin, onRegister }: LoginPageProps) {
       >
         <div className="mb-8 flex items-center justify-between gap-3">
           <Logo />
-          <span className="whitespace-nowrap text-xs text-texto-400">
-            ThermoDrive HTM-240
-          </span>
+          <ThemeToggle />
         </div>
 
         <div className="mb-6">
@@ -411,7 +410,7 @@ export function LoginPage({ mode, onLogin, onRegister }: LoginPageProps) {
         </p>
 
         <p className="mt-4 text-center text-xs text-texto-500">
-          Asistente de documentación técnica ARSOFT
+          Asistente de documentación técnica de ThermoDrive HTM-240
         </p>
         <p className="mt-2 text-center text-xs">
           <a href="/privacidad" className="text-marca-400 underline underline-offset-2">Privacidad del prototipo</a>
