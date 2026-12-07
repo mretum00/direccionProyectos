@@ -12,9 +12,9 @@ router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 @router.post("/register", response_model=UserOut, status_code=status.HTTP_201_CREATED)
 def register(body: RegisterRequest):
-    """Crea la cuenta con el rol elegido (usuario o administrador). No inicia sesión."""
+    """Crea una cuenta de usuario. No inicia sesión."""
     try:
-        return UserOut.model_validate(auth.registrar(body.username, body.password, body.role))
+        return UserOut.model_validate(auth.registrar(body.username, body.password))
     except UsernameTakenError as exc:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Ese usuario ya existe") from exc
 
