@@ -12,3 +12,4 @@ python-dotenv>=1.0.0
 # Peewee 4 trae sus propios tipos (peewee-stubs): sin ellos el editor marca errores falsos en los modelos
 peewee>=4.5.0
 groq>=0.30.0
+Python-multipart>=0.0.5

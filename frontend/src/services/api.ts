@@ -37,7 +37,9 @@ export function setUnauthorizedHandler(handler: () => void): void {
  */
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
-  if (init.body) headers.set('Content-Type', 'application/json');
+  if (typeof init.body === 'string') {
+  headers.set('Content-Type', 'application/json');
+  }
   const token = currentToken();
   if (token) headers.set('Authorization', `Bearer ${token}`);
 
@@ -90,6 +92,17 @@ export const api = {
       throw new Error('Respuesta inválida del servidor');
     }
     return reply;
+  },
+    /** POST /api/voice/transcribe: envía la grabación y devuelve el texto transcrito. */
+  transcribirAudio(archivo: File, signal?: AbortSignal): Promise<{ text: string }> {
+    const formulario = new FormData();
+    formulario.append('file', archivo);
+
+    return request<{ text: string }>('/api/voice/transcribe', {
+      method: 'POST',
+      body: formulario,
+      signal,
+    });
   },
 
   /** POST /api/chat/{message_id}/cancel: la pregunta no se guarda (y se borra si ya estaba guardada). */

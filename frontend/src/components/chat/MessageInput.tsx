@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Send, Square } from 'lucide-react';
+import { VoiceButton } from './VoiceButton';
 
 const MAX_TEXTAREA_HEIGHT_PX = 120;
 
@@ -64,6 +65,19 @@ export function MessageInput({ ready, loading, blocked = false, onSend, onCancel
             readOnly={loading}
             className="flex-1 bg-transparent text-sm leading-5 py-1.5 text-texto placeholder-texto-500 outline-none resize-none read-only:opacity-50"
           />
+           
+          {!loading && !blocked && (
+            <VoiceButton
+              onTranscript={(dictado) => {
+                setText((actual) => {
+                  const separador = actual && !/\s$/.test(actual) ? ' ' : '';
+                  return actual + separador + dictado;
+                });
+                textareaRef.current?.focus();
+              }}
+            />
+          )}
+
           {loading ? (
             <button
               type="button"
