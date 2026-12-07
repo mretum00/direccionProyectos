@@ -60,18 +60,18 @@ def test_contrasena_no_se_guarda_en_claro(client):
     assert user.password_hash.startswith("pbkdf2_sha256$")
 
 
-def test_registro_por_defecto_es_usuario(client):
-    r = client.post("/api/auth/register", json={"username": "normal", "password": "clave-segura-1"})
+@pytest.mark.parametrize("role_body", [{}, {"role": "user"}])
+def test_registro_crea_una_cuenta_normal(client, role_body):
+    r = client.post("/api/auth/register", json={"username": "normal", "password": "clave-segura-1", **role_body})
     assert r.status_code == 201
     assert r.json()["role"] == "user"
 
 
-def test_registro_como_administrador(client):
+def test_registro_publico_rechaza_el_rol_administrador(client):
     r = client.post("/api/auth/register",
                     json={"username": "jefa", "password": "clave-segura-1", "role": "admin"})
-    assert r.status_code == 201
-    assert r.json()["role"] == "admin"
-    assert UserRepository().get_by_username("jefa").role == "admin"
+    assert r.status_code == 422
+    assert UserRepository().get_by_username("jefa") is None
 
 
 def test_registro_rechaza_un_rol_desconocido(client):
@@ -108,6 +108,9 @@ def test_historiales_independientes(client):
 def test_usuario_normal_no_accede_a_admin(client):
     cabecera = entrar(client, "ana")
     assert client.get("/api/admin/users", headers=cabecera).status_code == 403
+    user_id = UserRepository().get_by_username("ana").id
+    assert client.patch(f"/api/admin/users/{user_id}", json={"role": "admin"}, headers=cabecera).status_code == 403
+    assert UserRepository().get_by_username("ana").role == "user"
     assert client.get("/api/admin/users").status_code == 401
 
 

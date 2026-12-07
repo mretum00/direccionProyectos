@@ -271,8 +271,8 @@ class Credentials(BaseModel):
 
 class RegisterRequest(Credentials):
     password: str = Field(min_length=8, max_length=128)
-    # Tipo de cuenta que se elige al registrarse. Si no se indica, usuario normal.
-    role: Literal["admin", "user"] = "user"
+    # Conserva la compatibilidad con los clientes que envían explícitamente "user".
+    role: Literal["user"] = "user"
 
     @field_validator("username")
     @classmethod

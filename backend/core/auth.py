@@ -58,12 +58,9 @@ def _hash_token(token: str) -> str:
 _HASH_FALSO = hashear_password(secrets.token_hex(8))
 
 
-def registrar(username: str, password: str, role: str = "user") -> User:
-    """Crea la cuenta con el rol elegido en el formulario de registro ("user" o "admin").
-
-    Si el nombre ya está cogido lanza UsernameTakenError.
-    """
-    return repositorio.create(username, hashear_password(password), role)
+def registrar(username: str, password: str) -> User:
+    """Crea una cuenta de usuario para el registro público."""
+    return repositorio.create(username, hashear_password(password))
 
 
 def iniciar_sesion(username: str, password: str) -> tuple[str, User]:
