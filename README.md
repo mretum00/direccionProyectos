@@ -641,6 +641,8 @@ frontend/                     Interfaz React + Vite
   src/hooks/                  useChat, useConversations
   src/auth.tsx                Sesión
   src/services/api.ts         Único punto de llamada al backend
+  src/assets/logo_bugia/      Originales del logo de BUG-IA (SVG y PNG, versión clara y oscura)
+  public/                     Logos que sirve la web (bug-ia-dark.png, bug-ia-light.png; también son el favicon)
 backend/                      API FastAPI
   config.py                   Única lectura de variables de entorno
   main.py                     Arranque, CORS, registro de rutas y comprobación de la BD del RAG

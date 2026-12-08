@@ -70,10 +70,12 @@
   --color-texto-600: 89 103 123;
   --color-texto-700: 100 116 139;
 
-  --color-marca-300: 0 86 122;
-  --color-marca-400: 0 92 130;
-  --color-marca-500: 0 110 153;
-  --color-marca-600: 0 88 122;
+  /* Misma escala de azul que el tema oscuro (#008BC2): botones, degradados y fondos usan los mismos tonos.
+     Solo los tonos de texto (300 y 400) se mezclan con negro en vez de con blanco, para leerse sobre fondo claro. */
+  --color-marca-300: 0 83 116;    /* #005374  40 % negro */
+  --color-marca-400: 0 111 155;   /* #006F9B  20 % negro: texto y detalles sobre fondo claro */
+  --color-marca-500: 0 139 194;   /* #008BC2  azul exacto del logo */
+  --color-marca-600: 0 111 155;   /* #006F9B  20 % negro: degradados y hover */
 
   --color-exito-300: 20 83 45;
   --color-exito-400: 22 101 52;
