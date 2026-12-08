@@ -46,7 +46,7 @@ export function RiskLevel({ risk }: { risk?: RiskAssessment }) {
         <ChevronDown className={`h-3 w-3 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
-        <div className="space-y-1.5 pl-1 text-xs leading-relaxed text-texto-400">
+        <div className="space-y-1.5 pl-1 text-xs leading-relaxed text-texto-400 animate-in">
           <ul className="list-disc space-y-1 pl-4 marker:text-texto-600">
             {risk.reasons.map((reason) => (
               <li key={reason}>{reason}</li>
@@ -131,7 +131,7 @@ function CheckRow({ tone, title, chip, summary, items, note }: CheckRowProps) {
         </button>
       )}
       {open && (
-        <div className="space-y-2 pt-1">
+        <div className="space-y-2 pt-1 animate-in">
           {items.map((item, index) => (
             <div key={`${index}-${item.text}`} className="space-y-1.5 rounded-md bg-fondo/50 px-3 py-2">
               <div className="flex flex-wrap items-center gap-2">

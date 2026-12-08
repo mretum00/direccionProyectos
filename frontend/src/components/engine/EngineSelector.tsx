@@ -71,7 +71,7 @@ function SelectorPanel({ versions, initial, prompted, onApply, onCancel }: Selec
   const missing = missingSelection(draft);
 
   return (
-    <div className="absolute right-0 top-full mt-2 w-[22rem] max-w-[calc(100vw-2rem)] panel-flotante z-50 overflow-hidden animate-in">
+    <div className="absolute right-0 top-full mt-2 w-[22rem] max-w-[calc(100vw-2rem)] panel-flotante z-50 overflow-hidden origin-top-right animate-pop-in">
       <div className="px-5 pt-4 pb-3">
         <h3 className="text-sm font-semibold text-texto">Configura tu consulta</h3>
         <p className="mt-0.5 text-xs text-texto-400">Adaptamos las respuestas a tu motor y a tu forma de trabajar.</p>

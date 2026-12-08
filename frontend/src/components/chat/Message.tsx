@@ -1,6 +1,7 @@
 import { memo, type ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
-import { Bot, Settings2, CircleHelp, SearchX } from 'lucide-react';
+import { Settings2, CircleHelp, SearchX } from 'lucide-react';
+import logoAzul from '@/assets/logo_bugia/logo-bugia-azul.svg';
 import { useAppStore } from '@/store/appStore';
 import type { AnswerMeta, ChatMessage, ClarificationKind } from '@/types/chat';
 import { EvidencePanel } from '@/components/sources/EvidencePanel';
@@ -93,9 +94,7 @@ function AssistantRow({ children }: { children: ReactNode }) {
   return (
     <div className="flex justify-start animate-in">
       <div className="flex items-start gap-2.5 max-w-[88%] w-full">
-        <div className="icono-marca w-8 h-8 rounded-full">
-          <Bot className="w-4 h-4 text-sobre-marca" />
-        </div>
+        <img src={logoAzul} alt="" className="w-8 h-8 flex-shrink-0 rounded-lg" />
         <div className="flex-1 min-w-0 space-y-4 pt-1">{children}</div>
       </div>
     </div>

@@ -102,7 +102,7 @@ export default function App() {
 
   return (
     <AppStoreContext.Provider value={store}>
-      <div className="flex h-screen bg-fondo text-texto-100 overflow-hidden">
+      <div className="flex h-screen bg-fondo text-texto-100 overflow-hidden animate-fade-in">
         {/* Sidebar - desktop */}
         <div className="hidden lg:flex w-72 flex-shrink-0">
           <Sidebar onNavigate={() => setPage('chat')} />
@@ -111,8 +111,8 @@ export default function App() {
         {/* Sidebar - mobile drawer */}
         {sidebarOpen && (
           <>
-            <div className="capa-fondo z-40 lg:hidden" onClick={() => setSidebarOpen(false)} />
-            <div className="fixed left-0 top-0 bottom-0 w-72 z-50 lg:hidden">
+            <div className="capa-fondo z-40 lg:hidden animate-fade-in" onClick={() => setSidebarOpen(false)} />
+            <div className="fixed left-0 top-0 bottom-0 w-72 z-50 lg:hidden animate-slide-in-left">
               <Sidebar onNavigate={() => { setPage('chat'); setSidebarOpen(false); }} />
             </div>
           </>
@@ -125,7 +125,8 @@ export default function App() {
             onPageChange={setPage}
             onMenuClick={() => setSidebarOpen(true)}
           />
-          <div className="flex-1 overflow-hidden">
+          {/* key: al cambiar de sección el contenedor se monta de nuevo y la sección entra con un fundido. */}
+          <div key={page} className="flex-1 overflow-hidden animate-page-in">
             {page === 'chat' && <ChatWindow />}
             {page === 'documents' && <DocumentsPage />}
             {page === 'system' && <SystemInfoPage />}

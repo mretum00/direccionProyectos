@@ -292,7 +292,7 @@ export function ReasoningSteps({ steps }: ReasoningStepsProps) {
       </button>
 
       {open && (
-        <ol className="space-y-4 rounded-lg border border-contraste/5 bg-elevado/40 p-4">
+        <ol className="space-y-4 rounded-lg border border-contraste/5 bg-elevado/40 p-4 animate-in">
           {phases.map((step, i) => (
             <StepItem key={i} step={step} number={i + 1} last={i === phases.length - 1} />
           ))}

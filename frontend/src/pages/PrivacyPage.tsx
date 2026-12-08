@@ -5,7 +5,7 @@ interface PrivacyPageProps {
 export function PrivacyPage({ signedIn }: PrivacyPageProps) {
   return (
     <main className="min-h-screen bg-fondo px-4 py-10 text-texto sm:px-8">
-      <article className="tarjeta mx-auto max-w-2xl space-y-5 p-6 text-sm leading-relaxed text-texto-300 sm:p-8">
+      <article className="tarjeta mx-auto max-w-2xl space-y-5 p-6 text-sm leading-relaxed text-texto-300 sm:p-8 animate-page-in">
         <a href={signedIn ? '/' : '/login'} className="text-marca-400 underline underline-offset-2">
           {signedIn ? 'Volver al asistente' : 'Volver al acceso'}
         </a>

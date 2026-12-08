@@ -81,7 +81,7 @@ export function EvidencePanel({ sources }: { sources: Source[] }) {
               : `Ver ${plural(retrieved.length, 'fragmento no citado', 'fragmentos no citados')}`}
           </ToggleButton>
           {showRetrieved && (
-            <div className="space-y-2">
+            <div className="space-y-2 animate-in">
               {retrieved.map((source) => (
                 <SourceCard key={source.id} source={source} onView={setSelected} />
               ))}

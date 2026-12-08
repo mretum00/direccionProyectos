@@ -1,4 +1,4 @@
-import { Bot } from 'lucide-react';
+import logoAzul from '@/assets/logo_bugia/logo-bugia-azul.svg';
 
 interface WelcomeScreenProps {
   onSuggestion: (text: string) => void;
@@ -27,9 +27,7 @@ export function WelcomeScreen({ onSuggestion }: WelcomeScreenProps) {
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] text-center py-12">
       <div className="relative mb-6">
-        <div className="icono-marca w-16 h-16 rounded-2xl shadow-xl shadow-marca-500/20">
-          <Bot className="w-8 h-8 text-sobre-marca" />
-        </div>
+        <img src={logoAzul} alt="" className="w-16 h-16 rounded-2xl shadow-xl shadow-marca-500/20" />
       </div>
 
       <h2 className="text-2xl font-bold text-texto mb-2">¿En qué puedo ayudarte?</h2>

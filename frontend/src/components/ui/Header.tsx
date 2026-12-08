@@ -36,7 +36,7 @@ export function Header({ page, onPageChange, onMenuClick }: HeaderProps) {
           onClick={onMenuClick}
           aria-label="Abrir historial de conversaciones"
           title="Historial de conversaciones"
-          className="lg:hidden p-1.5 rounded-md hover:bg-contraste/5 text-texto-400"
+          className="lg:hidden p-1.5 rounded-md hover:bg-contraste/5 text-texto-400 transition motion-safe:active:scale-90"
         >
           <Menu className="w-5 h-5" />
         </button>
@@ -56,7 +56,7 @@ export function Header({ page, onPageChange, onMenuClick }: HeaderProps) {
             aria-label={label}
             aria-current={page === id ? 'page' : undefined}
             title={label}
-            className={`flex items-center gap-1.5 px-1.5 sm:px-2 md:px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+            className={`flex items-center gap-1.5 px-1.5 sm:px-2 md:px-3 py-1.5 rounded-md text-xs font-medium transition motion-safe:active:scale-95 ${
               page === id
                 ? 'bg-marca-500/10 text-marca-400'
                 : 'text-texto-400 hover:text-texto-200 hover:bg-contraste/5'
@@ -77,7 +77,7 @@ export function Header({ page, onPageChange, onMenuClick }: HeaderProps) {
           </span>
           <button
             onClick={() => void logout()}
-            className="p-1.5 rounded-md text-texto-400 hover:text-texto-200 hover:bg-contraste/5"
+            className="p-1.5 rounded-md text-texto-400 hover:text-texto-200 hover:bg-contraste/5 transition motion-safe:active:scale-90"
             aria-label="Cerrar sesión"
             title="Cerrar sesión"
           >

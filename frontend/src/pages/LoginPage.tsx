@@ -229,14 +229,15 @@ export function LoginPage({ mode, onLogin, onRegister }: LoginPageProps) {
     <main className="min-h-screen bg-fondo text-texto-100 flex items-center justify-center px-4 py-10">
       <section
         aria-labelledby="login-title"
-        className="panel-flotante w-full max-w-md rounded-2xl p-6 sm:p-8"
+        className="panel-flotante w-full max-w-md rounded-2xl p-6 sm:p-8 animate-pop-in"
       >
         <div className="mb-8 flex items-center justify-between gap-3">
           <Logo />
           <ThemeToggle />
         </div>
 
-        <div className="mb-6">
+        {/* key: al pasar de «Acceso» a «Crear cuenta» (y al revés) el título entra con un fundido. */}
+        <div key={mode} className="mb-6 animate-in">
           {/* Icono junto al título, igual que en las cabeceras del resto de páginas. */}
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-marca-500/10">

@@ -131,7 +131,7 @@
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all
       focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca-400
-      disabled:cursor-not-allowed;
+      disabled:cursor-not-allowed motion-safe:enabled:active:scale-[0.97];
   }
   /* Acción principal de la pantalla (enviar, aplicar, iniciar sesión, nueva conversación). */
   .btn-primario {
@@ -168,7 +168,7 @@
   }
   /* Tarjeta que se puede pulsar (sugerencias, documentos, fuentes). */
   .tarjeta-interactiva {
-    @apply tarjeta transition-colors hover:border-marca-500/30 hover:bg-marca-500/5;
+    @apply tarjeta transition hover:border-marca-500/30 hover:bg-marca-500/5 motion-safe:active:scale-[0.99];
   }
   /* Superficie que flota sobre el resto (modales, menús desplegables, formulario de acceso). */
   .panel-flotante {
@@ -177,10 +177,6 @@
   /* Fila de una lista (documentos, información del sistema): se combina con .tarjeta o .tarjeta-interactiva. */
   .fila {
     @apply flex items-center gap-3 rounded-lg p-3;
-  }
-  /* Círculo o cuadrado con el degradado de marca (avatar del asistente, icono de bienvenida). */
-  .icono-marca {
-    @apply flex flex-shrink-0 items-center justify-center bg-gradient-to-br from-marca-500 to-marca-600 text-sobre-marca;
   }
   /* Avisos flotantes (src/toast.tsx): se apilan abajo a la derecha, el más nuevo abajo. */
   .pila-toasts {
@@ -233,17 +229,78 @@
   }
 }
 
-/* Entrada suave de los mensajes del chat. */
+/*
+ * Animaciones de la interfaz: cortas (200-300 ms), solo de entrada y sin rebotes, para que los cambios
+ * se noten sin estorbar. Con «reducir movimiento» activado en el sistema se desactivan (final del archivo).
+ */
 @layer utilities {
+  /* Mensajes del chat y contenido que se despliega (pasos seguidos, motivos, fragmentos). */
   .animate-in {
     animation: fadeIn 0.3s ease-out;
   }
-}
-
-/* Aviso (toast): entra deslizándose desde la derecha. */
-@layer utilities {
+  /* Cambio de sección (Chat, Documentación, Sistema, Administración). */
+  .animate-page-in {
+    animation: fadeIn 0.25s ease-out;
+  }
+  /* Aparición sin desplazamiento: la app al iniciar sesión y las capas oscuras de fondo. */
+  .animate-fade-in {
+    animation: fadeOnly 0.2s ease-out;
+  }
+  /* Superficies que flotan (modales, formulario de acceso, menú de configuración): crecen un poco al abrirse. */
+  .animate-pop-in {
+    animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  /* Menú lateral en móvil: entra desde la izquierda. */
+  .animate-slide-in-left {
+    animation: slideInLeft 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  /* Aviso (toast): entra deslizándose desde la derecha. */
   .animate-toast-in {
     animation: toastIn 0.25s ease-out;
+  }
+  /* Icono del botón de tema: el sol y la luna giran al cambiar. */
+  .animate-icon-swap {
+    animation: iconSwap 0.3s ease-out;
+  }
+}
+
+@keyframes fadeOnly {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes iconSwap {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1);
   }
 }
 
@@ -283,4 +340,24 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: rgb(var(--color-contraste) / 0.2);
+}
+
+/* Cambio de tema: fundido de toda la página (View Transitions, src/theme.ts). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+  animation-timing-function: ease-in-out;
+}
+
+/* «Reducir movimiento» en el sistema: sin animaciones de entrada. Los indicadores de carga siguen girando. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-in,
+  .animate-page-in,
+  .animate-fade-in,
+  .animate-pop-in,
+  .animate-slide-in-left,
+  .animate-toast-in,
+  .animate-icon-swap {
+    animation: none;
+  }
 }
