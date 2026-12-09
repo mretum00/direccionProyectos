@@ -8,7 +8,7 @@ import { EvidencePanel } from '@/components/sources/EvidencePanel';
 import { Callout, CalloutButton } from '@/components/ui/Callout';
 import { ReasoningSteps } from './ReasoningSteps';
 import { AutomaticChecks, RiskLevel, SafetyAlerts } from './Checks';
-import { parseAnswer, stripSourceReferences, type ParsedAnswer } from '@/utils/answer';
+import { parseAnswer, separateInlineSteps, stripSourceReferences, type ParsedAnswer } from '@/utils/answer';
 
 // Estilos del markdown definidos como variantes de Tailwind sobre el contenedor:
 // evita crear un objeto `components` nuevo (y castear a any) en cada render.
@@ -31,7 +31,8 @@ const MARKDOWN_CLASSES = [
 function Markdown({ children }: { children: string }) {
   return (
     <div className={MARKDOWN_CLASSES}>
-      <ReactMarkdown>{children}</ReactMarkdown>
+      {/* Los pasos que el modelo escribió seguidos en un párrafo se muestran como lista. */}
+      <ReactMarkdown>{separateInlineSteps(children)}</ReactMarkdown>
     </div>
   );
 }

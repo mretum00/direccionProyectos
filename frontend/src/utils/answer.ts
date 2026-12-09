@@ -16,6 +16,55 @@ export function stripSourceReferences(content: string): string {
   return content.replace(SECCION_FUENTE, '').replace(LINEA_FUENTE, '').replace(MARCA_FRAGMENTO, '').trimEnd();
 }
 
+// Pasos numerados escritos seguidos en un mismo párrafo ("...está bajo. 1. Detén... 2. Apaga..."):
+// a veces el modelo no pone saltos de línea dentro del JSON y Markdown lo muestra como un solo bloque.
+// Un número cuenta como paso si va al principio de la línea o detrás de un fin de frase (. : ; ! ?).
+// Así no se tocan "40 °C", "V2.0" ni "HTM240-PRC-002." (el número va pegado a un guion, no a un espacio).
+const PASO_EN_LINEA = /(^|[.:;!?]\s+)(\d{1,2})\.\s+(?=\S)/g;
+
+/** Pone en su propia línea cada paso de una serie 1, 2, 3... (de al menos dos) escrita en un solo párrafo. */
+export function separateInlineSteps(content: string): string {
+  let inCodeBlock = false;
+  return content
+    .split('\n')
+    .map((line) => {
+      if (line.trim().startsWith('```')) inCodeBlock = !inCodeBlock;
+      return inCodeBlock ? line : splitStepsInLine(line);
+    })
+    .join('\n');
+}
+
+function splitStepsInLine(line: string): string {
+  // Series 1, 2, 3... seguidas. Un "1." empieza una serie nueva; un número fuera de orden se ignora.
+  const series: RegExpMatchArray[][] = [];
+  let current: RegExpMatchArray[] = [];
+  for (const mark of line.matchAll(PASO_EN_LINEA)) {
+    const number = Number(mark[2]);
+    if (number === current.length + 1) {
+      current.push(mark);
+    } else if (number === 1) {
+      if (current.length >= 2) series.push(current);
+      current = [mark];
+    }
+  }
+  if (current.length >= 2) series.push(current);
+  if (series.length === 0) return line;
+
+  const firsts = new Set(series.map((serie) => serie[0]));
+  let result = '';
+  let last = 0;
+  for (const mark of series.flat()) {
+    // El signo de fin de frase se queda con el texto anterior; el espacio se cambia por el salto de línea.
+    const numberAt = (mark.index ?? 0) + mark[1].length;
+    const before = line.slice(last, numberAt).trimEnd();
+    // Línea en blanco antes de la lista para que no se pegue al párrafo; un salto entre pasos.
+    const separator = !before ? '' : firsts.has(mark) ? '\n\n' : '\n';
+    result += before + separator;
+    last = numberAt;
+  }
+  return result + line.slice(last);
+}
+
 interface AnswerSection {
   title: string;
   body: string;

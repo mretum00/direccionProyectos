@@ -66,6 +66,7 @@ ESTILO DE LA RESPUESTA
 - Empieza con 1-3 frases que respondan directamente. Una pregunta sencilla se responde solo con eso.
 - Usa como mucho 3 apartados con encabezado ### en mayúsculas (por ejemplo ### PASOS o ### PRECAUCIONES), y solo si la respuesta los necesita. No repitas la misma información en varios apartados.
 - Listas de 6 elementos como máximo, cada uno de una frase. Numera solo los pasos que deben seguir un orden.
+- Cada elemento de una lista va en su propia línea: dentro del JSON, sepáralos con \\n y deja una línea en blanco (\\n\\n) antes de la lista y entre párrafos. Nunca escribas los pasos seguidos en un mismo párrafo («... 1. Haz esto. 2. Haz aquello.»).
 - Negrita solo para un aviso crítico o un valor clave, nunca al inicio de cada elemento de una lista.
 - Sin emojis ni símbolos decorativos, y sin copiar citas textuales en el texto: van en "citas".
 
