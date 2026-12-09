@@ -21,6 +21,7 @@ def client(tmp_path):
     original = models.app_db.database
     models.app_db.init(str(tmp_path / "test_app.db"), pragmas=PRAGMAS)
     models.init_app_db()
+    auth.reiniciar_bloqueos()
 
     app = FastAPI()
     for r in (auth_router.router, conversations.router, admin.router):
@@ -188,3 +189,24 @@ def test_admin_no_ve_conversaciones_ajenas(client):
     hacer_admin("jefe")
     conv = crear_conversacion("ana")
     assert client.get(f"/api/conversations/{conv}", headers=jefe).status_code in (403, 404)
+
+def test_bloqueo_tras_varios_fallos_de_inicio_de_sesion(client):
+    """3-26: tras LOGIN_MAX_ATTEMPTS fallos se responde 429, incluso con la contraseña correcta."""
+    entrar(client, "eva", "clave-segura-1")
+    for _ in range(auth.settings.login_max_attempts):
+        r = client.post("/api/auth/login", json={"username": "eva", "password": "incorrecta"})
+        assert r.status_code == 401
+    r = client.post("/api/auth/login", json={"username": "eva", "password": "clave-segura-1"})
+    assert r.status_code == 429
+    assert int(r.headers["Retry-After"]) > 0
+    # Las demás cuentas siguen pudiendo entrar
+    entrar(client, "luis", "clave-segura-1")
+
+
+def test_inicio_correcto_reinicia_los_fallos(client):
+    entrar(client, "sara", "clave-segura-1")
+    for _ in range(2):
+        for _ in range(auth.settings.login_max_attempts - 1):
+            client.post("/api/auth/login", json={"username": "sara", "password": "incorrecta"})
+        r = client.post("/api/auth/login", json={"username": "sara", "password": "clave-segura-1"})
+        assert r.status_code == 200

@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Send, Square } from 'lucide-react';
 
 const MAX_TEXTAREA_HEIGHT_PX = 120;
+/** Igual que CHAT_MAX_MESSAGE_CHARS del backend (por defecto 2000): por encima, la API responde 422. */
+const MAX_MESSAGE_LENGTH = 2000;
 
 interface MessageInputProps {
   /** false mientras falte versión o tipo de usuario: el placeholder lo indica y enviar abre el selector. */
@@ -61,6 +63,7 @@ export function MessageInput({ ready, loading, blocked = false, onSend, onCancel
                   : 'Elige versión y tipo de usuario para empezar…'
             }
             rows={1}
+            maxLength={MAX_MESSAGE_LENGTH}
             readOnly={loading}
             className="flex-1 bg-transparent text-sm leading-5 py-1.5 text-texto placeholder-texto-500 outline-none resize-none read-only:opacity-50"
           />

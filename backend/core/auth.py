@@ -13,6 +13,7 @@ Registro, inicio de sesión y sesiones de usuario.
 import hashlib
 import hmac
 import secrets
+from threading import Lock
 from time import time
 
 from fastapi import Depends, HTTPException, status
@@ -32,6 +33,58 @@ _bearer = HTTPBearer(auto_error=False)
 
 class CredencialesInvalidas(Exception):
     """Usuario inexistente o contraseña incorrecta (no se distingue a propósito)."""
+
+
+class DemasiadosIntentos(Exception):
+    """Demasiados inicios de sesión fallidos seguidos para ese usuario desde esa dirección."""
+
+    def __init__(self, segundos_restantes: int):
+        super().__init__(segundos_restantes)
+        self.segundos_restantes = segundos_restantes
+
+
+# Fallos recientes de inicio de sesión: (usuario, dirección) -> instantes de cada fallo.
+# Vive en memoria: se reinicia al arrancar el servidor, suficiente para frenar ataques de fuerza bruta
+# contra un prototipo de un solo proceso. La clave incluye la dirección para que un tercero no pueda
+# bloquear la cuenta de otra persona desde fuera con solo conocer su nombre de usuario.
+_fallos: dict[tuple[str, str], list[float]] = {}
+_candado_fallos = Lock()
+
+
+def _fallos_vigentes(clave: tuple[str, str], ahora: float) -> list[float]:
+    ventana = settings.login_lockout_minutes * 60
+    vigentes = [t for t in _fallos.get(clave, []) if ahora - t < ventana]
+    if vigentes:
+        _fallos[clave] = vigentes
+    else:
+        _fallos.pop(clave, None)
+    return vigentes
+
+
+def comprobar_bloqueo(username: str, origen: str) -> None:
+    """Lanza DemasiadosIntentos si ese usuario ha superado los fallos permitidos desde ese origen."""
+    ahora = time()
+    with _candado_fallos:
+        vigentes = _fallos_vigentes((username, origen), ahora)
+        if len(vigentes) >= settings.login_max_attempts:
+            restante = int(vigentes[0] + settings.login_lockout_minutes * 60 - ahora) + 1
+            raise DemasiadosIntentos(restante)
+
+
+def _anotar_fallo(username: str, origen: str) -> None:
+    with _candado_fallos:
+        _fallos.setdefault((username, origen), []).append(time())
+
+
+def _olvidar_fallos(username: str, origen: str) -> None:
+    with _candado_fallos:
+        _fallos.pop((username, origen), None)
+
+
+def reiniciar_bloqueos() -> None:
+    """Vacía el registro de fallos (pruebas)."""
+    with _candado_fallos:
+        _fallos.clear()
 
 
 def hashear_password(password: str) -> str:
@@ -65,11 +118,19 @@ def registrar(username: str, password: str) -> User:
     return repositorio.create(username, hashear_password(password))
 
 
-def iniciar_sesion(username: str, password: str) -> tuple[str, User]:
-    """Comprueba las credenciales y abre una sesión. Devuelve (token, usuario)."""
+def iniciar_sesion(username: str, password: str, origen: str = "") -> tuple[str, User]:
+    """Comprueba las credenciales y abre una sesión. Devuelve (token, usuario).
+
+    `origen` es la dirección del cliente: tras `LOGIN_MAX_ATTEMPTS` fallos seguidos de ese usuario
+    desde ese origen se rechazan los intentos durante `LOGIN_LOCKOUT_MINUTES` (DemasiadosIntentos),
+    sin comprobar siquiera la contraseña.
+    """
+    comprobar_bloqueo(username, origen)
     usuario = repositorio.get_by_username(username)
     if not verificar_password(password, usuario.password_hash if usuario else _HASH_FALSO) or usuario is None:
+        _anotar_fallo(username, origen)
         raise CredencialesInvalidas()
+    _olvidar_fallos(username, origen)
 
     token = secrets.token_urlsafe(32)
     expires_at = int(time()) + settings.session_ttl_hours * 3600

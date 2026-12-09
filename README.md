@@ -564,7 +564,7 @@ La documentación web es de solo lectura: permite listar y abrir los PDF indexad
 Instala las dependencias de desarrollo desde la raíz:
  
 ```bash
-python -m pip install pytest
+python -m pip install -r requirements-dev.txt
 ```
  
 Pruebas unitarias (las de integración se excluyen por defecto):
@@ -632,7 +632,11 @@ Los archivos de `backend/logs/` están excluidos de Git porque pueden contener t
 ```
 .env.example                  Plantilla de variables de entorno (se versiona)
 .env                          Variables reales (NO se versiona)
-requirements.txt              Dependencias de Python del backend
+requirements.txt              Dependencias de Python del backend (versiones fijadas)
+requirements-dev.txt          requirements.txt + pytest y httpx para las pruebas
+docs/SEGURIDAD.md             Revisión de seguridad (3-26): hallazgos con severidad, evidencia y estado
+docs/SEGURIDAD.md             Revisión de seguridad (3-26): hallazgos con severidad, evidencia y estado
+docker-compose.yml            Backend + frontend en contenedores (ver sección 8)
 thermodrive_rag.db            BD del RAG (la genera `python -m rag.ingestion.build_index`)
 thermodrive_app.db            Usuarios y chats (se crea sola; no se versiona)
 frontend/                     Interfaz React + Vite
@@ -695,7 +699,7 @@ backend/                      API FastAPI
 | Los cambios del `.env` no se aplican | Servicios no reiniciados | Reinicia backend y frontend |
 | Respuestas distintas o sin resultados tras cambiar de modelo de embeddings | La BD se generó con otro modelo | Regenera la BD RAG con el mismo `EMBEDDING_MODEL` |
 | `copy` o `cp` no funciona | Comando de otro sistema operativo | Windows: `copy`; Linux/macOS: `cp` |
-| `python -m pytest` no encuentra pytest | Faltan dependencias de desarrollo | `python -m pip install pytest` |
+| `python -m pytest` no encuentra pytest | Faltan dependencias de desarrollo | `python -m pip install -r requirements-dev.txt` |
  
 Si el problema persiste, ejecuta el backend con `LOG_LEVEL=DEBUG` en el `.env` y revisa la salida de la terminal.
  
@@ -703,6 +707,10 @@ Si el problema persiste, ejecuta el backend con `LOG_LEVEL=DEBUG` en el `.env` y
  
 ## 16. Seguridad
  
+El registro completo de la revisión de seguridad (tarea 3-26), con la severidad, la evidencia y el estado de cada hallazgo, está en [`docs/SEGURIDAD.md`](docs/SEGURIDAD.md).
+
+- Tras 5 inicios de sesión fallidos seguidos del mismo usuario desde la misma dirección, el backend bloquea los intentos durante 15 minutos (respuesta 429). Se ajusta con `LOGIN_MAX_ATTEMPTS` y `LOGIN_LOCKOUT_MINUTES`.
+- Las preguntas al asistente tienen un máximo de 2000 caracteres (`CHAT_MAX_MESSAGE_CHARS`).
 - Nunca subas `.env`, claves ni `thermodrive_app.db` a Git.
 - No pongas secretos en variables con prefijo `VITE_`: llegan al navegador.
 - No subas registros reales de `backend/logs/`.
@@ -726,7 +734,7 @@ Si el problema persiste, ejecuta el backend con `LOG_LEVEL=DEBUG` en el `.env` y
 Para repetir la comprobación de permisos, activa el entorno virtual y ejecuta desde la raíz:
 
 ```bash
-python -m pip install pytest
+python -m pip install -r requirements-dev.txt
 python -m pytest -q backend/tests/api/test_auth_roles.py
 ```
 

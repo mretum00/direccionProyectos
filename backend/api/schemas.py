@@ -7,6 +7,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from config import settings
+
 
 class EvidenceStatus(str, Enum):
     high = "high"
@@ -59,6 +61,8 @@ class ChatRequest(BaseModel):
         value = value.strip()
         if not value:
             raise ValueError("El mensaje no puede estar vacío")
+        if len(value) > settings.chat_max_message_chars:
+            raise ValueError(f"El mensaje no puede tener más de {settings.chat_max_message_chars} caracteres")
         return value
 
 

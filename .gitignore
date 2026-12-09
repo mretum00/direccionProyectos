@@ -37,3 +37,13 @@ backend/logs/
 
 # Bases de datos experimentales del RAG
 thermodrive_rag_experimento_*.db
+
+# Resultados locales de pruebas (pytest y Playwright)
+.pytest_cache/
+frontend/playwright-report/
+frontend/test-results/
+coverage/
+
+# Material local de trabajo que no forma parte de la entrega
+Claude outputs/
+.claude/

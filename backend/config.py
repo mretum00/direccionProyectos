@@ -82,6 +82,9 @@ class Settings:
     # --- Usuarios y chats ---
     chat_history_limit: int
     session_ttl_hours: int
+    login_max_attempts: int
+    login_lockout_minutes: int
+    chat_max_message_chars: int
 
     # --- IA ---
     embedding_model: str
@@ -116,6 +119,12 @@ def load_settings() -> Settings:
     if session_ttl_hours <= 0:
         raise ValueError("SESSION_TTL_HOURS debe ser un entero positivo")
 
+    login_max_attempts = _get_number("LOGIN_MAX_ATTEMPTS", 5)
+    login_lockout_minutes = _get_number("LOGIN_LOCKOUT_MINUTES", 15)
+    chat_max_message_chars = _get_number("CHAT_MAX_MESSAGE_CHARS", 2000)
+    if login_max_attempts <= 0 or login_lockout_minutes <= 0 or chat_max_message_chars <= 0:
+        raise ValueError("LOGIN_MAX_ATTEMPTS, LOGIN_LOCKOUT_MINUTES y CHAT_MAX_MESSAGE_CHARS deben ser enteros positivos")
+
     return Settings(
         api_host=_get_str("API_HOST", "127.0.0.1"),
         api_port=_get_number("API_PORT", 8000),
@@ -130,6 +139,11 @@ def load_settings() -> Settings:
         # Mensajes previos de la conversación que se usan para entender preguntas de seguimiento.
         chat_history_limit=_get_number("CHAT_HISTORY_LIMIT", 6),
         session_ttl_hours=session_ttl_hours,
+        # Intentos fallidos de inicio de sesión (por usuario y dirección) antes de bloquear temporalmente.
+        login_max_attempts=login_max_attempts,
+        login_lockout_minutes=login_lockout_minutes,
+        # Longitud máxima de una pregunta: limita abusos y el coste de las llamadas al modelo.
+        chat_max_message_chars=chat_max_message_chars,
         # Debe ser el mismo al generar la BD y al responder: el backend lo comprueba al arrancar.
         embedding_model=_get_str("EMBEDDING_MODEL", "intfloat/multilingual-e5-small"),
         groq_api_key=os.getenv("GROQ_API_KEY") or None,

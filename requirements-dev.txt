@@ -1,0 +1,7 @@
+# Dependencias de desarrollo y pruebas: las de ejecución + pytest.
+# Instalar con: python -m pip install -r requirements-dev.txt
+-r requirements.txt
+
+pytest>=8.0,<10.0
+# fastapi.testclient (pruebas de la API) necesita httpx
+httpx>=0.27,<1.0

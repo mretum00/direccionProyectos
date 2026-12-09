@@ -1,6 +1,6 @@
 """Usuarios: registro, inicio y cierre de sesión, y datos del usuario actual."""
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 
 from api.schemas import Credentials, LoginResponse, RegisterRequest, UserOut
 from core import auth
@@ -20,9 +20,17 @@ def register(body: RegisterRequest):
 
 
 @router.post("/login", response_model=LoginResponse)
-def login(body: Credentials):
+def login(body: Credentials, request: Request):
+    origen = request.client.host if request.client else ""
     try:
-        token, user = auth.iniciar_sesion(body.username, body.password)
+        token, user = auth.iniciar_sesion(body.username, body.password, origen)
+    except auth.DemasiadosIntentos as exc:
+        minutos = max(1, -(-exc.segundos_restantes // 60))
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail=f"Demasiados intentos fallidos. Vuelve a intentarlo dentro de {minutos} min",
+            headers={"Retry-After": str(exc.segundos_restantes)},
+        ) from exc
     except auth.CredencialesInvalidas as exc:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED, detail="Usuario o contraseña incorrectos"

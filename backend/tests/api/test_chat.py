@@ -208,3 +208,15 @@ def test_error_de_limite_de_groq_se_devuelve_como_http_429(monkeypatch):
     assert len(registros) == 1
     assert registros[0]["estado"] == "error"
     assert registros[0]["error"] == "rate_limit"
+
+
+def test_rechaza_preguntas_demasiado_largas():
+    """3-26: la pregunta tiene un tamaño máximo (CHAT_MAX_MESSAGE_CHARS); por encima, error de validación (422)."""
+    from pydantic import ValidationError
+
+    from config import settings
+
+    datos = dict(conversation_id=uuid4(), message_id=uuid4(), engine_version="V2.0", profile=Profile.mechanic)
+    ChatRequest(message="a" * settings.chat_max_message_chars, **datos)
+    with pytest.raises(ValidationError):
+        ChatRequest(message="a" * (settings.chat_max_message_chars + 1), **datos)
