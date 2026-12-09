@@ -72,7 +72,7 @@ Windows 10/11, Linux y macOS. Los comandos se indican para ambos tipos de consol
  
 ```bash
 git clone --branch main https://github.com/mretum00/direccionProyectos.git
-cd <nombre del repositorio>
+cd direccionProyectos
 ```
  
 Todos los comandos de este documento se ejecutan desde la **raíz del repositorio** salvo que se indique lo contrario.
@@ -137,13 +137,15 @@ VITE_API_URL=http://localhost:8000
 | `CORS_ORIGINS` | No | Ver `.env.example` | Orígenes permitidos, separados por comas. La plantilla admite `http://localhost:5173` y `http://127.0.0.1:5173` |
 | `LOG_LEVEL` | No | `INFO` | `DEBUG`, `INFO`, `WARNING`, `ERROR` |
 | `DB_NAME` | No | `thermodrive_rag.db` | BD vectorial (ruta relativa a la raíz del repo, o absoluta) |
-| `APP_DB_NAME` | No | `thermodrive_app.db` | BD de usuarios, roles e historial (ruta relativa a la raíz del repo, o absoluta). En Docker debe apuntar a un volumen (por ejemplo `/data/thermodrive_app.db`) para conservar los datos al reiniciar o actualizar |
+| `APP_DB_NAME` | No | `thermodrive_app.db` | BD de usuarios, roles e historial (ruta relativa a la raíz del repo, o absoluta). En Docker debe apuntar a un volumen (`docker-compose.yml` usa `/app/data/thermodrive_app.db`) para conservar los datos al reiniciar o actualizar |
+| `CHAT_HISTORY_LIMIT` | No | `6` | Mensajes previos de la conversación que se envían al RAG para entender preguntas de seguimiento |
 | `MANUALS_DIR` | No | `manual_htm240` | Carpeta de manuales a indexar (relativa a `backend/db/`, o absoluta) |
 | `EMBEDDING_MODEL` | No | `intfloat/multilingual-e5-small` | Modelo de embeddings. **Debe ser el mismo al generar la BD y al responder**: la BD guarda el modelo con el que se generó y el backend se niega a usarla con otro |
 | `LLM_MODEL` | No | `openai/gpt-oss-20b` | Modelo de Groq |
 | `STT_MODEL` | No | `whisper-large-v3-turbo` | Modelo de Groq que pasa a texto el dictado por voz |
 | `LLM_TEMPERATURE` | No | `0.1` | Temperatura del LLM |
 | `LLM_MAX_TOKENS` | No | `2048` | Tokens máximos de la respuesta (incluye el razonamiento de gpt-oss) |
+| `LLM_REASONING_EFFORT` | No | `low` | Esfuerzo de razonamiento de gpt-oss: `low`, `medium` o `high`. Déjalo vacío si usas un modelo que no razona |
 | `RAG_CHUNK_MAX_CHARS` / `RAG_CHUNK_OVERLAP` | No | `1400` / `150` | Tamaño máximo y solape de los fragmentos de búsqueda al indexar |
 | `RAG_PARENT_MAX_CHARS` | No | `3500` | Los documentos más cortos (procedimientos, boletines) se entregan enteros al modelo |
 | `RAG_TOP_K` | No | `6` | Fragmentos que devuelve la búsqueda |
@@ -748,9 +750,9 @@ La gestión de documentos desde la web es **de solo lectura**:
 | Abrir un PDF | Sí | `GET /api/documents/{filename}/file` |
 | Subir, sustituir o eliminar documentos | **No** (fuera de alcance) | Añadir o quitar los PDF en `MANUALS_DIR` y [regenerar la base RAG](#6-sistema-rag-generar-y-regenerar-la-base-documental) |
 
-No existe ningún endpoint de escritura sobre documentos. La variable `VITE_ENABLE_DOCUMENT_UPLOAD` está reservada y debe quedar en `false`. Ampliar este alcance requiere aprobación previa e implementar los endpoints con validación de archivos, permisos y pruebas.
+No existe ningún endpoint de escritura sobre documentos. Ampliar este alcance requiere aprobación previa e implementar los endpoints con validación de archivos, permisos y pruebas.
 
-Validación: `backend/tests/test_documents_solo_lectura.py`.
+Validación: `backend/tests/api/test_documents.py`.
 
 ### Registro de consultas fallidas (decidido)
 
