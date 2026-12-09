@@ -12,4 +12,5 @@ python-dotenv>=1.0.0
 # Peewee 4 trae sus propios tipos (peewee-stubs): sin ellos el editor marca errores falsos en los modelos
 peewee>=4.5.0
 groq>=0.30.0
-Python-multipart>=0.0.5
+# Subida de archivos (UploadFile) del dictado por voz. 0.0.18 corrige fallos de seguridad del analizador
+python-multipart>=0.0.18

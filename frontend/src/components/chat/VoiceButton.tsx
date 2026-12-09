@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Mic, Square } from 'lucide-react';
-import { api } from '@/services/api';
+import { ApiError, api } from '@/services/api';
 
 interface VoiceButtonProps {
   /** Entrega el texto transcrito al componente que contiene el cuadro del chat. */
@@ -8,6 +8,22 @@ interface VoiceButtonProps {
 }
 
 type Estado = 'listo' | 'abriendo' | 'grabando' | 'transcribiendo';
+
+/** La grabación se corta sola al minuto: una pregunta no necesita más y así no supera el límite del backend. */
+const MAX_SEGUNDOS = 60;
+/** Tiempo que se ve un error antes de desaparecer. */
+const ERROR_MS = 6000;
+
+/** Los errores del micrófono llegan del navegador en inglés ("Requested device not found"): se traducen por tipo. */
+function errorDeMicrofono(err: unknown): string {
+  const nombre = err instanceof DOMException ? err.name : '';
+  if (nombre === 'NotAllowedError' || nombre === 'SecurityError') return 'Permite el acceso al micrófono para dictar.';
+  if (nombre === 'NotFoundError' || nombre === 'OverconstrainedError') return 'No hay ningún micrófono activo.';
+  if (nombre === 'NotReadableError' || nombre === 'AbortError') return 'El micrófono está ocupado por otra aplicación.';
+  // Errores propios (navegador sin grabación, formato no admitido): ya están en español.
+  if (err instanceof Error && !(err instanceof DOMException)) return err.message;
+  return 'No se pudo abrir el micrófono.';
+}
 
 export function VoiceButton({ onTranscript }: VoiceButtonProps) {
   // El estado controla el icono, el mensaje visible y cuándo se puede pulsar el botón.
@@ -17,11 +33,20 @@ export function VoiceButton({ onTranscript }: VoiceButtonProps) {
   // Las referencias permiten que el segundo clic acceda a la grabación del primero.
   const grabador = useRef<MediaRecorder | null>(null);
   const solicitud = useRef<AbortController | null>(null);
+  const limite = useRef<ReturnType<typeof setTimeout>>();
+
+  // El error se ve unos segundos y desaparece: no se queda en el cuadro del chat hasta el siguiente clic.
+  useEffect(() => {
+    if (!error) return;
+    const temporizador = setTimeout(() => setError(''), ERROR_MS);
+    return () => clearTimeout(temporizador);
+  }, [error]);
 
   // Si el botón desaparece del chat, libera el micrófono y cancela el envío pendiente.
   useEffect(() => {
     return () => {
       solicitud.current?.abort();
+      clearTimeout(limite.current);
 
       const recorder = grabador.current;
       if (recorder?.state === 'recording') recorder.stop();
@@ -48,6 +73,7 @@ export function VoiceButton({ onTranscript }: VoiceButtonProps) {
 
     // Tanto al terminar como al fallar, hay que soltar el micrófono y permitir otro dictado.
     function terminar() {
+      clearTimeout(limite.current);
       microfono?.getTracks().forEach(pista => pista.stop());
       grabador.current = null;
       solicitud.current = null;
@@ -113,7 +139,8 @@ export function VoiceButton({ onTranscript }: VoiceButtonProps) {
           if (!control.signal.aborted) onTranscript(respuesta.text);
         } catch (err) {
           if (!control.signal.aborted) {
-            setError(err instanceof Error ? err.message : 'No se pudo transcribir el audio.');
+            // ApiError trae el mensaje del backend; si no hay respuesta, fetch falla con "Failed to fetch" (en inglés).
+            setError(err instanceof ApiError ? err.message : 'Sin conexión con el servidor. Inténtalo de nuevo.');
           }
         } finally {
           terminar();
@@ -123,14 +150,12 @@ export function VoiceButton({ onTranscript }: VoiceButtonProps) {
       // Empieza a grabar una vez preparados los eventos que recogerán el audio.
       recorder.start();
       setEstado('grabando');
+      // Si nadie la detiene (por ejemplo, se olvida pulsada), la grabación se corta sola y se transcribe.
+      limite.current = setTimeout(() => {
+        if (recorder.state === 'recording') recorder.stop();
+      }, MAX_SEGUNDOS * 1000);
     } catch (err) {
-      if (!control.signal.aborted) {
-        if (err instanceof DOMException && err.name === 'NotAllowedError') {
-          setError('Permite el acceso al micrófono para dictar.');
-        } else {
-          setError(err instanceof Error ? err.message : 'No se pudo abrir el micrófono.');
-        }
-      }
+      if (!control.signal.aborted) setError(errorDeMicrofono(err));
       terminar();
     }
   }
@@ -139,8 +164,10 @@ export function VoiceButton({ onTranscript }: VoiceButtonProps) {
   const grabando = estado === 'grabando';
   const etiqueta = grabando ? 'Terminar dictado' : 'Dictar mensaje';
 
+  const mensaje = error || (grabando && 'Grabando…') || (estado === 'transcribiendo' && 'Transcribiendo…') || '';
+
   return (
-    <div className="flex flex-col items-center">
+    <div className="flex-shrink-0">
       <button
         type="button"
         onClick={pulsarMicrofono}
@@ -152,9 +179,18 @@ export function VoiceButton({ onTranscript }: VoiceButtonProps) {
         {grabando ? <Square size={16} /> : <Mic size={16} />}
       </button>
 
-      {/* role="status" permite que un lector de pantalla anuncie el estado del dictado. */}
-      <span role="status" className="text-xs text-texto-500">
-        {error || (grabando && 'Grabando…') || (estado === 'transcribiendo' && 'Transcribiendo…')}
+      {/* role="status" permite que un lector de pantalla anuncie el estado del dictado. Flota encima del cuadro
+          del chat (MessageInput lo marca como relative) para no estrecharlo ni tapar lo escrito; vacío, solo
+          existe para el lector de pantalla. */}
+      <span
+        role="status"
+        className={
+          mensaje
+            ? 'absolute bottom-full right-0 mb-2 w-max max-w-[16rem] rounded-lg border border-contraste/10 bg-tarjeta px-2.5 py-1.5 text-xs text-texto-200 shadow-lg animate-pop-in'
+            : 'sr-only'
+        }
+      >
+        {mensaje}
       </span>
     </div>
   );

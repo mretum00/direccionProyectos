@@ -37,9 +37,8 @@ export function setUnauthorizedHandler(handler: () => void): void {
  */
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
-  if (typeof init.body === 'string') {
-  headers.set('Content-Type', 'application/json');
-  }
+  // El audio del dictado va como FormData: el navegador pone su Content-Type (multipart con boundary).
+  if (typeof init.body === 'string') headers.set('Content-Type', 'application/json');
   const token = currentToken();
   if (token) headers.set('Authorization', `Bearer ${token}`);
 
@@ -93,7 +92,7 @@ export const api = {
     }
     return reply;
   },
-    /** POST /api/voice/transcribe: envía la grabación y devuelve el texto transcrito. */
+  /** POST /api/voice/transcribe: envía la grabación y devuelve el texto transcrito. */
   transcribirAudio(archivo: File, signal?: AbortSignal): Promise<{ text: string }> {
     const formulario = new FormData();
     formulario.append('file', archivo);

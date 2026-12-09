@@ -300,7 +300,7 @@ La respuesta incluye el nivel de evidencia (`high`, `medium` o `insufficient`), 
 1. Abre <http://localhost:5173>.
 2. **Primera vez:** pulsa **Regístrate**, crea tu usuario (la contraseña debe tener al menos 8 caracteres). Después inicia sesión.
 3. En la cabecera, abre el **selector de motor**, elige la **versión** (`V1.0`, `V1.1` o `V2.0`) y, si procede, el **perfil**.
-4. Escribe tu pregunta y envíala. Verás la respuesta y el **panel de evidencia** con las fuentes y los documentos consultados. También puedes **dictarla**: pulsa el micrófono, habla (hasta un minuto) y pulsa el botón rojo para terminar; el texto aparece en el cuadro para que lo revises antes de enviarlo (Escape descarta la grabación). El audio se transcribe con Whisper en Groq y no se guarda.
+4. Escribe tu pregunta y envíala. Verás la respuesta y el **panel de evidencia** con las fuentes y los documentos consultados. También puedes **dictarla**: pulsa el micrófono, habla (hasta un minuto) y vuelve a pulsarlo (ahora un cuadrado) para terminar; el texto aparece en el cuadro para que lo revises antes de enviarlo. El audio se transcribe con Whisper en Groq y no se guarda.
 5. Gestión de conversaciones: **renombrar**, **marcar como favorita**, **duplicar** y **borrar**.
 6. Puedes cancelar una pregunta en curso: no se guardará.
 7. Tus conversaciones se guardan en el servidor y se cargan cada vez que inicias sesión, desde cualquier navegador.
@@ -548,7 +548,7 @@ La documentación interactiva (Swagger), con los modelos de cada petición y res
 | `PATCH` | `/api/admin/users/{user_id}` | sí, rol `admin` | Cambia el rol o el estado activo de una cuenta |
 | `POST` | `/api/chat` | sí | Pregunta al asistente y la guarda (`conversation_id`, `message_id`, `message`, `engine_version`, `profile`) |
 | `POST` | `/api/chat/{message_id}/cancel` | sí | Cancela la pregunta; si ya estaba guardada, se borra con su respuesta |
-| `POST` | `/api/transcribe` | sí | Dictado por voz: recibe el audio como cuerpo (`audio/webm`, `audio/ogg`, `audio/mp4`...; máx. 5 MB) y devuelve `{"text": ...}`. No guarda el audio |
+| `POST` | `/api/voice/transcribe` | sí | Dictado por voz: recibe la grabación como formulario `multipart/form-data` en el campo `file` (`audio/webm`, `audio/mp4`, `audio/ogg`...; máx. 8 MiB) y devuelve `{"text": ...}`. No guarda el audio |
 | `GET` | `/api/conversations` | sí | Chats del usuario con sus mensajes |
 | `GET` | `/api/conversations/{id}` | sí | Consulta un chat del usuario con sus mensajes |
 | `PATCH` | `/api/conversations/{id}` | sí | Renombrar (`title`) o marcar favorita (`favorite`) |
@@ -692,7 +692,7 @@ backend/                      API FastAPI
 | `403` en `/api/admin/...` | La cuenta no es administradora | Usa una cuenta con rol `admin` |
 | Pantalla en blanco tras iniciar sesión | Error de ejecución del frontend; Vite no recogió un cambio (frecuente en WSL con OneDrive) | Abre la consola del navegador (F12), reinicia `npm run dev` y recarga con Ctrl + Shift + R |
 | «No hay ningún micrófono activo» al dictar | Windows no ofrece ningún micrófono: en portátiles suele estar desactivado el interno («Varios micrófonos» o «Matriz de micrófonos») | Actívalo en Configuración > Sistema > Sonido > Todos los dispositivos de sonido (o en Panel de control > Sonido > Grabación, con «Mostrar dispositivos deshabilitados») y vuelve a pulsar el micrófono |
-| El botón del micrófono no aparece | El navegador solo permite grabar en `localhost` o con HTTPS | Abre la aplicación desde `localhost` o publícala con HTTPS |
+| «El navegador no permite grabar audio en esta página» al dictar | El navegador solo permite grabar en `localhost` o con HTTPS | Abre la aplicación desde `localhost` o publícala con HTTPS |
 | «El servicio de IA no está disponible por un problema de configuración» | Falta `GROQ_API_KEY` o no es válida. No afecta al login, a los roles ni al historial | Revisa la clave en `.env` (sección 3) y reinicia el backend |
 | La primera consulta tarda mucho | Descarga del modelo de embeddings | Es normal la primera vez; necesita internet. Las siguientes son más rápidas |
 | La descarga del modelo falla | Sin internet, proxy o firewall | Comprueba la conexión y reintenta; en redes restringidas, permite el acceso a huggingface.co |
@@ -806,6 +806,3 @@ La entrega reproducible es el repositorio con este README, `requirements.txt`, `
 - El contenedor se ejecuta como el usuario `app`, y la imagen no contiene `.env` ni las pruebas.
 - Persistencia: tras `docker compose down` y `docker compose up -d`, la cuenta de prueba sigue existiendo en `app_data` y el registro de auditoría se conserva en `app_logs`.
 
-### Pendiente
-
-- Sesiones simultáneas en varios dispositivos (mejora de la tarea 8).
