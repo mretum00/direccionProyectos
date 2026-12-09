@@ -23,7 +23,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from api.routers import admin, auth, chat, conversations, documents
+from api.routers import admin, auth, chat, conversations, documents, voice
 from config import settings
 from db.models import init_app_db
 
@@ -74,6 +74,7 @@ app.include_router(conversations.router)
 app.include_router(chat.router)
 app.include_router(documents.router)
 app.include_router(admin.router)
+app.include_router(voice.router)
 
 
 if __name__ == "__main__":

@@ -34,6 +34,14 @@ export function PrivacyPage({ signedIn }: PrivacyPageProps) {
           </p>
         </section>
         <section>
+          <h2 className="mb-1 font-semibold text-texto">Dictado por voz</h2>
+          <p>
+            El micrófono solo se activa cuando pulsas el botón de dictar, y se apaga al terminar o al cabo de un
+            minuto. La grabación se envía al servidor y este la reenvía a Groq para pasarla a texto. Ni el
+            navegador ni el servidor guardan el audio: solo queda el texto, y únicamente si lo envías como pregunta.
+          </p>
+        </section>
+        <section>
           <h2 className="mb-1 font-semibold text-texto">Registro técnico y conservación</h2>
           <p>
             El servidor también registra las consultas procesadas, los identificadores de cuenta, conversación y mensaje, y datos de diagnóstico

@@ -49,6 +49,18 @@ def mensajes_analisis(pregunta: str, historial: list[dict], glosario: list[str])
     ]
 
 
+# --- Dictado por voz ------------------------------------------------------------------------
+
+# Pista para Whisper: vocabulario y forma de escribir los códigos de la documentación. Whisper
+# imita el estilo de la pista, así que con ella escribe "TES-01" y no "tes cero uno".
+PISTA_TRANSCRIPCION = (
+    "Consulta técnica sobre el sistema ThermoDrive HTM-240. El testigo TES-01 y el TES-03 están "
+    "encendidos. Revisa la bomba auxiliar CMP-02, el vaso de expansión CMP-07 y el electroventilador "
+    "CMP-09. Código de avería HTM-0142. Procedimiento HTM240-PRC-002. Refrigerante ThermoGlyc HX-40. "
+    "Versión V1.0, V1.1 o V2.0."
+)
+
+
 # --- Respuesta fundamentada -----------------------------------------------------------------
 
 SISTEMA_RESPUESTA = """Eres el asistente técnico del sistema de gestión térmica ThermoDrive HTM-240 (documentación ficticia, con fines educativos).

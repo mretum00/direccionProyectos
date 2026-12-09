@@ -141,6 +141,7 @@ VITE_API_URL=http://localhost:8000
 | `MANUALS_DIR` | No | `manual_htm240` | Carpeta de manuales a indexar (relativa a `backend/db/`, o absoluta) |
 | `EMBEDDING_MODEL` | No | `intfloat/multilingual-e5-small` | Modelo de embeddings. **Debe ser el mismo al generar la BD y al responder**: la BD guarda el modelo con el que se generó y el backend se niega a usarla con otro |
 | `LLM_MODEL` | No | `openai/gpt-oss-20b` | Modelo de Groq |
+| `STT_MODEL` | No | `whisper-large-v3-turbo` | Modelo de Groq que pasa a texto el dictado por voz |
 | `LLM_TEMPERATURE` | No | `0.1` | Temperatura del LLM |
 | `LLM_MAX_TOKENS` | No | `2048` | Tokens máximos de la respuesta (incluye el razonamiento de gpt-oss) |
 | `RAG_CHUNK_MAX_CHARS` / `RAG_CHUNK_OVERLAP` | No | `1400` / `150` | Tamaño máximo y solape de los fragmentos de búsqueda al indexar |
@@ -299,7 +300,7 @@ La respuesta incluye el nivel de evidencia (`high`, `medium` o `insufficient`), 
 1. Abre <http://localhost:5173>.
 2. **Primera vez:** pulsa **Regístrate**, crea tu usuario (la contraseña debe tener al menos 8 caracteres). Después inicia sesión.
 3. En la cabecera, abre el **selector de motor**, elige la **versión** (`V1.0`, `V1.1` o `V2.0`) y, si procede, el **perfil**.
-4. Escribe tu pregunta y envíala. Verás la respuesta y el **panel de evidencia** con las fuentes y los documentos consultados.
+4. Escribe tu pregunta y envíala. Verás la respuesta y el **panel de evidencia** con las fuentes y los documentos consultados. También puedes **dictarla**: pulsa el micrófono, habla (hasta un minuto) y pulsa el botón rojo para terminar; el texto aparece en el cuadro para que lo revises antes de enviarlo (Escape descarta la grabación). El audio se transcribe con Whisper en Groq y no se guarda.
 5. Gestión de conversaciones: **renombrar**, **marcar como favorita**, **duplicar** y **borrar**.
 6. Puedes cancelar una pregunta en curso: no se guardará.
 7. Tus conversaciones se guardan en el servidor y se cargan cada vez que inicias sesión, desde cualquier navegador.
@@ -547,6 +548,7 @@ La documentación interactiva (Swagger), con los modelos de cada petición y res
 | `PATCH` | `/api/admin/users/{user_id}` | sí, rol `admin` | Cambia el rol o el estado activo de una cuenta |
 | `POST` | `/api/chat` | sí | Pregunta al asistente y la guarda (`conversation_id`, `message_id`, `message`, `engine_version`, `profile`) |
 | `POST` | `/api/chat/{message_id}/cancel` | sí | Cancela la pregunta; si ya estaba guardada, se borra con su respuesta |
+| `POST` | `/api/transcribe` | sí | Dictado por voz: recibe el audio como cuerpo (`audio/webm`, `audio/ogg`, `audio/mp4`...; máx. 5 MB) y devuelve `{"text": ...}`. No guarda el audio |
 | `GET` | `/api/conversations` | sí | Chats del usuario con sus mensajes |
 | `GET` | `/api/conversations/{id}` | sí | Consulta un chat del usuario con sus mensajes |
 | `PATCH` | `/api/conversations/{id}` | sí | Renombrar (`title`) o marcar favorita (`favorite`) |
@@ -648,7 +650,7 @@ backend/                      API FastAPI
   main.py                     Arranque, CORS, registro de rutas y comprobación de la BD del RAG
   api/                        Contrato HTTP
     schemas.py                Modelos Pydantic de la API
-    routers/                  Endpoints (auth, admin, chat, conversations, documents: incluye /api/versions)
+    routers/                  Endpoints (auth, admin, chat, conversations, documents: incluye /api/versions; voice: dictado)
   core/                       auth.py (PBKDF2 + token con hash), audit_log.py (registro JSONL con traza)
   rag/                        Asistente RAG
     pipeline.py               Flujo completo de una consulta (responder)
@@ -689,6 +691,8 @@ backend/                      API FastAPI
 | No aparece el botón **Administración** | La cuenta no tiene rol `admin`, o la sesión se abrió antes de asignarlo | Pide a un administrador que cambie tu rol o usa el comando local de la sección 7. Después, cierra sesión y vuelve a entrar |
 | `403` en `/api/admin/...` | La cuenta no es administradora | Usa una cuenta con rol `admin` |
 | Pantalla en blanco tras iniciar sesión | Error de ejecución del frontend; Vite no recogió un cambio (frecuente en WSL con OneDrive) | Abre la consola del navegador (F12), reinicia `npm run dev` y recarga con Ctrl + Shift + R |
+| «No hay ningún micrófono activo» al dictar | Windows no ofrece ningún micrófono: en portátiles suele estar desactivado el interno («Varios micrófonos» o «Matriz de micrófonos») | Actívalo en Configuración > Sistema > Sonido > Todos los dispositivos de sonido (o en Panel de control > Sonido > Grabación, con «Mostrar dispositivos deshabilitados») y vuelve a pulsar el micrófono |
+| El botón del micrófono no aparece | El navegador solo permite grabar en `localhost` o con HTTPS | Abre la aplicación desde `localhost` o publícala con HTTPS |
 | «El servicio de IA no está disponible por un problema de configuración» | Falta `GROQ_API_KEY` o no es válida. No afecta al login, a los roles ni al historial | Revisa la clave en `.env` (sección 3) y reinicia el backend |
 | La primera consulta tarda mucho | Descarga del modelo de embeddings | Es normal la primera vez; necesita internet. Las siguientes son más rápidas |
 | La descarga del modelo falla | Sin internet, proxy o firewall | Comprueba la conexión y reintenta; en redes restringidas, permite el acceso a huggingface.co |

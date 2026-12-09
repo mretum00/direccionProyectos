@@ -90,6 +90,7 @@ class Settings:
     llm_temperature: float
     llm_max_tokens: int
     llm_reasoning_effort: str
+    stt_model: str
 
     # --- RAG: ingesta ---
     rag_chunk_max_chars: int
@@ -139,6 +140,8 @@ def load_settings() -> Settings:
         llm_max_tokens=_get_number("LLM_MAX_TOKENS", 2048),
         # low | medium | high para modelos que razonan (gpt-oss). Vacío = no se envía.
         llm_reasoning_effort=os.getenv("LLM_REASONING_EFFORT", "low").strip(),
+        # Dictado por voz: modelo de Groq que pasa la grabación a texto (POST /api/transcribe).
+        stt_model=_get_str("STT_MODEL", "whisper-large-v3-turbo"),
         # Tamaño máximo de un fragmento de búsqueda: e5-small lee 512 tokens (~1500 caracteres).
         rag_chunk_max_chars=chunk_max,
         rag_chunk_overlap=overlap,

@@ -37,7 +37,8 @@ export function setUnauthorizedHandler(handler: () => void): void {
  */
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
-  if (init.body) headers.set('Content-Type', 'application/json');
+  // Los cuerpos de texto son JSON; el audio del dictado lleva su propio Content-Type.
+  if (typeof init.body === 'string') headers.set('Content-Type', 'application/json');
   const token = currentToken();
   if (token) headers.set('Authorization', `Bearer ${token}`);
 
@@ -95,6 +96,16 @@ export const api = {
   /** POST /api/chat/{message_id}/cancel: la pregunta no se guarda (y se borra si ya estaba guardada). */
   cancelChat(messageId: string): Promise<void> {
     return request<void>(`/api/chat/${encodeURIComponent(messageId)}/cancel`, json('POST'));
+  },
+
+  /** POST /api/transcribe: envía la grabación del micrófono (tal cual, con su formato) y devuelve el texto. */
+  async transcribe(audio: Blob): Promise<string> {
+    const data = await request<{ text: string }>('/api/transcribe', {
+      method: 'POST',
+      body: audio,
+      headers: { 'Content-Type': audio.type || 'audio/webm' },
+    });
+    return data.text;
   },
 
   /** GET /api/conversations: chats del usuario, los más recientes primero. */
