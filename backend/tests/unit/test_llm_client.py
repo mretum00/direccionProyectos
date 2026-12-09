@@ -4,13 +4,7 @@ from types import SimpleNamespace
 import pytest
 
 from rag.generation import llm_client
-from rag.generation.llm_client import (
-    LLMServiceError,
-    clasificar_error,
-    completar_json,
-    segundos_de_espera,
-    transcribir_audio,
-)
+from rag.generation.llm_client import LLMServiceError, clasificar_error, completar_json, segundos_de_espera
 
 
 class RateLimitError(Exception):
@@ -83,51 +77,3 @@ def test_sin_clave_de_api(monkeypatch):
     with pytest.raises(LLMServiceError) as error:
         llm_client._obtener_cliente()
     assert error.value.code == "missing_api_key"
-
-
-# --- Dictado por voz -----------------------------------------------------------------------------
-
-class BadRequestError(Exception):
-    status_code = 400
-
-
-class TranscriptorFalso:
-    """Cliente de Groq con solo `audio.transcriptions.create`; guarda los argumentos de la llamada."""
-
-    def __init__(self, texto: str = "  El testigo TES‑01 parpadea  ", fallo: Exception | None = None):
-        self.texto = texto
-        self.fallo = fallo
-        self.argumentos: dict = {}
-        self.audio = SimpleNamespace(transcriptions=SimpleNamespace(create=self._crear))
-
-    def _crear(self, **kwargs):
-        self.argumentos = kwargs
-        if self.fallo:
-            raise self.fallo
-        return SimpleNamespace(text=self.texto)
-
-
-def test_transcribe_en_espanol_con_el_modelo_configurado(monkeypatch):
-    cliente = TranscriptorFalso()
-    monkeypatch.setattr(llm_client, "_obtener_cliente", lambda: cliente)
-    texto = transcribir_audio(b"audio", "pregunta.webm", pista="TES-01")
-    # Se limpian espacios y el guion tipográfico del modelo.
-    assert texto == "El testigo TES-01 parpadea"
-    assert cliente.argumentos["file"] == ("pregunta.webm", b"audio")
-    assert cliente.argumentos["language"] == "es"
-    assert cliente.argumentos["model"] == llm_client.settings.stt_model
-    assert cliente.argumentos["prompt"] == "TES-01"
-
-
-def test_audio_ilegible_es_un_error_controlado(monkeypatch):
-    monkeypatch.setattr(llm_client, "_obtener_cliente", lambda: TranscriptorFalso(fallo=BadRequestError("bad audio")))
-    with pytest.raises(LLMServiceError) as error:
-        transcribir_audio(b"audio", "pregunta.webm")
-    assert error.value.code == "invalid_audio" and error.value.http_status == 422
-
-
-def test_limite_de_groq_al_transcribir(monkeypatch):
-    monkeypatch.setattr(llm_client, "_obtener_cliente", lambda: TranscriptorFalso(fallo=RateLimitError("x")))
-    with pytest.raises(LLMServiceError) as error:
-        transcribir_audio(b"audio", "pregunta.webm")
-    assert error.value.code == "rate_limit"

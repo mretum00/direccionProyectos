@@ -167,34 +167,3 @@ def completar_json(
         raise LLMServiceError("invalid_output", "El servicio de IA ha devuelto una respuesta no válida. Inténtalo de nuevo.",
                               http_status=502)
     return datos, uso
-
-
-def transcribir_audio(audio: bytes, nombre_archivo: str, *, pista: str = "") -> str:
-    """Pasa a texto una grabación en español con Whisper (Groq).
-
-    `nombre_archivo` lleva la extensión del formato ("pregunta.webm"): Groq la usa para leer el audio.
-    `pista` es vocabulario que ayuda a Whisper a escribir bien los códigos técnicos.
-    """
-    cliente = _obtener_cliente()
-    from groq import omit
-
-    try:
-        resultado = cliente.audio.transcriptions.create(
-            model=settings.stt_model,
-            file=(nombre_archivo, audio),
-            language="es",
-            prompt=pista or omit,
-            response_format="json",
-            temperature=0.0,
-        )
-    except Exception as exc:  # noqa: BLE001 - se clasifica abajo
-        if getattr(exc, "status_code", None) == 400:
-            # Groq rechaza el archivo (vacío, cortado o en un formato que no entiende).
-            logger.warning("Groq no ha podido leer la grabación: %s", type(exc).__name__)
-            raise LLMServiceError(
-                "invalid_audio", "No se ha podido procesar la grabación. Vuelve a grabar la pregunta.", http_status=422,
-            ) from exc
-        error = clasificar_error(exc)
-        logger.warning("Fallo al transcribir con Groq (%s): %s", error.code, type(exc).__name__)
-        raise error from exc
-    return limpiar_salida_llm(str(getattr(resultado, "text", "") or "")).strip()

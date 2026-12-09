@@ -308,15 +308,6 @@ class UsersListResponse(BaseModel):
     users: list[UserOut]
 
 
-# --- Dictado por voz --------------------------------------------------------
-
-
-class TranscriptionResponse(BaseModel):
-    """Texto de la grabación: el usuario lo revisa en el cuadro de texto antes de enviarlo."""
-
-    text: str
-
-
 # --- Versiones --------------------------------------------------------------
 
 

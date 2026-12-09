@@ -1,62 +1,41 @@
-"""Dictado por voz: POST /api/transcribe convierte una grabación en el texto de la pregunta.
+from fastapi import APIRouter, Depends, HTTPException, UploadFile
+from groq import APIError
 
-El navegador graba con el micrófono y envía el audio tal cual, como cuerpo de la petición con su
-Content-Type (audio/webm en Chrome y Edge, audio/ogg en Firefox, audio/mp4 en Safari). El backend
-lo transcribe con Whisper en Groq y devuelve el texto, que el usuario revisa antes de enviarlo al chat.
-
-El audio no se guarda ni se registra. Hace falta sesión: así nadie consume la cuota de Groq sin cuenta.
-"""
-
-from fastapi import APIRouter, Depends, HTTPException, Request, status
-from fastapi.concurrency import run_in_threadpool
-
-from api.schemas import TranscriptionResponse
 from core.auth import usuario_actual
-from rag.generation.llm_client import LLMServiceError, transcribir_audio
-from rag.generation.prompts import PISTA_TRANSCRIPCION
+from rag.generation.llm_client import (
+    LLMServiceError,
+    _obtener_cliente,
+    clasificar_error,
+)
 
-router = APIRouter(prefix="/api", tags=["voice"])
-
-# Formatos que graban los navegadores y que Whisper sabe leer, con la extensión que espera Groq.
-FORMATOS_AUDIO = {
-    "audio/webm": "webm",
-    "audio/ogg": "ogg",
-    "audio/mp4": "mp4",
-    "audio/mpeg": "mp3",
-    "audio/wav": "wav",
-    "audio/x-wav": "wav",
-}
-
-# El frontend corta la grabación al minuto (unos 500 KB en Opus): 5 MB deja margen de sobra.
-MAX_BYTES = 5 * 1024 * 1024
+router = APIRouter(prefix="/api/voice", tags=["voice"])
+MAX_AUDIO_BYTES = 8 * 1024 * 1024
 
 
-@router.post("/transcribe", response_model=TranscriptionResponse, dependencies=[Depends(usuario_actual)])
-async def transcribe(request: Request):
-    # "audio/webm;codecs=opus" -> "audio/webm"
-    tipo = request.headers.get("content-type", "").split(";")[0].strip().lower()
-    extension = FORMATOS_AUDIO.get(tipo)
-    if extension is None:
-        raise HTTPException(status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, detail="Formato de audio no admitido")
+@router.post("/transcribe", dependencies=[Depends(usuario_actual)])
+def transcribir(file: UploadFile) -> dict[str, str]:
+    audio = file.file.read(MAX_AUDIO_BYTES + 1)
 
-    # Se lee por partes para cortar en cuanto se pase del límite, sin cargar en memoria un archivo enorme.
-    audio = bytearray()
-    async for parte in request.stream():
-        audio += parte
-        if len(audio) > MAX_BYTES:
-            # 413 en número: Starlette cambió el nombre de la constante y así vale para cualquier versión.
-            raise HTTPException(
-                status_code=413,
-                detail="La grabación es demasiado larga. Haz la pregunta en menos de un minuto.",
-            )
     if not audio:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="La grabación está vacía")
+        raise HTTPException(400, "La grabación está vacía.")
+    if len(audio) > MAX_AUDIO_BYTES:
+        raise HTTPException(413, "La grabación supera los 8 MiB.")
 
     try:
-        # La llamada a Groq es bloqueante: se hace en un hilo aparte para no frenar otras peticiones.
-        texto = await run_in_threadpool(
-            transcribir_audio, bytes(audio), f"pregunta.{extension}", pista=PISTA_TRANSCRIPCION
+        cliente = _obtener_cliente()
+        resultado = cliente.audio.transcriptions.create(
+            file=(file.filename or "grabacion.webm", audio),
+            model="whisper-large-v3-turbo",
+            language="es",
         )
-    except LLMServiceError as exc:
-        raise HTTPException(status_code=exc.http_status, detail=exc.user_message) from exc
-    return TranscriptionResponse(text=texto)
+    except LLMServiceError as error:
+        raise HTTPException(error.http_status, error.user_message) from error
+    except APIError as error:
+        fallo = clasificar_error(error)
+        raise HTTPException(fallo.http_status, fallo.user_message) from error
+
+    texto = resultado.text.strip()
+    if not texto:
+        raise HTTPException(422, "No se ha reconocido voz en la grabación.")
+
+    return {"text": texto}
